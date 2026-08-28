@@ -23,17 +23,17 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
   const currentSolution = END_TO_END_SOLUTIONS.find((s) => s.id === activeCategory) || END_TO_END_SOLUTIONS[0];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF8F5]">
+    <section className="py-20 sm:py-28 bg-[#FEFAF6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#54211B]/10 text-[#54211B] text-xs font-bold uppercase tracking-wider mb-3">
-            <Layers className="w-3.5 h-3.5 text-[#C85038]" /> Full Spectrum Capabilities
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAD8C0] text-[#A79277] text-xs font-bold uppercase tracking-wider mb-3 border border-[#D1BB9E]/40">
+            <Layers className="w-3.5 h-3.5 text-[#A79277]" /> Full Spectrum Capabilities
           </div>
-          <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#2B1B18] tracking-tight">
-            End-to-End <span className="italic font-normal text-[#C85038]">Interior Solutions</span>
+          <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#2C221E] tracking-tight">
+            End-to-End <span className="italic font-normal text-[#A79277]">Interior Solutions</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#6E5A54] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#57483E] leading-relaxed">
             Every millimeter planned, manufactured in our precision factory, and installed with surgical care.
           </p>
         </div>
@@ -49,8 +49,8 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
                 onClick={() => setActiveCategory(sol.id)}
                 className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                   isActive
-                    ? 'bg-[#54211B] text-[#FBF3DC] shadow-md scale-105'
-                    : 'bg-white text-[#54211B] border border-[#E2D5CC] hover:bg-[#F2ECE4]'
+                    ? 'bg-[#A79277] text-[#FFF2E1] shadow-md scale-105 border border-[#FFF2E1]/20'
+                    : 'bg-[#FFF2E1] text-[#2C221E] border border-[#D1BB9E] hover:bg-[#EAD8C0]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -61,7 +61,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
         </div>
 
         {/* Featured Solution Showcase Card */}
-        <div className="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-xl border border-[#E8DFD8] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+        <div className="bg-[#FFF2E1] rounded-3xl sm:rounded-[2.5rem] shadow-xl border border-[#D1BB9E]/60 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
           {/* Left Visual */}
           <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto min-h-[380px] bg-neutral-900 overflow-hidden">
             <img
@@ -69,15 +69,15 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
               alt={currentSolution.title}
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
-            <div className="absolute top-6 left-6 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-bold text-[#54211B] shadow-md">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2C221E]/80 via-transparent to-[#2C221E]/20" />
+            <div className="absolute top-6 left-6 px-3.5 py-1.5 rounded-full bg-[#FFF2E1]/95 backdrop-blur-md text-xs font-bold text-[#2C221E] shadow-md border border-[#D1BB9E]/40">
               {currentSolution.count}
             </div>
-            <div className="absolute bottom-6 left-6 right-6 text-white">
-              <span className="text-xs uppercase font-semibold text-[#DFBA73] tracking-widest block mb-1">
+            <div className="absolute bottom-6 left-6 right-6 text-[#FFF2E1]">
+              <span className="text-xs uppercase font-semibold text-[#D1BB9E] tracking-widest block mb-1">
                 {currentSolution.tagline}
               </span>
-              <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-white">
+              <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#FFF2E1]">
                 {currentSolution.title}
               </h3>
             </div>
@@ -86,25 +86,25 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
           {/* Right Details */}
           <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#C85038] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#A79277] mb-2">
                 Bespoke Engineering
               </div>
-              <h4 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#2B1B18] mb-3">
+              <h4 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#2C221E] mb-3">
                 {currentSolution.title}
               </h4>
-              <p className="text-sm text-[#66544E] leading-relaxed mb-6">
+              <p className="text-sm text-[#57483E] leading-relaxed mb-6">
                 {currentSolution.desc}
               </p>
 
               {/* Key Features list */}
               <div className="space-y-3 mb-8">
-                <div className="text-xs font-bold text-[#54211B] uppercase tracking-wider">
+                <div className="text-xs font-bold text-[#2C221E] uppercase tracking-wider">
                   Highlights Included
                 </div>
                 {currentSolution.features.map((feature, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#42332E]">
-                    <div className="w-5 h-5 rounded-full bg-[#FAF8F5] text-[#54211B] flex items-center justify-center flex-shrink-0 border border-[#E2D5CC]">
-                      <Check className="w-3 h-3 text-[#C5A059]" />
+                  <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#4A3E38]">
+                    <div className="w-5 h-5 rounded-full bg-[#EAD8C0] text-[#A79277] flex items-center justify-center flex-shrink-0 border border-[#D1BB9E]">
+                      <Check className="w-3 h-3 text-[#A79277]" />
                     </div>
                     <span>{feature}</span>
                   </div>
@@ -112,17 +112,17 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenConsul
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#F2ECE4] flex flex-col sm:flex-row items-center gap-3">
+            <div className="pt-6 border-t border-[#EAD8C0] flex flex-col sm:flex-row items-center gap-3">
               <button
                 onClick={onOpenConsultation}
-                className="w-full sm:w-auto flex-1 py-3.5 rounded-full bg-[#54211B] text-[#FBF3DC] font-semibold text-xs sm:text-sm hover:bg-[#3D1713] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                className="w-full sm:w-auto flex-1 py-3.5 rounded-full bg-[#A79277] text-[#FFF2E1] font-semibold text-xs sm:text-sm hover:bg-[#8F795E] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer border border-[#FFF2E1]/20"
               >
-                <Sparkles className="w-4 h-4 text-[#DFBA73]" />
+                <Sparkles className="w-4 h-4 text-[#FFF2E1]" />
                 <span>Customize {currentSolution.title}</span>
               </button>
               <a
                 href="#calculator"
-                className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-[#FAF8F5] text-[#54211B] font-semibold text-xs sm:text-sm hover:bg-[#EBE4D8] transition-all border border-[#DACDC3] flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-[#EAD8C0] text-[#2C221E] font-semibold text-xs sm:text-sm hover:bg-[#D1BB9E] transition-all border border-[#D1BB9E] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Calculate</span>
                 <ArrowRight className="w-3.5 h-3.5" />

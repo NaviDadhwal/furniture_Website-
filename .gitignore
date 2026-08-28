@@ -26,6 +26,7 @@ out/
 .cache/
 *.tsbuildinfo
 .eslintcache
+.vercel
 
 # Logs & coverage
 *.log
@@ -49,9 +50,19 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# Temporary screenshots & scratch notes
-WhatsApp Image *.jpeg
-WhatsApp Image *.jpg
-WhatsApp Image *.png
+# Personal screen recordings, screenshots & temporary media (NEVER push to git)
+Screencast*
+*.mp4
+!frontend/public/videos/*.mp4
+WhatsApp*
+*.jpeg
+*.jpg
+*.png
+!frontend/public/**/*.png
+!frontend/public/**/*.jpg
+!frontend/public/**/*.jpeg
+!frontend/public/**/*.webp
+!frontend/public/**/*.svg
 prd.txt
-
+instructions.md
+PRD.md

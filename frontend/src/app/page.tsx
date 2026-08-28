@@ -9,74 +9,54 @@ import { MarqueeSection } from '@/components/home/MarqueeSection';
 import { OfferingsSection } from '@/components/home/OfferingsSection';
 import { CalculatorSection } from '@/components/home/CalculatorSection';
 import { HowWeServeSection } from '@/components/home/HowWeServeSection';
-import { MilestoneSection } from '@/components/home/MilestoneSection';
-import { SolutionsSection } from '@/components/home/SolutionsSection';
-import { GlimpseSection } from '@/components/home/GlimpseSection';
 import { ReviewsSection } from '@/components/home/ReviewsSection';
 import { PartnersSection } from '@/components/home/PartnersSection';
 import { FAQSection } from '@/components/home/FAQSection';
 import { ConsultationModal } from '@/components/modals/ConsultationModal';
-import { StudioVisitModal } from '@/components/modals/StudioVisitModal';
 import { ProjectDetailModal } from '@/components/modals/ProjectDetailModal';
 import { ProjectCaseStudy } from '@/types';
 
 export default function HomePage() {
   const [consultationOpen, setConsultationOpen] = useState(false);
-  const [studioVisitOpen, setStudioVisitOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#2D2422]">
+    <main className="min-h-screen bg-[#FEFAF6] text-[#2C221E]">
       {/* Floating Navbar */}
       <Navbar
         onOpenConsultation={() => setConsultationOpen(true)}
-        onOpenStudioVisit={() => setStudioVisitOpen(true)}
       />
 
-      {/* 1. Hero Banner with Carousel & Dual Action CTAs */}
+      {/* 1. Hero Banner with Video & Action CTAs */}
       <HeroSection
         onOpenConsultation={() => setConsultationOpen(true)}
-        onOpenStudioVisit={() => setStudioVisitOpen(true)}
       />
 
-      {/* 2. Infinite Continuous Moving Marquee */}
-      <MarqueeSection />
-
-      {/* 3. Core Product Offerings (Livspace) */}
+      {/* 2. Core Product Offerings (Livspace) */}
       <OfferingsSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 4. Interactive 3-Step Interior Cost Calculator (HomeLane/Livspace) */}
+      {/* 3. Interactive Interior Cost Calculator */}
       <CalculatorSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 5. How We Serve You 5-Step Customer Journey (HomeLane) */}
+      {/* 4. How We Serve You 6-Step Customer Journey (From Design to Move-In) */}
       <HowWeServeSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 6. Design to Move-in Milestone Roadmap & Payment Stages (HomeLane) */}
-      <MilestoneSection />
+      {/* 5. Why Choose Us - Infinite Continuous Moving Cards */}
+      <MarqueeSection />
 
-      {/* 7. End-to-End Solutions with Clickable Category Showcases (HomeLane) */}
-      <SolutionsSection
-        onOpenConsultation={() => setConsultationOpen(true)}
-      />
-
-      {/* 8. "Get a Free Glimpse" Filterable Inspiration Gallery (Livspace) */}
-      <GlimpseSection
-        onSelectProject={(p) => setSelectedProject(p)}
-      />
-
-      {/* 9. Editorial Quotes & Verified Customer Reviews (Livspace/Bonito) */}
+      {/* 6. Editorial Quotes & Verified Customer Reviews */}
       <ReviewsSection />
 
-      {/* 10. Trusted Brand & Material Partners (HomeLane) */}
+      {/* 7. Trusted Brand & Material Partners Marquee */}
       <PartnersSection />
 
-      {/* 11. FAQ Section */}
+      {/* 8. FAQ Section */}
       <FAQSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
@@ -84,24 +64,17 @@ export default function HomePage() {
       {/* Footer */}
       <Footer
         onOpenConsultation={() => setConsultationOpen(true)}
-        onOpenStudioVisit={() => setStudioVisitOpen(true)}
       />
 
-      {/* Bonito-style Floating Expandable Consultation Pill */}
+      {/* Floating Expandable Consultation Pill */}
       <FloatingCTA
         onOpenConsultation={() => setConsultationOpen(true)}
-        onOpenStudioVisit={() => setStudioVisitOpen(true)}
       />
 
       {/* Interactive Modals */}
       <ConsultationModal
         isOpen={consultationOpen}
         onClose={() => setConsultationOpen(false)}
-      />
-
-      <StudioVisitModal
-        isOpen={studioVisitOpen}
-        onClose={() => setStudioVisitOpen(false)}
       />
 
       <ProjectDetailModal

@@ -14,6 +14,15 @@ export type RoomArea =
   | 'Foyer'
   | 'Bathrooms';
 
+export interface RoomCostBreakdown {
+  room: string;
+  minEstimate: number;
+  maxEstimate: number;
+  formattedMin: string;
+  formattedMax: string;
+  inclusions: string;
+}
+
 export interface EstimateResult {
   minEstimate: number;
   maxEstimate: number;
@@ -23,6 +32,7 @@ export interface EstimateResult {
     tierMultiplier: number;
     selectedAreasCount: number;
   };
+  roomBreakdown?: RoomCostBreakdown[];
   currency: string;
   formattedMin: string;
   formattedMax: string;
@@ -49,16 +59,6 @@ export interface ConsultationPayload {
   preferredDate?: string;
   preferredTimeSlot?: string;
   notes?: string;
-}
-
-export interface StudioVisitPayload {
-  name: string;
-  phone: string;
-  email?: string;
-  city: string;
-  studioLocation: string;
-  preferredDate: string;
-  preferredTimeSlot: string;
 }
 
 export interface ProjectCaseStudy {
@@ -91,6 +91,13 @@ export interface ReviewItem {
   verified: boolean;
 }
 
+export interface FAQItem {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+}
+
 export interface StudioLocation {
   id: string;
   city: string;
@@ -102,9 +109,55 @@ export interface StudioLocation {
   image: string;
 }
 
-export interface FAQItem {
-  id: string;
-  category: string;
-  question: string;
-  answer: string;
+export interface StudioVisitPayload {
+  name: string;
+  phone: string;
+  email?: string;
+  city: string;
+  studioLocation: string;
+  preferredDate: string;
+  preferredTimeSlot: string;
 }
+
+export type LeadStatus = 'New' | 'Contacted' | 'In Consultation' | 'Converted' | 'Closed';
+export type LeadSource = 'Calculator' | 'Consultation Modal' | 'Studio Visit' | 'Category Page';
+
+export interface LeadItem {
+  _id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  city: string;
+  propertyType: string;
+  luxuryTier: LuxuryTier;
+  selectedAreas?: string[];
+  estimatedPriceMin?: number;
+  estimatedPriceMax?: number;
+  status: LeadStatus;
+  source: LeadSource;
+  preferredDate?: string;
+  preferredTimeSlot?: string;
+  studioLocation?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'superadmin';
+}
+
+export interface LeadFilterParams {
+  page?: number;
+  limit?: number;
+  status?: LeadStatus | 'All';
+  source?: LeadSource | 'All';
+  city?: string;
+  luxuryTier?: LuxuryTier | 'All';
+  search?: string;
+}
+
+

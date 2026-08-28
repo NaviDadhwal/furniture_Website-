@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
-      <body className="antialiased selection:bg-[#54211B] selection:text-[#FBF3DC]">
+      <body className="antialiased selection:bg-[#A79277] selection:text-[#FEFAF6]">
         {children}
       </body>
     </html>

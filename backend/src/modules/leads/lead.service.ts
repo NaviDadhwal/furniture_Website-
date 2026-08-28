@@ -49,6 +49,7 @@ const PROPERTY_BASE: Record<string, number> = {
   '1 BHK': 180000,
   '2 BHK': 280000,
   '3 BHK': 380000,
+  '4 BHK': 500000,
   '4+ BHK': 500000,
   'Villa': 750000,
   'Commercial / Office': 300000,
@@ -60,12 +61,20 @@ const AREA_COSTS: Record<string, number> = {
   'Modular Kitchen': 90000,
   'Master Bedroom': 80000,
   'Bedroom': 60000,
+  'Bedroom 2': 60000,
+  'Bedroom 3': 60000,
+  'Guest Bedroom': 60000,
+  'Kids Bedroom': 60000,
   'Living Room': 70000,
   'Bathroom & Vanity': 35000,
   'Vanity & Bathroom': 35000,
+  'Bathrooms': 35000,
   'Dining': 40000,
+  'Dining Area': 40000,
   'Space Savers / Study': 45000,
   'Pooja Unit': 25000,
+  'Pooja Mandir': 25000,
+  'Balcony': 20000,
   'Foyer': 20000
 };
 
@@ -120,6 +129,18 @@ export class LeadService {
 
     return {
       leadId: lead._id.toString(),
+      estimate: {
+        minEstimate: estimatedPriceMin,
+        maxEstimate: estimatedPriceMax,
+        formattedMin: `₹${estimatedPriceMin.toLocaleString('en-IN')}`,
+        formattedMax: `₹${estimatedPriceMax.toLocaleString('en-IN')}`,
+        breakdown: {
+          baseCost: PROPERTY_BASE[input.propertyType] ?? 250000,
+          propertyMultiplier: 1,
+          tierMultiplier: 1.5,
+          selectedAreasCount: input.selectedAreas.length
+        }
+      },
       estimatedPriceMin,
       estimatedPriceMax,
       formattedEstimate,

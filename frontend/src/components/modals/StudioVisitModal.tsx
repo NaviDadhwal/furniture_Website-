@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, MapPin, Calendar, Clock, CheckCircle2, Phone, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, MapPin, Phone, CheckCircle2, Sparkles } from 'lucide-react';
 import { STUDIO_LOCATIONS, CITIES } from '@/lib/constants';
 import { submitStudioVisitLead } from '@/lib/api';
 
@@ -49,7 +49,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
       } else {
         setErrorMessage(res.error || 'Booking failed. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setErrorMessage('Failed to connect to server. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -58,22 +58,22 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#E8DFD8] animate-in zoom-in-95">
+      <div className="relative w-full max-w-2xl bg-[#FEFAF6] rounded-3xl shadow-2xl overflow-hidden border border-[#D1BB9E]/60 animate-in zoom-in-95">
         {/* Top banner */}
-        <div className="bg-[#54211B] text-[#FBF3DC] p-6 sm:p-8 relative">
+        <div className="bg-[#2C221E] text-[#FEFAF6] p-6 sm:p-8 relative border-b border-[#A79277]/30">
           <button
             onClick={onClose}
             className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DFBA73]/20 text-[#DFBA73] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/20 text-[#D1BB9E] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#D1BB9E]/30">
             <Sparkles className="w-3.5 h-3.5" /> VIP Studio Walkthrough
           </div>
-          <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-white">
+          <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#FEFAF6]">
             Experience Centre VIP Pass
           </h3>
-          <p className="text-xs sm:text-sm text-[#E5DCD6] mt-1">
+          <p className="text-xs sm:text-sm text-[#EAD8C0] mt-1">
             Touch German finishes, test kitchen mechanisms & walk through full-scale luxury mockups.
           </p>
         </div>
@@ -84,19 +84,19 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 animate-in zoom-in">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h4 className="font-serif-luxury font-bold text-2xl text-[#54211B]">
+              <h4 className="font-serif-luxury font-bold text-2xl text-[#2C221E]">
                 Studio VIP Pass Reserved!
               </h4>
-              <p className="text-sm text-[#705E59] mt-2 max-w-md mx-auto">
+              <p className="text-sm text-[#57483E] mt-2 max-w-md mx-auto">
                 We look forward to hosting you at our <strong>{currentStudio.name}</strong> ({currentStudio.city}).
                 An SMS with location GPS & complimentary valet parking details has been sent to <strong>{formData.phone}</strong>.
               </p>
-              <div className="mt-6 p-4 rounded-2xl bg-[#FAF8F5] border border-[#EBE4D8] text-xs text-[#54211B] text-left max-w-md mx-auto space-y-1.5">
+              <div className="mt-6 p-4 rounded-2xl bg-[#EAD8C0]/40 border border-[#D1BB9E] text-xs text-[#2C221E] text-left max-w-md mx-auto space-y-1.5">
                 <div className="font-semibold flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#C85038]" /> {currentStudio.address}
+                  <MapPin className="w-4 h-4 text-[#A79277]" /> {currentStudio.address}
                 </div>
                 <div className="text-[#8C7A75] flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#C5A059]" /> {currentStudio.phone} • {currentStudio.timings}
+                  <Phone className="w-3.5 h-3.5 text-[#A79277]" /> {currentStudio.phone} • {currentStudio.timings}
                 </div>
               </div>
               <button
@@ -104,7 +104,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                   setIsSubmitted(false);
                   onClose();
                 }}
-                className="mt-6 px-8 py-3 rounded-full bg-[#54211B] text-[#FBF3DC] font-semibold text-sm hover:bg-[#3D1713] transition-colors"
+                className="mt-6 px-8 py-3 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-colors cursor-pointer border border-[#FEFAF6]/20"
               >
                 Close Pass
               </button>
@@ -119,7 +119,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
 
               {/* City & Studio Selector */}
               <div>
-                <label className="block text-xs font-semibold text-[#54211B] mb-1.5">
+                <label className="block text-xs font-semibold text-[#2C221E] mb-1.5">
                   Select Experience Studio City
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -130,8 +130,8 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                       onClick={() => setFormData({ ...formData, city })}
                       className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
                         formData.city === city
-                          ? 'bg-[#54211B] text-[#FBF3DC] border-[#54211B] shadow-sm'
-                          : 'bg-[#FAF8F5] text-[#54211B] border-[#E2D5CC] hover:bg-[#F2EAE2]'
+                          ? 'bg-[#A79277] text-[#FEFAF6] border-[#A79277] shadow-sm'
+                          : 'bg-[#FEFAF6] text-[#2C221E] border-[#D1BB9E] hover:bg-[#EAD8C0]'
                       }`}
                     >
                       {city}
@@ -141,11 +141,11 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
               </div>
 
               {/* Active studio info card */}
-              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EBE4D8] text-xs text-[#54211B] space-y-1">
+              <div className="p-4 rounded-2xl bg-[#EAD8C0]/40 border border-[#D1BB9E] text-xs text-[#2C221E] space-y-1">
                 <div className="font-semibold text-sm flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#C85038]" /> {currentStudio.name}
+                  <MapPin className="w-4 h-4 text-[#A79277]" /> {currentStudio.name}
                 </div>
-                <div className="text-[#7A6964]">{currentStudio.address}</div>
+                <div className="text-[#57483E]">{currentStudio.address}</div>
                 <div className="text-[#8C7A75] text-[11px] pt-1">
                   📞 {currentStudio.phone} • ⏰ {currentStudio.timings}
                 </div>
@@ -153,7 +153,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#54211B] mb-1">
+                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Your Name *
                   </label>
                   <input
@@ -162,12 +162,12 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                     placeholder="Full Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D5C7BD] text-sm text-[#332523] focus:border-[#54211B] outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#54211B] mb-1">
+                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Mobile Number *
                   </label>
                   <input
@@ -176,14 +176,14 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                     placeholder="10-digit mobile number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D5C7BD] text-sm text-[#332523] focus:border-[#54211B] outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#54211B] mb-1">
+                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Preferred Visit Date
                   </label>
                   <input
@@ -191,18 +191,18 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                     required
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D5C7BD] text-sm text-[#332523] focus:border-[#54211B] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#54211B] mb-1">
+                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Preferred Time Slot
                   </label>
                   <select
                     value={formData.preferredTimeSlot}
                     onChange={(e) => setFormData({ ...formData, preferredTimeSlot: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D5C7BD] text-sm text-[#332523] focus:border-[#54211B] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
                   >
                     <option value="Morning (11am - 1pm)">Morning (11am - 1pm)</option>
                     <option value="Afternoon (2pm - 4pm)">Afternoon (2pm - 4pm)</option>
@@ -215,7 +215,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-full bg-[#54211B] text-[#FBF3DC] font-semibold text-sm hover:bg-[#3D1713] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer border border-[#FEFAF6]/20"
                 >
                   {isSubmitting ? 'Confirming Studio Pass...' : 'Confirm Studio Visit & Get Valet Pass →'}
                 </button>

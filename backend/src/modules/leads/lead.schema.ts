@@ -8,16 +8,8 @@ export const calculateEstimateSchema = z.object({
     phone: z.string().regex(phoneRegex, 'Valid 10-digit phone number is required').trim(),
     email: z.string().email('Invalid email address').optional().or(z.literal('')),
     city: z.string().min(2, 'City is required').trim(),
-    propertyType: z.enum([
-      '1 BHK',
-      '2 BHK',
-      '3 BHK',
-      '4+ BHK',
-      'Villa',
-      'Commercial / Office',
-      'Custom'
-    ]),
-    luxuryTier: z.enum(['Essentials', 'Luxury', 'Ultra Luxury']),
+    propertyType: z.string().min(1, 'Property type is required').trim(),
+    luxuryTier: z.enum(['Essentials', 'Luxury', 'Ultra Luxury']).default('Luxury'),
     selectedAreas: z.array(z.string()).min(1, 'Please select at least one area'),
     preferredContactTime: z.string().optional()
   })

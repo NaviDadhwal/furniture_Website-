@@ -1,70 +1,31 @@
 'use client';
 
 import React from 'react';
-import { Phone, Mail, MapPin, Shield, Clock, Award, ArrowRight } from 'lucide-react';
-import { CITIES } from '@/lib/constants';
+import Link from 'next/link';
+import { Phone, Mail, MapPin } from 'lucide-react';
 
 interface FooterProps {
   onOpenConsultation: () => void;
-  onOpenStudioVisit: () => void;
+  onOpenStudioVisit?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudioVisit }) => {
   return (
-    <footer className="bg-[#1C1412] text-[#E5DCD6] pt-20 pb-12 border-t border-[#3D2824]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top brand promise strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-16 border-b border-[#352521]">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#54211B] flex items-center justify-center flex-shrink-0 text-[#DFBA73]">
-              <Shield className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-serif-luxury font-bold text-white text-lg">10-Year Warranty</h4>
-              <p className="text-sm text-[#A89893] mt-1">
-                Structural woodwork & German hardware protection on all modular systems.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#54211B] flex items-center justify-center flex-shrink-0 text-[#DFBA73]">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-serif-luxury font-bold text-white text-lg">45-Day Handover Guarantee</h4>
-              <p className="text-sm text-[#A89893] mt-1">
-                On-time project delivery with transparent milestone tracking or we pay you rent.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#54211B] flex items-center justify-center flex-shrink-0 text-[#DFBA73]">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-serif-luxury font-bold text-white text-lg">2,000+ Luxury Homes</h4>
-              <p className="text-sm text-[#A89893] mt-1">
-                ISO 9001 precision manufacturing with German CNC edge-banding tech.
-              </p>
-            </div>
-          </div>
-        </div>
-
+    <footer className="bg-[#241D19] text-[#EAD8C0] pt-16 pb-12 border-t border-[#A79277]/25 w-full">
+      <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Main Footer Links */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16">
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-full bg-[#54211B] flex items-center justify-center text-[#FBF3DC] font-serif-luxury font-bold text-lg">
+              <div className="w-10 h-10 rounded-full bg-[#A79277] flex items-center justify-center text-[#FEFAF6] font-serif-luxury font-bold text-lg shadow-md border border-[#FEFAF6]/20">
                 SH
               </div>
-              <span className="font-serif-luxury font-bold text-white text-2xl tracking-tight">
+              <span className="font-serif-luxury font-bold text-[#FEFAF6] text-2xl tracking-tight">
                 Spiritual Home Solutions
               </span>
             </div>
-            <p className="text-sm text-[#A89893] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#EAD8C0]/80 leading-relaxed max-w-sm">
               India's premier bespoke luxury interior design atelier. We transform apartments, penthouses, and villas into sacred, harmonious sanctuaries crafted for generational living.
             </p>
 
@@ -73,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
                 href="https://www.instagram.com/spiritualhomesolutions4445/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full bg-[#2A1D1A] flex items-center justify-center text-[#DFBA73] hover:bg-[#54211B] hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-[#2C221E] border border-[#A79277]/30 flex items-center justify-center text-[#D1BB9E] hover:bg-[#A79277] hover:text-[#FEFAF6] hover:scale-105 transition-all shadow-sm group" 
                 aria-label="Instagram: @spiritualhomesolutions4445"
                 title="Instagram: @spiritualhomesolutions4445"
               >
@@ -83,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
                 href="https://www.facebook.com/spiritualhomesolutions" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full bg-[#2A1D1A] flex items-center justify-center text-[#DFBA73] hover:bg-[#54211B] hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-[#2C221E] border border-[#A79277]/30 flex items-center justify-center text-[#D1BB9E] hover:bg-[#A79277] hover:text-[#FEFAF6] hover:scale-105 transition-all shadow-sm group" 
                 aria-label="Facebook: Spiritual Home Solutions"
                 title="Facebook: Spiritual Home Solutions"
               >
@@ -91,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
               </a>
               <a 
                 href="mailto:Spiritualhomesolutions4445@gmail.com"
-                className="w-10 h-10 rounded-full bg-[#2A1D1A] flex items-center justify-center text-[#DFBA73] hover:bg-[#54211B] hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-[#2C221E] border border-[#A79277]/30 flex items-center justify-center text-[#D1BB9E] hover:bg-[#A79277] hover:text-[#FEFAF6] hover:scale-105 transition-all shadow-sm group" 
                 aria-label="Email Us"
                 title="Email: Spiritualhomesolutions4445@gmail.com"
               >
@@ -99,86 +60,76 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
               </a>
             </div>
 
-            <div className="mt-4 text-xs text-[#DFBA73]">
-              📸 Instagram: <span className="text-white font-medium">@spiritualhomesolutions4445</span>
+            <div className="mt-4 text-xs text-[#D1BB9E]">
+              📸 Instagram: <span className="text-[#FEFAF6] font-medium">@spiritualhomesolutions4445</span>
             </div>
           </div>
 
-          {/* Col 2: Solutions */}
+          {/* Col 2: Designs & Offerings */}
           <div>
-            <h5 className="font-serif-luxury font-bold text-white text-base mb-4 tracking-wide">
-              Solutions
+            <h5 className="font-serif-luxury font-bold text-[#FEFAF6] text-base mb-4 tracking-wide">
+              Designs & Spaces
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#A89893]">
-              <li><a href="#offerings" className="hover:text-white transition-colors">Modular Kitchens</a></li>
-              <li><a href="#offerings" className="hover:text-white transition-colors">Wardrobes & Walk-in Suites</a></li>
-              <li><a href="#offerings" className="hover:text-white transition-colors">Living Room Entertainment</a></li>
-              <li><a href="#offerings" className="hover:text-white transition-colors">Space-Saving Smart Furniture</a></li>
-              <li><a href="#offerings" className="hover:text-white transition-colors">Pooja Mandir Sanctums</a></li>
-              <li><a href="#offerings" className="hover:text-white transition-colors">False Ceilings & Lighting</a></li>
+            <ul className="space-y-2.5 text-sm text-[#EAD8C0]/80">
+              <li><Link href="/designs/modular-kitchen" className="hover:text-[#FEFAF6] transition-colors">Modular Kitchens</Link></li>
+              <li><Link href="/designs/living-room" className="hover:text-[#FEFAF6] transition-colors">Living Room Designs</Link></li>
+              <li><Link href="/designs/wardrobe" className="hover:text-[#FEFAF6] transition-colors">Wardrobes & Walk-in Suites</Link></li>
+              <li><Link href="/designs/bedroom" className="hover:text-[#FEFAF6] transition-colors">Master Bedrooms</Link></li>
+              <li><Link href="/designs/bathroom" className="hover:text-[#FEFAF6] transition-colors">Luxury Bathrooms & Vanities</Link></li>
+              <li><Link href="/designs/puja-room" className="hover:text-[#FEFAF6] transition-colors">Pooja Mandir Sanctums</Link></li>
             </ul>
           </div>
 
           {/* Col 3: Navigation */}
           <div>
-            <h5 className="font-serif-luxury font-bold text-white text-base mb-4 tracking-wide">
+            <h5 className="font-serif-luxury font-bold text-[#FEFAF6] text-base mb-4 tracking-wide">
               Quick Links
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#A89893]">
-              <li><a href="#calculator" className="hover:text-white transition-colors">Interior Cost Estimator</a></li>
-              <li><a href="#how-we-serve" className="hover:text-white transition-colors">Our 5-Step Methodology</a></li>
-              <li><a href="#milestones" className="hover:text-white transition-colors">45-Day Payment Milestones</a></li>
-              <li><a href="#glimpse" className="hover:text-white transition-colors">Case Studies & Renders</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">Frequently Asked Questions</a></li>
-              <li><button onClick={onOpenConsultation} className="hover:text-white text-left transition-colors text-[#DFBA73]">Book Free Consultation</button></li>
+            <ul className="space-y-2.5 text-sm text-[#EAD8C0]/80">
+              <li><Link href="/why-choose-us" className="hover:text-[#FEFAF6] transition-colors">Why Choose Us</Link></li>
+              <li><Link href="/designs" className="hover:text-[#FEFAF6] transition-colors">Designs Lookbook</Link></li>
+              <li><Link href="/cost-estimator" className="hover:text-[#FEFAF6] transition-colors">Interior Cost Estimator</Link></li>
+              <li><Link href="/how-we-serve" className="hover:text-[#FEFAF6] transition-colors">Our 6-Step Methodology</Link></li>
+              <li><Link href="/process" className="hover:text-[#FEFAF6] transition-colors">45-Day Move-in Guarantee</Link></li>
+              <li><button onClick={onOpenConsultation} className="hover:text-[#FEFAF6] text-left transition-colors text-[#D1BB9E] cursor-pointer">Book Free Consultation</button></li>
             </ul>
           </div>
 
-          {/* Col 4: Experience Studios & Headquarters */}
+          {/* Col 4: Corporate Headquarters & Manufacturing Hub */}
           <div>
-            <h5 className="font-serif-luxury font-bold text-white text-base mb-4 tracking-wide">
-              Studios & Hub
+            <h5 className="font-serif-luxury font-bold text-[#FEFAF6] text-base mb-4 tracking-wide">
+              Headquarters & Hub
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#A89893]">
-              <li>
-                <button 
-                  onClick={onOpenStudioVisit}
-                  className="hover:text-white transition-colors text-left flex items-start gap-1.5"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#DFBA73] mt-0.5 flex-shrink-0" />
-                  <span><strong>Patiala Flagship Hub:</strong> D-299 Focal Point, Patiala-147001, Punjab</span>
-                </button>
+            <ul className="space-y-2.5 text-sm text-[#EAD8C0]/80">
+              <li className="flex items-start gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#D1BB9E] mt-0.5 flex-shrink-0" />
+                <span><strong>Manufacturing Hub:</strong> D-299 Focal Point, Patiala-147001, Punjab</span>
               </li>
-              <li>
-                <button 
-                  onClick={onOpenStudioVisit}
-                  className="hover:text-white transition-colors text-left flex items-center gap-1.5"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#DFBA73] flex-shrink-0" />
-                  <span>Bangalore &bull; Mumbai &bull; Pune &bull; Delhi NCR</span>
-                </button>
+              <li className="flex items-start gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#D1BB9E] mt-0.5 flex-shrink-0" />
+                <span><strong>Pan-India Service:</strong> Delivering across all major metropolitan regions</span>
               </li>
             </ul>
-            <div className="mt-4 pt-4 border-t border-[#352521] text-xs text-[#A89893] space-y-1.5">
+            <div className="mt-4 pt-4 border-t border-[#A79277]/20 text-xs text-[#EAD8C0]/80 space-y-1.5">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#DFBA73] flex-shrink-0" /> 
-                <a href="tel:18004199999" className="hover:text-white">1800-419-9999</a> / <a href="tel:+911752994445" className="hover:text-white">+91 175 299 4445</a>
+                <Phone className="w-3.5 h-3.5 text-[#D1BB9E] flex-shrink-0" /> 
+                <a href="tel:18004199999" className="hover:text-[#FEFAF6]">1800-419-9999</a> / <a href="tel:+911752994445" className="hover:text-[#FEFAF6]">+91 175 299 4445</a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#DFBA73] flex-shrink-0" /> 
-                <a href="mailto:Spiritualhomesolutions4445@gmail.com" className="hover:text-white truncate">Spiritualhomesolutions4445@gmail.com</a>
+                <Mail className="w-3.5 h-3.5 text-[#D1BB9E] flex-shrink-0" /> 
+                <a href="mailto:Spiritualhomesolutions4445@gmail.com" className="hover:text-[#FEFAF6] truncate">Spiritualhomesolutions4445@gmail.com</a>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 border-t border-[#352521] flex flex-col sm:flex-row items-center justify-between text-xs text-[#8C7A75] gap-4">
+        <div className="pt-8 border-t border-[#A79277]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EAD8C0]/60 gap-4">
           <p>© {new Date().getFullYear()} Spiritual Home Solutions Private Limited. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Warranty Terms</a>
+            <a href="#" className="hover:text-[#FEFAF6] transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-[#FEFAF6] transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-[#FEFAF6] transition-colors">Warranty Terms</a>
           </div>
         </div>
       </div>

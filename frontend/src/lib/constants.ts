@@ -26,7 +26,7 @@ export const ROOM_AREAS: { id: RoomArea; label: string; icon: string; desc: stri
   { id: 'Bedroom 2', label: 'Guest / Bed 2', icon: 'Bed', desc: 'Sliding wardrobe, study ledge & storage' },
   { id: 'Bedroom 3', label: 'Kids / Bed 3', icon: 'Sparkles', desc: 'Playful themes, bunk/platform beds & library' },
   { id: 'Dining Area', label: 'Dining Area', icon: 'Coffee', desc: 'Crockery unit, dining wall paneling & chandelier' },
-  { id: 'Pooja Unit', label: 'Pooja Mandir', icon: 'Flame', desc: 'CNC jali work, brass inlays & backlit marble' },
+  { id: 'Pooja Unit', label: 'Pooja Mandir', icon: 'Flame', desc: 'Artisan jali work, brass inlays & backlit marble' },
   { id: 'Balcony', label: 'Balcony Deck', icon: 'Sun', desc: 'Weatherproof deck flooring, vertical greens & bar ledge' },
   { id: 'Foyer', label: 'Entrance Foyer', icon: 'DoorOpen', desc: 'Shoe console, mirror wall & welcoming ambient glow' },
   { id: 'Bathrooms', label: 'Vanities & Baths', icon: 'Bath', desc: 'Quartz vanity, anti-fog mirror & shower partition' }
@@ -103,10 +103,10 @@ export const HOW_WE_SERVE_STEPS = [
   },
   {
     step: '02',
-    title: 'Studio Walkthrough & Tactile Touch',
-    desc: 'Visit our Experience Centre. Experience full-scale kitchen mockups, touch Italian veneers, test soft-close Blum hinges, and inspect lighting.',
+    title: 'Tactile Material Discovery',
+    desc: 'Review curated physical material swatches with your architect. Touch Italian veneers, test German soft-close mechanisms, and inspect custom finishes.',
     icon: 'Sparkles',
-    badge: 'Experience'
+    badge: 'Materials'
   },
   {
     step: '03',
@@ -147,7 +147,7 @@ export const MILESTONE_ROADMAP = [
   {
     percentage: '50%',
     title: 'Factory Production Kickoff',
-    desc: 'Automated CNC cutting, edge-banding, and German PU spray coating in our ISO 9001 precision factory.',
+    desc: 'Precision factory cutting, edge-sealing, and PU spray coating in our ISO 9001 quality workshop.',
     deliverable: 'Flat-Pack Quality Checked Modules'
   },
   {
@@ -205,10 +205,10 @@ export const END_TO_END_SOLUTIONS = [
     id: 'pooja',
     title: 'Pooja Mandir Sanctums',
     tagline: 'Sacred Harmony & Divine Craftsmanship',
-    desc: 'Backlit Corian stone motifs, brass inlays, CNC bell carvings, and traditional teakwood prayer sanctuaries.',
+    desc: 'Backlit Corian stone motifs, brass inlays, carved sacred patterns, and traditional teakwood prayer sanctuaries.',
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
     count: '530+ Consecrated',
-    features: ['Vastu Compliant Orientations', 'CNC Laser Carved Jali', 'Concealed Diya Drawers']
+    features: ['Vastu Compliant Orientations', 'Intricate Laser Carved Jali', 'Concealed Diya Drawers']
   },
   {
     id: 'ceilings-lighting',
@@ -250,10 +250,11 @@ export const SAMPLE_PROJECTS: ProjectCaseStudy[] = [
     style: 'Modern Minimalist',
     city: 'Mumbai',
     images: [
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
+      'https://i.pinimg.com/736x/e7/ac/7f/e7ac7ffaccba87974eec759f41c84450.jpg',
+      'https://i.pinimg.com/736x/e4/f2/2f/e4f22f5a4cb161874048bee0fe6a5825.jpg',
+      'https://i.pinimg.com/736x/b1/7e/48/b17e484976ad12198981585b508f376a.jpg'
     ],
-    thumbnail: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+    thumbnail: 'https://i.pinimg.com/736x/e7/ac/7f/e7ac7ffaccba87974eec759f41c84450.jpg',
     bhk: '3 BHK Sea-View',
     areaSqft: 1750,
     costRange: '₹16 - 21 Lakhs',
@@ -290,9 +291,10 @@ export const SAMPLE_PROJECTS: ProjectCaseStudy[] = [
     style: 'Contemporary Luxury',
     city: 'Hyderabad',
     images: [
-      'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80'
+      'https://i.pinimg.com/736x/d6/24/b2/d624b2fc0dbc58dadf9ae43fdafb3831.jpg',
+      'https://i.pinimg.com/736x/f3/60/42/f3604216e3d91c859af50f54c236edcd.jpg'
     ],
-    thumbnail: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+    thumbnail: 'https://i.pinimg.com/736x/d6/24/b2/d624b2fc0dbc58dadf9ae43fdafb3831.jpg',
     bhk: '3 BHK High-rise',
     areaSqft: 220,
     costRange: '₹5.5 - 7.5 Lakhs',
@@ -309,9 +311,10 @@ export const SAMPLE_PROJECTS: ProjectCaseStudy[] = [
     style: 'Neo-Classical',
     city: 'Delhi NCR',
     images: [
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80'
+      'https://i.pinimg.com/736x/38/25/c7/3825c7dad48425408a221953390cb7c3.jpg',
+      'https://i.pinimg.com/736x/c7/fb/cf/c7fbcf39978373f56973827a40c7fc6e.jpg'
     ],
-    thumbnail: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+    thumbnail: 'https://i.pinimg.com/736x/38/25/c7/3825c7dad48425408a221953390cb7c3.jpg',
     bhk: '4 BHK Luxury Flat',
     areaSqft: 340,
     costRange: '₹6 - 8.5 Lakhs',
@@ -373,10 +376,46 @@ export const COMPANY_DETAILS = {
   }
 };
 
+export const FAQS: FAQItem[] = [
+  {
+    id: 'faq-1',
+    category: 'Process & Timelines',
+    question: 'How does the 45-day move-in guarantee work?',
+    answer: 'Once 3D designs and engineering drawings are approved, our automated factory manufactures all modular components. On-site installation takes only 15–20 days. If we miss the 45-day handover deadline for modular works, we pay you rent for every day delayed.'
+  },
+  {
+    id: 'faq-2',
+    category: 'Pricing & Estimation',
+    question: 'Are there any hidden costs after the initial quotation?',
+    answer: 'No. We provide an itemized Bill of Quantities (BOQ) with fixed prices for materials, hardware, and labor. The price is locked upon signing the agreement, with zero surprises or escalation.'
+  },
+  {
+    id: 'faq-3',
+    category: 'Quality & Warranty',
+    question: 'What is covered under the 10-Year Warranty?',
+    answer: 'Our 10-year warranty covers all structural woodwork against delamination, borer, and termite infestation, as well as lifetime functional warranty on German hardware (Hettich/Blum hinges and drawer runners).'
+  },
+  {
+    id: 'faq-4',
+    category: 'Customization',
+    question: 'Can I customize finishes, colors, and internal wardrobe layouts?',
+    answer: 'Absolutely. Every single cabinet, shelf height, veneer grain, handle finish, and lighting strip is 100% custom-tailored to your lifestyle and taste.'
+  },
+  {
+    id: 'faq-5',
+    category: 'Design Consultation',
+    question: 'What happens during the initial 1-on-1 design consultation?',
+    answer: 'You will meet your dedicated senior interior architect, review material swatches, explore 3D layout options, and receive a free preliminary design concept and transparent BOQ for your home.'
+  }
+];
+
+export const FEATURED_PROJECTS = SAMPLE_PROJECTS;
+export const MILESTONES = MILESTONE_ROADMAP;
+
 export const STUDIO_LOCATIONS: StudioLocation[] = [
   {
-    id: 'patiala-focal-point',
-    city: 'Patiala (Punjab)',
+    id: 'patiala-flagship',
+    city: 'Patiala',
     name: 'Patiala Flagship Factory & Studio',
     address: 'D-299 Focal Point, Patiala, Punjab 147001',
     phone: '+91 175 299 4445',
@@ -426,35 +465,4 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
   }
 ];
 
-export const FAQS: FAQItem[] = [
-  {
-    id: 'faq-1',
-    category: 'Process & Timelines',
-    question: 'How does the 45-day move-in guarantee work?',
-    answer: 'Once 3D designs and engineering drawings are approved, our automated factory manufactures all modular components. On-site installation takes only 15–20 days. If we miss the 45-day handover deadline for modular works, we pay you rent for every day delayed.'
-  },
-  {
-    id: 'faq-2',
-    category: 'Pricing & Estimation',
-    question: 'Are there any hidden costs after the initial quotation?',
-    answer: 'No. We provide an itemized Bill of Quantities (BOQ) with fixed prices for materials, hardware, and labor. The price is locked upon signing the agreement, with zero surprises or escalation.'
-  },
-  {
-    id: 'faq-3',
-    category: 'Quality & Warranty',
-    question: 'What is covered under the 10-Year Warranty?',
-    answer: 'Our 10-year warranty covers all structural woodwork against delamination, borer, and termite infestation, as well as lifetime functional warranty on German hardware (Hettich/Blum hinges and drawer runners).'
-  },
-  {
-    id: 'faq-4',
-    category: 'Customization',
-    question: 'Can I customize finishes, colors, and internal wardrobe layouts?',
-    answer: 'Absolutely. Every single cabinet, shelf height, veneer grain, handle finish, and lighting strip is 100% custom-tailored to your lifestyle and taste.'
-  },
-  {
-    id: 'faq-5',
-    category: 'Experience Studio',
-    question: 'What happens during an Experience Studio visit?',
-    answer: 'You will meet your dedicated architect, explore full-scale kitchen mockups, test real hardware, feel veneer and quartz slabs, and receive a free preliminary 3D layout of your home.'
-  }
-];
+
