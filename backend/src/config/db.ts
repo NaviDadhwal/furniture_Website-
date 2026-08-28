@@ -3,6 +3,9 @@ import { env } from './env.js';
 import { logger } from '../utils/logger.js';
 
 export async function connectDB(): Promise<void> {
+  if (mongoose.connection.readyState >= 1) {
+    return;
+  }
   try {
     mongoose.set('strictQuery', true);
     await mongoose.connect(env.MONGODB_URI, {
@@ -14,7 +17,9 @@ export async function connectDB(): Promise<void> {
     logger.info('✅ MongoDB connected successfully to ' + mongoose.connection.name);
   } catch (error) {
     logger.error('❌ Failed to connect to MongoDB:', error);
-    process.exit(1);
+    if (process.env.VERCEL !== '1') {
+      process.exit(1);
+    }
   }
 }
 
