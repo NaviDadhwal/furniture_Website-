@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
   };
 
   return (
-    <section className="relative min-h-[85vh] sm:min-h-[90vh] lg:min-h-[94vh] flex items-center justify-center pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-16 overflow-hidden bg-[#1E1815]">
+    <section className="relative min-h-[85vh] sm:min-h-[90vh] lg:min-h-[94vh] flex flex-col justify-start lg:justify-center items-center pt-24 sm:pt-28 lg:pt-36 pb-12 sm:pb-16 overflow-hidden bg-[#1E1815]">
       {/* Background Video with Instant Streaming & Autoplay */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         <video
@@ -124,23 +124,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
       {/* Content Container */}
       <div className="relative w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 text-center text-white z-10">
         {/* Floating Top Badge */}
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#2C221E]/60 backdrop-blur-md border border-[#D1BB9E]/40 text-[#D1BB9E] text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest mb-3.5 sm:mb-6 animate-float shadow-lg">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#2C221E]/60 backdrop-blur-md border border-[#D1BB9E]/40 text-[#D1BB9E] text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest mb-3 sm:mb-4 lg:mb-6 animate-float shadow-lg">
           <Sparkles className="w-3.5 h-3.5 text-[#D1BB9E]" />
           <span>Bespoke Luxury Interiors & Modular Craftsmanship</span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="font-serif-luxury font-bold text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15] sm:leading-[1.12] tracking-tight max-w-5xl mx-auto text-[#FEFAF6] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+        <h1 className="font-serif-luxury font-bold text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.15] sm:leading-[1.12] tracking-tight max-w-5xl mx-auto text-[#FEFAF6] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
           Crafting <span className="gold-gradient-text italic font-normal">Sacred Sanctuaries</span> & Timeless Homes
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="mt-3 sm:mt-5 text-xs sm:text-base md:text-lg text-[#EAD8C0] max-w-3xl mx-auto leading-relaxed font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+        <p className="mt-2.5 sm:mt-4 text-xs sm:text-sm md:text-base lg:text-lg text-[#EAD8C0] max-w-3xl mx-auto leading-relaxed font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
           Where timeless Italian aesthetics meet sacred harmonious architecture. Experience precision modular engineering, 45-day guaranteed handover, and a 10-year warranty.
         </p>
 
         {/* Dual Primary Action Buttons */}
-        <div className="mt-5 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-md mx-auto">
+        <div className="mt-5 sm:mt-7 lg:mt-9 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-md mx-auto">
           <Link
             href="/cost-estimator"
             className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] hover:bg-[#8F795E] font-bold text-sm transition-all shadow-[0_8px_24px_rgba(167,146,119,0.4)] hover:shadow-xl active:scale-95 flex items-center justify-center gap-2 group cursor-pointer border border-[#FEFAF6]/20"
@@ -160,7 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
         </div>
 
         {/* Trust Badges Strip */}
-        <div className="mt-6 sm:mt-12 pt-4 sm:pt-8 border-t border-[#D1BB9E]/25 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-5xl mx-auto text-left">
+        <div className="mt-6 sm:mt-8 lg:mt-12 pt-4 sm:pt-6 lg:pt-8 border-t border-[#D1BB9E]/25 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3.5 max-w-5xl mx-auto text-left">
           <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 rounded-2xl bg-[#2C221E]/75 backdrop-blur-md border border-[#D1BB9E]/30 shadow-md">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#A79277] text-[#FEFAF6] flex items-center justify-center flex-shrink-0 font-bold text-xs shadow-inner">
               45D
