@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Heart, Sparkles, Flame, Eye } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ChevronLeft, ChevronRight, Heart, Sparkles, Flame, Check, Plus } from 'lucide-react';
 import { LookbookDesignItem } from '@/lib/categoriesData';
+import { useDesignSelection } from '@/context/DesignSelectionContext';
 
 interface TrendingCarouselProps {
   categoryTitle: string;
@@ -16,12 +17,7 @@ export const TrendingCarousel: React.FC<TrendingCarouselProps> = ({
   onOpenConsultation,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
-
-  const toggleFavorite = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  const { isDesignSelected, toggleDesign, addDesign } = useDesignSelection();
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -79,11 +75,44 @@ export const TrendingCarousel: React.FC<TrendingCarouselProps> = ({
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {items.map((item) => {
-          const isFav = !!favorites[item.id];
+          const isSelected = isDesignSelected(item.id || item.title);
+
+          const handleToggle = (e: React.MouseEvent) => {
+            e.stopPropagation();
+            toggleDesign({
+              productId: item.id,
+              id: item.id,
+              title: item.title,
+              category: item.styleTag,
+              priceEst: item.priceEst,
+              image: item.image,
+              dimensions: item.dimensions,
+              styleTag: item.styleTag,
+            });
+          };
+
+          const handleGetQuote = () => {
+            addDesign({
+              productId: item.id,
+              id: item.id,
+              title: item.title,
+              category: item.styleTag,
+              priceEst: item.priceEst,
+              image: item.image,
+              dimensions: item.dimensions,
+              styleTag: item.styleTag,
+            });
+            onOpenConsultation();
+          };
+
           return (
             <div
               key={item.id}
-              className="w-[280px] sm:w-[320px] md:w-[340px] flex-shrink-0 bg-[#FEFAF6] rounded-2xl border border-[#D1BB9E] shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group"
+              className={`w-[280px] sm:w-[320px] md:w-[340px] flex-shrink-0 bg-[#FEFAF6] rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col group ${
+                isSelected
+                  ? 'border-[#A79277] ring-2 ring-[#A79277]/40 shadow-lg'
+                  : 'border-[#D1BB9E] shadow-xs hover:shadow-xl'
+              }`}
             >
               {/* Card Image with Badges & Wishlist Heart */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAD8C0]">
@@ -100,17 +129,17 @@ export const TrendingCarousel: React.FC<TrendingCarouselProps> = ({
                   <span>Trending</span>
                 </div>
 
-                {/* Wishlist Heart Toggle */}
+                {/* Wishlist Heart / Shortlist Toggle */}
                 <button
-                  onClick={(e) => toggleFavorite(item.id, e)}
-                  aria-label="Save to favorites"
+                  onClick={handleToggle}
+                  aria-label={isSelected ? 'Remove from estimate' : 'Add to estimate'}
                   className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
-                    isFav
-                      ? 'bg-red-500 text-white scale-110'
+                    isSelected
+                      ? 'bg-red-500 text-white scale-105'
                       : 'bg-[#FEFAF6]/90 text-[#2C221E] hover:bg-[#FEFAF6] hover:scale-105'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${isFav ? 'fill-white' : ''}`} />
+                  <Heart className={`w-4 h-4 ${isSelected ? 'fill-white' : ''}`} />
                 </button>
 
                 {/* Bottom Dimension Pill */}
@@ -152,8 +181,8 @@ export const TrendingCarousel: React.FC<TrendingCarouselProps> = ({
                   </div>
 
                   <button
-                    onClick={onOpenConsultation}
-                    className="px-3.5 py-1.5 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer active:scale-95"
+                    onClick={handleGetQuote}
+                    className="px-3.5 py-1.5 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer active:scale-95 border border-[#FEFAF6]/20"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>Get Quote</span>

@@ -2,6 +2,16 @@ import { z } from 'zod';
 
 const phoneRegex = /^[0-9+ -]{10,15}$/;
 
+export const selectedProductSchema = z.object({
+  productId: z.string().optional(),
+  title: z.string().min(1, 'Product title is required'),
+  category: z.string().optional(),
+  priceEst: z.string().optional(),
+  image: z.string().min(1, 'Product image is required'),
+  dimensions: z.string().optional(),
+  styleTag: z.string().optional()
+});
+
 export const calculateEstimateSchema = z.object({
   body: z.object({
     name: z.string().min(2, 'Name must be at least 2 characters').trim(),
@@ -11,6 +21,7 @@ export const calculateEstimateSchema = z.object({
     propertyType: z.string().min(1, 'Property type is required').trim(),
     luxuryTier: z.enum(['Essentials', 'Luxury', 'Ultra Luxury']).default('Luxury'),
     selectedAreas: z.array(z.string()).min(1, 'Please select at least one area'),
+    selectedProducts: z.array(selectedProductSchema).optional().default([]),
     preferredContactTime: z.string().optional()
   })
 });
@@ -23,6 +34,7 @@ export const consultationSchema = z.object({
     city: z.string().min(2, 'City is required').trim(),
     propertyType: z.string().min(1, 'Property type is required').default('2 BHK'),
     luxuryTier: z.enum(['Essentials', 'Luxury', 'Ultra Luxury']).optional().default('Luxury'),
+    selectedProducts: z.array(selectedProductSchema).optional().default([]),
     preferredDate: z.string().optional(),
     preferredTimeSlot: z.string().optional(),
     notes: z.string().max(1000).optional()

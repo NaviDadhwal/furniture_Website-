@@ -119,11 +119,14 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
     }).format(val);
   };
 
-  // WhatsApp click-to-chat URL
+  // WhatsApp click-to-chat URL with shortlisted products
   const cleanPhone = lead.phone.replace(/\D/g, '');
   const waPhone = cleanPhone.startsWith('91') ? cleanPhone : `91${cleanPhone}`;
+  const shortlistedTitles = (lead.selectedProducts || []).map((p) => p.title).join(', ');
   const waText = encodeURIComponent(
-    `Hello ${lead.name}, this is Spiritual Home Solutions regarding your interior design inquiry for ${lead.propertyType}. How can we assist you today?`
+    shortlistedTitles
+      ? `Hello ${lead.name}, this is Spiritual Home Solutions regarding your interior design inquiry for ${lead.propertyType} and your shortlisted designs (${shortlistedTitles}). Our architect has prepared initial 3D concept notes. When is a good time for a quick 5-min call?`
+      : `Hello ${lead.name}, this is Spiritual Home Solutions regarding your interior design inquiry for ${lead.propertyType}. How can we assist you today?`
   );
   const whatsappUrl = `https://wa.me/${waPhone}?text=${waText}`;
 
@@ -204,6 +207,85 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               </div>
             )}
           </div>
+
+          {/* Customer Shortlisted Products & Reference Images */}
+          {lead.selectedProducts && lead.selectedProducts.length > 0 && (
+            <div className="p-5 rounded-2xl bg-amber-500/10 border border-[#A79277]/40 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#A79277]" />
+                  <h4 className="font-serif-luxury font-bold text-sm text-[#2C221E]">
+                    Client Shortlisted Designs ({lead.selectedProducts.length} Products Liked)
+                  </h4>
+                </div>
+                <span className="text-[11px] font-bold text-[#A79277] uppercase tracking-wider">
+                  Visual Quotation Context
+                </span>
+              </div>
+
+              {/* Grid of Shortlisted Products */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {lead.selectedProducts.map((prod, idx) => (
+                  <div
+                    key={idx}
+                    className="flex gap-3 p-3 rounded-2xl bg-white border border-[#D1BB9E] shadow-2xs hover:shadow-sm transition-all"
+                  >
+                    {/* Image Thumbnail with Link */}
+                    <a
+                      href={prod.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-[#EAD8C0] group cursor-pointer block border border-[#D1BB9E]/60"
+                      title="Open full reference image"
+                    >
+                      <img
+                        src={prod.image}
+                        alt={prod.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                        <ExternalLink className="w-4 h-4" />
+                      </div>
+                    </a>
+
+                    {/* Product Meta */}
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div>
+                        {prod.category && (
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-[#A79277] block">
+                            {prod.category}
+                          </span>
+                        )}
+                        <h5 className="font-serif-luxury font-bold text-xs text-[#2C221E] leading-snug line-clamp-2">
+                          {prod.title}
+                        </h5>
+                        {prod.dimensions && (
+                          <span className="text-[10px] text-[#8C7A75] block mt-0.5">
+                            {prod.dimensions}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between mt-1 pt-1 border-t border-[#EAD8C0]/40">
+                        <span className="text-[11px] font-bold text-[#2C221E]">
+                          {prod.priceEst || 'Approx. estimate'}
+                        </span>
+                        <a
+                          href={prod.image}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[10px] text-[#A79277] hover:underline flex items-center gap-0.5 font-semibold"
+                        >
+                          <span>View Image</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Client & Property Details Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

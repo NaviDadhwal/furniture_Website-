@@ -4,6 +4,16 @@ export type LeadStatus = 'New' | 'Contacted' | 'In Consultation' | 'Converted' |
 export type LeadSource = 'Calculator' | 'Consultation Modal' | 'Studio Visit' | 'Category Page';
 export type LuxuryTier = 'Essentials' | 'Luxury' | 'Ultra Luxury';
 
+export interface ISelectedProduct {
+  productId?: string;
+  title: string;
+  category?: string;
+  priceEst?: string;
+  image: string;
+  dimensions?: string;
+  styleTag?: string;
+}
+
 export interface ILead extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
@@ -13,6 +23,7 @@ export interface ILead extends Document {
   propertyType: string;
   luxuryTier: LuxuryTier;
   selectedAreas: string[];
+  selectedProducts: ISelectedProduct[];
   estimatedPriceMin: number;
   estimatedPriceMax: number;
   status: LeadStatus;
@@ -40,6 +51,17 @@ const LeadSchema = new Schema<ILead>(
       default: 'Essentials'
     },
     selectedAreas: [{ type: String }],
+    selectedProducts: [
+      {
+        productId: { type: String },
+        title: { type: String, required: true },
+        category: { type: String },
+        priceEst: { type: String },
+        image: { type: String, required: true },
+        dimensions: { type: String },
+        styleTag: { type: String }
+      }
+    ],
     estimatedPriceMin: { type: Number, default: 0 },
     estimatedPriceMax: { type: Number, default: 0 },
     status: {

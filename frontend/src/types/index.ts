@@ -38,6 +38,17 @@ export interface EstimateResult {
   formattedMax: string;
 }
 
+export interface SelectedProduct {
+  productId?: string;
+  id?: string;
+  title: string;
+  category?: string;
+  priceEst?: string;
+  image: string;
+  dimensions?: string;
+  styleTag?: string;
+}
+
 export interface LeadSubmissionPayload {
   name: string;
   phone: string;
@@ -45,6 +56,7 @@ export interface LeadSubmissionPayload {
   city: string;
   propertyType: PropertyType;
   selectedAreas: RoomArea[];
+  selectedProducts?: SelectedProduct[];
   luxuryTier: LuxuryTier;
   pincode?: string;
 }
@@ -56,6 +68,7 @@ export interface ConsultationPayload {
   city: string;
   propertyType?: PropertyType;
   luxuryTier?: LuxuryTier;
+  selectedProducts?: SelectedProduct[];
   preferredDate?: string;
   preferredTimeSlot?: string;
   notes?: string;
@@ -131,6 +144,7 @@ export interface LeadItem {
   propertyType: string;
   luxuryTier: LuxuryTier;
   selectedAreas?: string[];
+  selectedProducts?: SelectedProduct[];
   estimatedPriceMin?: number;
   estimatedPriceMax?: number;
   status: LeadStatus;

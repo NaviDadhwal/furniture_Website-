@@ -316,6 +316,15 @@ These codes can appear on **any** endpoint.
   propertyType:      string                           // e.g. "3 BHK"
   luxuryTier:        "Essentials" | "Luxury" | "Ultra Luxury"
   selectedAreas:     string[]
+  selectedProducts:  {                                // Client-shortlisted items
+    productId?: string
+    title:      string
+    category?:  string
+    priceEst?:  string
+    image:      string
+    dimensions?: string
+    styleTag?:  string
+  }[]
   estimatedPriceMin: number                           // in INR
   estimatedPriceMax: number                           // in INR
   status:            "New" | "Contacted" | "In Consultation" | "Converted" | "Closed"

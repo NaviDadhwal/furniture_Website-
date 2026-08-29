@@ -567,11 +567,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                           <span className="font-semibold text-[#2C221E] block">
                             {lead.propertyType}
                           </span>
-                          <span className="text-[10px] text-[#7B6A60]">
-                            {lead.selectedAreas && lead.selectedAreas.length > 0
-                              ? `${lead.selectedAreas.length} configured spaces`
-                              : 'Full Home'}
-                          </span>
+                          {lead.selectedProducts && lead.selectedProducts.length > 0 ? (
+                            <div className="flex items-center gap-1.5 mt-1">
+                              <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold flex items-center gap-1">
+                                <Layers className="w-3 h-3 text-[#A79277]" />
+                                {lead.selectedProducts.length} {lead.selectedProducts.length === 1 ? 'Design' : 'Designs'} Liked
+                              </span>
+                              <div className="flex items-center -space-x-1.5">
+                                {lead.selectedProducts.slice(0, 2).map((p, idx) => (
+                                  <img
+                                    key={idx}
+                                    src={p.image}
+                                    alt={p.title}
+                                    className="w-4 h-4 rounded-full object-cover border border-[#2C221E]/20"
+                                    title={p.title}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          ) : (
+                            <span className="text-[10px] text-[#7B6A60]">
+                              {lead.selectedAreas && lead.selectedAreas.length > 0
+                                ? `${lead.selectedAreas.length} configured spaces`
+                                : 'Full Home'}
+                            </span>
+                          )}
                         </td>
 
                         {/* Luxury Tier */}

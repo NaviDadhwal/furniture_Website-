@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { AppProviders } from '@/components/providers/AppProviders';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -55,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="antialiased selection:bg-[#A79277] selection:text-[#FEFAF6]">
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

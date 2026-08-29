@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Heart, Sparkles } from 'lucide-react';
+import React from 'react';
+import { Heart, Sparkles, Check, Plus } from 'lucide-react';
 import { LookbookDesignItem } from '@/lib/categoriesData';
+import { useDesignSelection } from '@/context/DesignSelectionContext';
 
 interface LookbookCardProps {
   item: LookbookDesignItem;
@@ -13,10 +14,45 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
   item,
   onOpenConsultation,
 }) => {
-  const [isFav, setIsFav] = useState(false);
+  const { isDesignSelected, toggleDesign, addDesign } = useDesignSelection();
+  const isSelected = isDesignSelected(item.id || item.title);
+
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toggleDesign({
+      productId: item.id,
+      id: item.id,
+      title: item.title,
+      category: item.styleTag,
+      priceEst: item.priceEst,
+      image: item.image,
+      dimensions: item.dimensions,
+      styleTag: item.styleTag,
+    });
+  };
+
+  const handleGetQuote = () => {
+    addDesign({
+      productId: item.id,
+      id: item.id,
+      title: item.title,
+      category: item.styleTag,
+      priceEst: item.priceEst,
+      image: item.image,
+      dimensions: item.dimensions,
+      styleTag: item.styleTag,
+    });
+    onOpenConsultation();
+  };
 
   return (
-    <div className="bg-[#FEFAF6] rounded-2xl border border-[#D1BB9E] shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group h-full">
+    <div
+      className={`bg-[#FEFAF6] rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col group h-full ${
+        isSelected
+          ? 'border-[#A79277] ring-2 ring-[#A79277]/40 shadow-lg'
+          : 'border-[#D1BB9E] shadow-xs hover:shadow-xl'
+      }`}
+    >
       {/* Card Image Container */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAD8C0]">
         <img
@@ -26,20 +62,40 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-        {/* Favorite Wishlist Heart Toggle */}
+        {/* Multi-Select Checkmark Toggle (Top Left) */}
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsFav(!isFav);
-          }}
+          onClick={handleToggle}
+          aria-label={isSelected ? 'Remove from estimate' : 'Add to estimate'}
+          className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-md backdrop-blur-md ${
+            isSelected
+              ? 'bg-emerald-600 text-white scale-105 ring-2 ring-white/50'
+              : 'bg-[#2C221E]/80 text-[#FEFAF6] hover:bg-[#2C221E] hover:scale-105'
+          }`}
+        >
+          {isSelected ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              <span>Shortlisted</span>
+            </>
+          ) : (
+            <>
+              <Plus className="w-3.5 h-3.5 text-[#D1BB9E]" />
+              <span>Shortlist</span>
+            </>
+          )}
+        </button>
+
+        {/* Favorite Wishlist Heart Toggle (Top Right) */}
+        <button
+          onClick={handleToggle}
           aria-label="Save to favorites"
           className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
-            isFav
-              ? 'bg-red-500 text-white scale-110'
+            isSelected
+              ? 'bg-red-500 text-white scale-105'
               : 'bg-[#FEFAF6]/90 text-[#2C221E] hover:bg-[#FEFAF6] hover:scale-105'
           }`}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-white' : ''}`} />
+          <Heart className={`w-4 h-4 ${isSelected ? 'fill-white' : ''}`} />
         </button>
 
         {/* Dimension Badge */}
@@ -81,8 +137,8 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
           </div>
 
           <button
-            onClick={onOpenConsultation}
-            className="px-4 py-2 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
+            onClick={handleGetQuote}
+            className="px-4 py-2 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 border border-[#FEFAF6]/20"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Get Free Quote</span>
@@ -92,3 +148,4 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
     </div>
   );
 };
+

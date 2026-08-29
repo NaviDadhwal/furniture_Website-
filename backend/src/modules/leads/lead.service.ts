@@ -1,4 +1,4 @@
-import { Lead, LuxuryTier, LeadStatus, LeadSource } from './lead.model.js';
+import { Lead, LuxuryTier, LeadStatus, LeadSource, ISelectedProduct } from './lead.model.js';
 import { escapeRegex } from '../../utils/regex.js';
 
 interface CalculateInput {
@@ -9,6 +9,7 @@ interface CalculateInput {
   propertyType: string;
   luxuryTier: LuxuryTier;
   selectedAreas: string[];
+  selectedProducts?: ISelectedProduct[];
   preferredContactTime?: string;
 }
 
@@ -19,6 +20,7 @@ interface ConsultationInput {
   city: string;
   propertyType: string;
   luxuryTier: LuxuryTier;
+  selectedProducts?: ISelectedProduct[];
   preferredDate?: string;
   preferredTimeSlot?: string;
   notes?: string;
@@ -120,6 +122,7 @@ export class LeadService {
       propertyType: input.propertyType,
       luxuryTier: input.luxuryTier,
       selectedAreas: input.selectedAreas,
+      selectedProducts: input.selectedProducts || [],
       estimatedPriceMin,
       estimatedPriceMax,
       status: 'New',
@@ -146,7 +149,8 @@ export class LeadService {
       formattedEstimate,
       luxuryTier: input.luxuryTier,
       propertyType: input.propertyType,
-      selectedAreas: input.selectedAreas
+      selectedAreas: input.selectedAreas,
+      selectedProducts: lead.selectedProducts
     };
   }
 
@@ -165,6 +169,7 @@ export class LeadService {
       propertyType: input.propertyType,
       luxuryTier: input.luxuryTier,
       selectedAreas: ['Modular Kitchen', 'Master Bedroom', 'Living Room'],
+      selectedProducts: input.selectedProducts || [],
       estimatedPriceMin,
       estimatedPriceMax,
       status: 'New',

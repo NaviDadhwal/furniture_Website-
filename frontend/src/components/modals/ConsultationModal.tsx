@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { X, Sparkles, CheckCircle2, ShieldCheck, Layers, Trash2, Info } from 'lucide-react';
 import { CITIES, PROPERTY_TYPES, LUXURY_TIERS } from '@/lib/constants';
 import { submitConsultationLead } from '@/lib/api';
 import { PropertyType, LuxuryTier } from '@/types';
+import { useDesignSelection } from '@/context/DesignSelectionContext';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -12,6 +13,14 @@ interface ConsultationModalProps {
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }) => {
+  const {
+    selectedDesigns,
+    totalCount,
+    estimatedCost,
+    removeDesign,
+    clearSelections,
+  } = useDesignSelection();
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -40,7 +49,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
     setErrorMessage('');
 
     try {
-      const res = await submitConsultationLead(formData);
+      const res = await submitConsultationLead({
+        ...formData,
+        selectedProducts: selectedDesigns,
+      });
       if (res.success) {
         setIsSubmitted(true);
       } else {
@@ -106,6 +118,63 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               {errorMessage && (
                 <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium border border-rose-200">
                   {errorMessage}
+                </div>
+              )}
+
+              {/* Shortlisted Products Summary Box */}
+              {selectedDesigns.length > 0 && (
+                <div className="p-4 rounded-2xl bg-amber-500/10 border border-[#A79277]/40 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C221E]">
+                      <Layers className="w-4 h-4 text-[#A79277]" />
+                      <span>{selectedDesigns.length} Shortlisted Designs Included</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#A79277]">
+                      Est: {estimatedCost.formatted}
+                    </span>
+                  </div>
+
+                  {/* Horizontal Thumbnails Carousel */}
+                  <div
+                    className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none"
+                    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                  >
+                    {selectedDesigns.map((design) => (
+                      <div
+                        key={design.id || design.productId || design.title}
+                        className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-white border border-[#D1BB9E] flex-shrink-0 shadow-2xs"
+                      >
+                        <img
+                          src={design.image}
+                          alt={design.title}
+                          className="w-10 h-10 rounded-lg object-cover bg-[#EAD8C0]"
+                        />
+                        <div className="text-left">
+                          <p className="text-[11px] font-bold text-[#2C221E] max-w-[130px] truncate leading-tight">
+                            {design.title}
+                          </p>
+                          <span className="text-[10px] text-[#A79277] font-semibold block">
+                            {design.priceEst || 'Approx. quote'}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeDesign(design.id || design.productId || design.title)}
+                          className="text-gray-400 hover:text-red-500 p-0.5 ml-1 cursor-pointer transition-colors"
+                          title="Remove design"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-[10px] text-[#8C7A75] flex items-center gap-1">
+                    <Info className="w-3 h-3 text-[#A79277] flex-shrink-0" />
+                    <span>
+                      Approximate cost subject to customization, on-site measurements & material selection.
+                    </span>
+                  </p>
                 </div>
               )}
 

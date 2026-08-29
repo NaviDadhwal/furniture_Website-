@@ -13,6 +13,8 @@ import { TrendingCarousel } from './TrendingCarousel';
 import { LookbookGrid } from './LookbookGrid';
 import { DesignConsultationCTA } from './DesignConsultationCTA';
 
+import { DesignShortlistDrawer } from './DesignShortlistDrawer';
+
 interface LookbookViewProps {
   initialSlug?: string;
 }
@@ -39,7 +41,6 @@ export const LookbookView: React.FC<LookbookViewProps> = ({
   };
 
   const totalResults = activeCategory.lookbookItems?.length || 0;
-
 
   return (
     <main className="min-h-screen bg-[#FEFAF6] text-[#2C221E] flex flex-col justify-between">
@@ -80,7 +81,12 @@ export const LookbookView: React.FC<LookbookViewProps> = ({
         />
       </div>
 
-      {/* 7. Global Footer & Modals */}
+      {/* 7. Global Shortlist Floating Widget & Slide-Over Drawer */}
+      <DesignShortlistDrawer
+        onOpenConsultation={() => setConsultationOpen(true)}
+      />
+
+      {/* 8. Global Footer & Modals */}
       <Footer onOpenConsultation={() => setConsultationOpen(true)} />
       <FloatingCTA onOpenConsultation={() => setConsultationOpen(true)} />
 
