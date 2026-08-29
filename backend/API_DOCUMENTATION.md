@@ -653,12 +653,12 @@ Creates a lead with `source: "Consultation Modal"`.
 ```json
 {
   "name": "Priya Mehta",                // required, min 2 chars
-  "phone": "9123456789",               // required
+  "phone": "9123456789",               // required, valid 10-digit mobile number starting with 6-9
   "email": "priya@example.com",        // optional
-  "city": "Pune",                      // required
+  "city": "Pune",                      // required, any valid city
   "propertyType": "2 BHK",            // optional, default "2 BHK"
   "luxuryTier": "Essentials",         // optional, default "Luxury"
-  "preferredDate": "2026-09-05",       // optional, ISO date string
+  "preferredDate": "2026-09-05",       // required, ISO date string (compulsory)
   "preferredTimeSlot": "Afternoon (2pm - 5pm)", // optional
   "notes": "Looking for modular kitchen." // optional, max 1000 chars
 }
@@ -684,7 +684,7 @@ Creates a lead with `source: "Consultation Modal"`.
 
 | Scenario | HTTP | Code |
 |----------|------|------|
-| Missing `name` or `phone` or `city` | 400 | `VALIDATION_ERROR` |
+| Missing `name`, invalid `phone`, missing `city`, or missing `preferredDate` | 400 | `VALIDATION_ERROR` |
 | `notes` exceeds 1000 characters | 400 | `VALIDATION_ERROR` |
 
 ---

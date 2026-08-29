@@ -98,6 +98,8 @@ export const CalculatorPromoCard: React.FC = () => {
   );
 };
 
+import { CityAutocompleteInput } from '@/components/ui/CityAutocompleteInput';
+
 // 3. In-Grid Dual-Height Lead Generation Form Card (Matching Video)
 export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
   categoryTitle,
@@ -108,11 +110,25 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
   const [whatsappOptIn, setWhatsappOptIn] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !phone || !city) {
-      alert('Please fill all required fields.');
+    setErrorMsg('');
+
+    if (!name.trim() || name.trim().length < 2) {
+      setErrorMsg('Please enter your name (min 2 characters).');
+      return;
+    }
+
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setErrorMsg('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (!city.trim()) {
+      setErrorMsg('Please type or select your city.');
       return;
     }
 
@@ -120,8 +136,9 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
     try {
       await submitConsultationLead({
         name,
-        phone,
+        phone: cleanPhone,
         city,
+        preferredDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
         notes: `Lookbook Inquiry: ${categoryTitle}`,
       });
       setSubmitted(true);
@@ -155,7 +172,7 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
         </p>
 
         {submitted ? (
-          <div className="mt-6 p-4 rounded-xl bg-[#EAD8C0]/40 border border-[#A79277] text-center space-y-2">
+          <div className="mt-6 p-4 rounded-xl bg-[#EAD8C0]/40 border border-[#A79277] text-center space-y-2 animate-in zoom-in">
             <CheckCircle2 className="w-8 h-8 text-[#A79277] mx-auto" />
             <h4 className="font-serif-luxury font-bold text-base text-[#2C221E]">
               Thank you for connecting!
@@ -166,6 +183,12 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+            {errorMsg && (
+              <div className="p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200">
+                {errorMsg}
+              </div>
+            )}
+
             <div>
               <label className="block text-[11px] font-semibold text-[#2C221E] mb-1">
                 Your Name *
@@ -173,6 +196,7 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
               <input
                 type="text"
                 required
+                minLength={2}
                 placeholder="e.g. Aditi Roy"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -184,36 +208,31 @@ export const LeadGenFormPromoCard: React.FC<{ categoryTitle: string }> = ({
               <label className="block text-[11px] font-semibold text-[#2C221E] mb-1">
                 Mobile Number *
               </label>
-              <input
-                type="tel"
-                required
-                placeholder="e.g. 9876543210"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
-              />
+              <div className="flex rounded-xl border border-[#D1BB9E] overflow-hidden focus-within:border-[#A79277] focus-within:ring-1 focus-within:ring-[#A79277] bg-[#FEFAF6]">
+                <div className="flex items-center gap-1 px-2.5 bg-[#EAD8C0]/40 border-r border-[#D1BB9E] text-xs font-bold text-[#2C221E] select-none">
+                  <span>🇮🇳</span>
+                  <span>+91</span>
+                </div>
+                <input
+                  type="tel"
+                  required
+                  maxLength={10}
+                  pattern="[0-9]{10}"
+                  placeholder="10-digit mobile"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                  className="flex-1 px-3 py-2 text-xs text-[#2C221E] outline-none bg-transparent"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-[#2C221E] mb-1">
-                Property City *
-              </label>
-              <select
-                required
+              <CityAutocompleteInput
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
-              >
-                <option value="">Select City</option>
-                <option value="Patiala">Patiala</option>
-                <option value="Chandigarh">Chandigarh / Tri-City</option>
-                <option value="Bangalore">Bangalore</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Pune">Pune</option>
-                <option value="Delhi NCR">Delhi NCR</option>
-                <option value="Hyderabad">Hyderabad</option>
-                <option value="Other">Other City</option>
-              </select>
+                onChange={(newCity) => setCity(newCity)}
+                required
+                label="Property City *"
+              />
             </div>
 
             {/* WhatsApp Updates Checkbox */}

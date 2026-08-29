@@ -7,6 +7,8 @@ import { submitConsultationLead } from '@/lib/api';
 import { PropertyType, LuxuryTier } from '@/types';
 import { useDesignSelection } from '@/context/DesignSelectionContext';
 
+import { CityAutocompleteInput } from '@/components/ui/CityAutocompleteInput';
+
 interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -20,6 +22,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
     removeDesign,
     clearSelections,
   } = useDesignSelection();
+
+  // Tomorrow's date in YYYY-MM-DD for min date picker
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
 
   const [formData, setFormData] = useState({
     name: '',
@@ -41,16 +46,43 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) {
-      setErrorMessage('Please enter your name and valid phone number');
+    setErrorMessage('');
+
+    // 1. Validate Full Name
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      setErrorMessage('Please enter your full name (minimum 2 characters).');
       return;
     }
+
+    // 2. Validate 10-digit Indian Mobile Number
+    const cleanPhone = formData.phone.replace(/\D/g, '');
+    if (cleanPhone.length !== 10) {
+      setErrorMessage('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setErrorMessage('Mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.');
+      return;
+    }
+
+    // 3. Validate Compulsory City
+    if (!formData.city.trim()) {
+      setErrorMessage('Please type or select your city.');
+      return;
+    }
+
+    // 4. Validate Compulsory Preferred Consultation Date
+    if (!formData.preferredDate) {
+      setErrorMessage('Please select a preferred consultation date.');
+      return;
+    }
+
     setIsSubmitting(true);
-    setErrorMessage('');
 
     try {
       const res = await submitConsultationLead({
         ...formData,
+        phone: cleanPhone,
         selectedProducts: selectedDesigns,
       });
       if (res.success) {
@@ -98,7 +130,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                 Consultation Confirmed!
               </h4>
               <p className="text-sm text-[#57483E] mt-2 max-w-sm mx-auto">
-                Thank you, <strong>{formData.name}</strong>. Our senior interior architect for <strong>{formData.city}</strong> will contact you at <strong>{formData.phone}</strong> within 2 business hours.
+                Thank you, <strong>{formData.name}</strong>. Our senior interior architect for <strong>{formData.city}</strong> will contact you at <strong>+91 {formData.phone}</strong> on <strong>{new Date(formData.preferredDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>.
               </p>
               <div className="mt-6 pt-6 border-t border-[#EAD8C0] flex items-center justify-center gap-2 text-xs text-[#8C7A75]">
                 <ShieldCheck className="w-4 h-4 text-[#A79277]" /> 100% Confidential • Zero spam guarantee
@@ -116,8 +148,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {errorMessage && (
-                <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium border border-rose-200">
-                  {errorMessage}
+                <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200 flex items-center gap-2 animate-in fade-in">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                  <span>{errorMessage}</span>
                 </div>
               )}
 
@@ -179,6 +212,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* 1. Compulsory Name */}
                 <div>
                   <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Your Name *
@@ -186,29 +220,45 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   <input
                     type="text"
                     required
+                    minLength={2}
                     placeholder="e.g. Vikram Sharma"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white placeholder:text-[#8C7A75]/60"
                   />
                 </div>
 
+                {/* 2. Compulsory Phone with +91 Prefix */}
                 <div>
                   <label className="block text-xs font-semibold text-[#2C221E] mb-1">
-                    Phone Number *
+                    Mobile Number *
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="10-digit mobile number"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
-                  />
+                  <div className="flex rounded-xl border border-[#D1BB9E] overflow-hidden focus-within:border-[#A79277] focus-within:ring-1 focus-within:ring-[#A79277] bg-white transition-all">
+                    <div className="flex items-center gap-1.5 px-3 bg-[#EAD8C0]/35 border-r border-[#D1BB9E] text-xs font-bold text-[#2C221E] select-none">
+                      <span className="text-sm">🇮🇳</span>
+                      <span>+91</span>
+                    </div>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      placeholder="10-digit number"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                        })
+                      }
+                      className="flex-1 px-3 py-2.5 text-sm text-[#2C221E] outline-none bg-transparent placeholder:text-[#8C7A75]/60"
+                    />
+                  </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* 3. Optional Email */}
                 <div>
                   <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Email ID (Optional)
@@ -218,25 +268,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="name@domain.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white placeholder:text-[#8C7A75]/60"
                   />
                 </div>
 
+                {/* 4. Compulsory Flexible City with Autocomplete */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
-                    City *
-                  </label>
-                  <select
+                  <CityAutocompleteInput
                     value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
-                  >
-                    {CITIES.map((city) => (
-                      <option key={city} value={city}>
-                        {city}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(newCity) => setFormData({ ...formData, city: newCity })}
+                    required
+                    label="City *"
+                  />
                 </div>
               </div>
 
@@ -247,8 +290,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   </label>
                   <select
                     value={formData.propertyType}
-                    onChange={(e) => setFormData({ ...formData, propertyType: e.target.value as PropertyType })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    onChange={(e) =>
+                      setFormData({ ...formData, propertyType: e.target.value as PropertyType })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
                   >
                     {PROPERTY_TYPES.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -264,8 +309,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   </label>
                   <select
                     value={formData.luxuryTier}
-                    onChange={(e) => setFormData({ ...formData, luxuryTier: e.target.value as LuxuryTier })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    onChange={(e) =>
+                      setFormData({ ...formData, luxuryTier: e.target.value as LuxuryTier })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
                   >
                     {LUXURY_TIERS.map((tier) => (
                       <option key={tier.id} value={tier.id}>
@@ -277,15 +324,19 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* 5. Compulsory Preferred Date with min date */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
-                    Preferred Date
+                  <label className="block text-xs font-semibold text-[#2C221E] mb-1 flex items-center justify-between">
+                    <span>Preferred Date *</span>
+                    <span className="text-[10px] text-[#8C7A75]">Compulsory</span>
                   </label>
                   <input
                     type="date"
+                    required
+                    min={tomorrow}
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
                   />
                 </div>
 
@@ -295,8 +346,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   </label>
                   <select
                     value={formData.preferredTimeSlot}
-                    onChange={(e) => setFormData({ ...formData, preferredTimeSlot: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white"
+                    onChange={(e) =>
+                      setFormData({ ...formData, preferredTimeSlot: e.target.value })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
                   >
                     <option value="Morning (10am - 1pm)">Morning (10am - 1pm)</option>
                     <option value="Afternoon (2pm - 5pm)">Afternoon (2pm - 5pm)</option>
@@ -314,16 +367,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   placeholder="e.g. Need open kitchen island with bar counter & pet-friendly fabrics"
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none resize-none bg-white"
+                  className="w-full px-4 py-2 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none resize-none bg-white placeholder:text-[#8C7A75]/60"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer border border-[#FEFAF6]/20"
+                className="w-full py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer border border-[#FEFAF6]/20 flex items-center justify-center gap-2"
               >
-                {isSubmitting ? 'Scheduling Session...' : 'Confirm Free 3D Consultation →'}
+                <Sparkles className="w-4 h-4 text-[#FEFAF6]" />
+                <span>{isSubmitting ? 'Scheduling Session...' : 'Confirm Free 3D Consultation →'}</span>
               </button>
             </form>
           )}

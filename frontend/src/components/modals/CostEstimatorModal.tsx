@@ -5,6 +5,7 @@ import { X, Sparkles, Check, ArrowRight, ArrowLeft, CheckCircle2, ShieldCheck, R
 import { PROPERTY_TYPES, ROOM_AREAS, LUXURY_TIERS, CITIES } from '@/lib/constants';
 import { calculateLocalEstimate, submitEstimateLead } from '@/lib/api';
 import { PropertyType, LuxuryTier, RoomArea, EstimateResult } from '@/types';
+import { CityAutocompleteInput } from '@/components/ui/CityAutocompleteInput';
 
 interface CostEstimatorModalProps {
   isOpen: boolean;
@@ -29,15 +30,16 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
     'Modular Kitchen',
     'Master Bedroom',
     'Dining Area',
-    'Pooja Unit',
   ]);
   const [luxuryTier, setLuxuryTier] = useState<LuxuryTier>('Luxury');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [city, setCity] = useState('Bangalore');
+  const [notes, setNotes] = useState('');
+  const [whatsappOptIn, setWhatsappOptIn] = useState(true);
 
-  // Submission & Result state
+  // Calculation & Submission State
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<EstimateResult | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
@@ -88,17 +90,30 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
 
   const handleCalculateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || phone.length < 10) {
-      setErrorMessage('Please provide your name and 10-digit mobile number');
+    setErrorMessage('');
+
+    if (!name.trim() || name.trim().length < 2) {
+      setErrorMessage('Please provide your full name (min 2 characters).');
       return;
     }
-    setErrorMessage('');
+
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
+      setErrorMessage('Please provide a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    if (!city.trim()) {
+      setErrorMessage('Please type or select your city.');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       const res = await submitEstimateLead({
         name,
-        phone,
+        phone: cleanPhone,
         email,
         city,
         propertyType,
@@ -470,12 +485,13 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
                       </div>
                     )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4 items-end">
                       <div>
                         <label className="block text-[11px] font-semibold text-[#57483E] mb-1">Your Name *</label>
                         <input
                           type="text"
                           required
+                          minLength={2}
                           placeholder="e.g. Rahul Sharma"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
@@ -484,14 +500,22 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
                       </div>
                       <div>
                         <label className="block text-[11px] font-semibold text-[#57483E] mb-1">Mobile Number *</label>
-                        <input
-                          type="tel"
-                          required
-                          placeholder="10-digit mobile"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="w-full px-3 py-2 rounded-xl border border-[#D1BB9E] text-xs text-[#2C221E] focus:border-[#A79277] outline-none bg-[#FEFAF6]"
-                        />
+                        <div className="flex rounded-xl border border-[#D1BB9E] overflow-hidden focus-within:border-[#A79277] bg-[#FEFAF6]">
+                          <div className="flex items-center gap-1 px-2 bg-[#EAD8C0]/40 border-r border-[#D1BB9E] text-[11px] font-bold text-[#2C221E] select-none">
+                            <span>🇮🇳</span>
+                            <span>+91</span>
+                          </div>
+                          <input
+                            type="tel"
+                            required
+                            maxLength={10}
+                            pattern="[0-9]{10}"
+                            placeholder="10-digit mobile"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                            className="flex-1 px-2.5 py-2 text-xs text-[#2C221E] outline-none bg-transparent"
+                          />
+                        </div>
                       </div>
                       <div>
                         <label className="block text-[11px] font-semibold text-[#57483E] mb-1">Email ID (Optional)</label>
@@ -504,16 +528,12 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#57483E] mb-1">City</label>
-                        <select
+                        <CityAutocompleteInput
                           value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#D1BB9E] text-xs text-[#2C221E] focus:border-[#A79277] outline-none bg-[#FEFAF6]"
-                        >
-                          {CITIES.map((c) => (
-                            <option key={c} value={c}>{c}</option>
-                          ))}
-                        </select>
+                          onChange={(newCity) => setCity(newCity)}
+                          required
+                          label="City *"
+                        />
                       </div>
                     </div>
 

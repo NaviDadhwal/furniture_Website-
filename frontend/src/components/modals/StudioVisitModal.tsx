@@ -159,6 +159,7 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                   <input
                     type="text"
                     required
+                    minLength={2}
                     placeholder="Full Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -170,28 +171,42 @@ export const StudioVisitModal: React.FC<StudioVisitModalProps> = ({ isOpen, onCl
                   <label className="block text-xs font-semibold text-[#2C221E] mb-1">
                     Mobile Number *
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="10-digit mobile number"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
-                  />
+                  <div className="flex rounded-xl border border-[#D1BB9E] overflow-hidden focus-within:border-[#A79277] bg-white transition-all">
+                    <div className="flex items-center gap-1 px-3 bg-[#EAD8C0]/35 border-r border-[#D1BB9E] text-xs font-bold text-[#2C221E] select-none">
+                      <span className="text-sm">🇮🇳</span>
+                      <span>+91</span>
+                    </div>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      placeholder="10-digit number"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                        })
+                      }
+                      className="flex-1 px-3 py-2.5 text-sm text-[#2C221E] outline-none bg-transparent"
+                    />
+                  </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#2C221E] mb-1">
-                    Preferred Visit Date
+                    Preferred Visit Date *
                   </label>
                   <input
                     type="date"
                     required
+                    min={new Date(Date.now() + 86400000).toISOString().split('T')[0]}
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] outline-none bg-white cursor-pointer"
                   />
                 </div>
 

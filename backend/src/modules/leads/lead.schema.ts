@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const phoneRegex = /^[0-9+ -]{10,15}$/;
+const phoneRegex = /^(?:\+91|91)?[6-9]\d{9}$/;
 
 export const selectedProductSchema = z.object({
   productId: z.string().optional(),
@@ -28,14 +28,14 @@ export const calculateEstimateSchema = z.object({
 
 export const consultationSchema = z.object({
   body: z.object({
-    name: z.string().min(2, 'Name must be at least 2 characters').trim(),
-    phone: z.string().regex(phoneRegex, 'Valid 10-digit phone number is required').trim(),
+    name: z.string().min(2, 'Full name is required (at least 2 characters)').trim(),
+    phone: z.string().regex(phoneRegex, 'Valid 10-digit mobile number is required').trim(),
     email: z.string().email('Invalid email address').optional().or(z.literal('')),
     city: z.string().min(2, 'City is required').trim(),
     propertyType: z.string().min(1, 'Property type is required').default('2 BHK'),
     luxuryTier: z.enum(['Essentials', 'Luxury', 'Ultra Luxury']).optional().default('Luxury'),
     selectedProducts: z.array(selectedProductSchema).optional().default([]),
-    preferredDate: z.string().optional(),
+    preferredDate: z.string().min(1, 'Preferred consultation date is required'),
     preferredTimeSlot: z.string().optional(),
     notes: z.string().max(1000).optional()
   })
