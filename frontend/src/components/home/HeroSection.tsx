@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
   };
 
   return (
-    <section className="relative min-h-[90vh] lg:min-h-[92vh] flex flex-col justify-start items-center pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 overflow-hidden bg-[#1E1815]">
+    <section className="relative flex flex-col items-center justify-start pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 lg:pb-16 overflow-hidden bg-[#1E1815]">
       {/* Background Video with Instant Streaming & Autoplay */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         <video
