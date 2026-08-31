@@ -20,7 +20,7 @@ interface LookbookViewProps {
 }
 
 export const LookbookView: React.FC<LookbookViewProps> = ({
-  initialSlug = 'false-ceiling',
+  initialSlug = 'modular-kitchen',
 }) => {
   const router = useRouter();
   const [currentSlug, setCurrentSlug] = useState<string>(initialSlug);
