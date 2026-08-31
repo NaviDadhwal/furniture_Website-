@@ -134,6 +134,57 @@ const BRANDS: BrandInfo[] = [
       </svg>
     ),
   },
+  {
+    name: 'Action Tesa',
+    logoSvg: (
+      <svg viewBox="0 0 200 48" className="h-11 sm:h-13 md:h-14 w-auto max-w-[195px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="9" width="30" height="30" rx="6" fill="#E31E24" />
+        <path d="M12 28 L19 15 L26 28 Z" fill="#FFFFFF" />
+        <text x="42" y="27" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="16" fill="#E31E24" letterSpacing="0.5">
+          ACTION
+        </text>
+        <text x="42" y="38" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="11" fill="#23272A" letterSpacing="2">
+          TESA
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: 'Crossbond',
+    logoSvg: (
+      <svg viewBox="0 0 200 48" className="h-11 sm:h-13 md:h-14 w-auto max-w-[195px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="9" width="30" height="30" rx="6" fill="#0E4194" />
+        <path d="M13 16 L29 32 M29 16 L13 32" stroke="#FF6B00" strokeWidth="4" strokeLinecap="round" />
+        <text x="44" y="30" fontFamily="'Arial Black', Impact, sans-serif" fontWeight="900" fontSize="18" fill="#0E4194" letterSpacing="0.8">
+          CROSS<tspan fill="#FF6B00">BOND</tspan>
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: 'Circa',
+    logoSvg: (
+      <svg viewBox="0 0 190 48" className="h-11 sm:h-13 md:h-14 w-auto max-w-[190px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="24" r="14" stroke="#8DB633" strokeWidth="3" fill="none" />
+        <circle cx="20" cy="24" r="7" fill="#23272A" />
+        <text x="42" y="32" fontFamily="'Playfair Display', Georgia, serif" fontWeight="900" fontSize="24" fill="#23272A" letterSpacing="2">
+          CIRCA
+        </text>
+      </svg>
+    ),
+  },
+  {
+    name: 'Amco',
+    logoSvg: (
+      <svg viewBox="0 0 190 48" className="h-11 sm:h-13 md:h-14 w-auto max-w-[190px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="19,8 33,38 5,38" fill="#006699" />
+        <polygon points="19,16 28,34 10,34" fill="#FFFFFF" />
+        <text x="42" y="32" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="22" fill="#006699" letterSpacing="1">
+          AMCO
+        </text>
+      </svg>
+    ),
+  },
 ];
 
 export const PartnersSection: React.FC = () => {

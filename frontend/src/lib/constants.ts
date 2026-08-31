@@ -90,7 +90,11 @@ export const BRAND_PARTNERS = [
   { name: 'Greenply', category: 'Certified Marine Plywood', logoText: 'GREENPLY' },
   { name: 'CenturyPly', category: 'ViroKill Protected Ply', logoText: 'CENTURYPLY' },
   { name: 'Bosch', category: 'Built-in Kitchen Appliances', logoText: 'BOSCH' },
-  { name: 'Kohler', category: 'Luxury Sanitaryware', logoText: 'KOHLER' }
+  { name: 'Kohler', category: 'Luxury Sanitaryware', logoText: 'KOHLER' },
+  { name: 'Action Tesa', category: 'HDHMR & Engineered Boards', logoText: 'ACTION TESA' },
+  { name: 'Crossbond', category: 'Architectural Panels & Surfaces', logoText: 'CROSSBOND' },
+  { name: 'Circa', category: 'Luxury Wood Coatings & Finishes', logoText: 'CIRCA' },
+  { name: 'Amco', category: 'Premium Plywood & Hardware', logoText: 'AMCO' }
 ];
 
 export const HOW_WE_SERVE_STEPS = [
