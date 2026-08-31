@@ -118,9 +118,9 @@ export const ScrollBackgroundCanvas: React.FC = () => {
         ref={canvasRef}
         className="w-full h-full object-cover block"
       />
-      {/* Warm Luxury Tint Overlay for maximum content legibility */}
-      <div className="absolute inset-0 bg-[#FEFAF6]/50 mix-blend-soft-light" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FEFAF6]/30 via-transparent to-[#FEFAF6]/40" />
+      {/* Fresh Clean Tint Overlay for maximum content legibility */}
+      <div className="absolute inset-0 bg-[#F9FAF7]/50 mix-blend-soft-light" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#F9FAF7]/30 via-transparent to-[#F9FAF7]/40" />
     </div>
   );
 };

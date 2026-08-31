@@ -105,19 +105,19 @@ export const CityAutocompleteInput: React.FC<CityAutocompleteInputProps> = ({
   return (
     <div className="relative" ref={containerRef}>
       {label && (
-        <label className="block text-xs font-semibold text-[#2C221E] mb-1 flex items-center justify-between">
+        <label className="block text-xs font-semibold text-[#23272A] mb-1 flex items-center justify-between">
           <span>{label}</span>
-          <span className="text-[10px] text-[#8C7A75] font-normal">Type any Indian city</span>
+          <span className="text-[10px] text-[#6E7A71] font-normal">Type any Indian city</span>
         </label>
       )}
 
       {/* Input container */}
       <div
-        className={`relative flex items-center rounded-xl border bg-white transition-all focus-within:ring-1 focus-within:ring-[#A79277] focus-within:border-[#A79277] ${
-          error ? 'border-rose-400 ring-rose-200' : 'border-[#D1BB9E]'
+        className={`relative flex items-center rounded-xl border bg-white transition-all focus-within:ring-1 focus-within:ring-[#8DB633] focus-within:border-[#8DB633] ${
+          error ? 'border-rose-400 ring-rose-200' : 'border-[#8DB633]/30'
         }`}
       >
-        <div className="pl-3 pr-1 text-[#A79277]">
+        <div className="pl-3 pr-1 text-[#8DB633]">
           <MapPin className="w-4 h-4" />
         </div>
 
@@ -128,7 +128,7 @@ export const CityAutocompleteInput: React.FC<CityAutocompleteInputProps> = ({
           onChange={handleInputChange}
           onFocus={() => setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full py-2.5 pr-8 pl-1 text-sm text-[#2C221E] placeholder:text-[#8C7A75]/60 outline-none bg-transparent"
+          className="w-full py-2.5 pr-8 pl-1 text-sm text-[#23272A] placeholder:text-[#6E7A71]/60 outline-none bg-transparent"
         />
 
         {/* Clear / Chevron buttons */}
@@ -147,7 +147,7 @@ export const CityAutocompleteInput: React.FC<CityAutocompleteInputProps> = ({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-1 text-[#A79277] hover:text-[#2C221E] transition-colors cursor-pointer"
+            className="p-1 text-[#8DB633] hover:text-[#23272A] transition-colors cursor-pointer"
             title="Toggle suggestions"
           >
             <ChevronDown
@@ -161,33 +161,33 @@ export const CityAutocompleteInput: React.FC<CityAutocompleteInputProps> = ({
 
       {/* Suggestions Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-[#FEFAF6] rounded-2xl shadow-xl border border-[#D1BB9E] overflow-hidden max-h-60 overflow-y-auto animate-in fade-in duration-150">
+        <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-2xl shadow-xl border border-[#8DB633]/30 overflow-hidden max-h-60 overflow-y-auto animate-in fade-in duration-150">
           {/* Custom typed option if not exact match */}
           {searchTerm.trim().length > 0 && !exactMatch && (
             <button
               type="button"
               onClick={() => handleSelectCity(searchTerm.trim())}
-              className="w-full px-4 py-2.5 text-left text-xs bg-amber-500/10 hover:bg-amber-500/20 text-[#2C221E] font-bold border-b border-[#D1BB9E]/40 flex items-center justify-between cursor-pointer transition-colors"
+              className="w-full px-4 py-2.5 text-left text-xs bg-[#F0F5E5] hover:bg-[#E5EED3] text-[#23272A] font-bold border-b border-[#8DB633]/20 flex items-center justify-between cursor-pointer transition-colors"
             >
               <div className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#A79277]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#8DB633]" />
                 <span>
                   Use &quot;<strong>{searchTerm.trim()}</strong>&quot; as custom city
                 </span>
               </div>
-              <span className="text-[10px] text-[#A79277] font-normal uppercase tracking-wider">
+              <span className="text-[10px] text-[#8DB633] font-normal uppercase tracking-wider">
                 Custom
               </span>
             </button>
           )}
 
           {/* Section Header */}
-          <div className="px-4 py-1.5 bg-[#EAD8C0]/30 text-[10px] uppercase font-bold text-[#8C7A75] tracking-wider">
+          <div className="px-4 py-1.5 bg-[#F0F5E5]/70 text-[10px] uppercase font-bold text-[#6E7A71] tracking-wider">
             {searchTerm.trim() ? 'Matching Cities' : 'Popular Service Cities'}
           </div>
 
           {/* List items */}
-          <div className="divide-y divide-[#EAD8C0]/30">
+          <div className="divide-y divide-[#E1E8DC]">
             {filteredCities.length > 0 ? (
               filteredCities.map((city) => {
                 const isSelected = city.toLowerCase() === value.toLowerCase().trim();
@@ -196,22 +196,22 @@ export const CityAutocompleteInput: React.FC<CityAutocompleteInputProps> = ({
                     key={city}
                     type="button"
                     onClick={() => handleSelectCity(city)}
-                    className={`w-full px-4 py-2 text-left text-xs flex items-center justify-between hover:bg-[#EAD8C0]/40 transition-colors cursor-pointer ${
+                    className={`w-full px-4 py-2 text-left text-xs flex items-center justify-between hover:bg-[#F0F5E5] transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#EAD8C0]/60 font-bold text-[#2C221E]'
-                        : 'text-[#57483E]'
+                        ? 'bg-[#F0F5E5] font-bold text-[#8DB633]'
+                        : 'text-[#525D54]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <MapPin className="w-3 h-3 text-[#A79277]" />
+                      <MapPin className="w-3 h-3 text-[#8DB633]" />
                       {city}
                     </span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600 font-bold" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-[#8DB633] font-bold" />}
                   </button>
                 );
               })
             ) : (
-              <div className="p-3 text-center text-xs text-[#8C7A75]">
+              <div className="p-3 text-center text-xs text-[#6E7A71]">
                 No predefined match. You can type &quot;<strong>{searchTerm}</strong>&quot; and submit.
               </div>
             )}

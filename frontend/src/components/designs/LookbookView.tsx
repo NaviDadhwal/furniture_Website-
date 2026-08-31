@@ -43,7 +43,7 @@ export const LookbookView: React.FC<LookbookViewProps> = ({
   const totalResults = activeCategory.lookbookItems?.length || 0;
 
   return (
-    <main className="min-h-screen bg-[#FEFAF6] text-[#2C221E] flex flex-col justify-between">
+    <main className="min-h-screen bg-[#F9FAF7] text-[#23272A] flex flex-col justify-between">
       {/* 1. Global Navigation */}
       <Navbar onOpenConsultation={() => setConsultationOpen(true)} />
 

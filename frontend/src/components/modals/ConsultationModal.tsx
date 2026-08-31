@@ -99,48 +99,48 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-xl bg-[#FEFAF6] rounded-3xl shadow-2xl overflow-hidden border border-[#D1BB9E]/60 animate-in zoom-in-95 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#8DB633]/30 animate-in zoom-in-95 flex flex-col max-h-[92vh]">
         {/* Header decoration */}
-        <div className="bg-[#2C221E] text-[#FEFAF6] p-5 sm:p-8 relative border-b border-[#A79277]/30 flex-shrink-0">
+        <div className="bg-[#181B1D] text-white p-5 sm:p-8 relative border-b border-[#8DB633]/30 flex-shrink-0">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/20 text-[#D1BB9E] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#D1BB9E]/30">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/20 text-[#C8DC89] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
             <Sparkles className="w-3.5 h-3.5" /> Free 1-on-1 Designer Session
           </div>
-          <h3 className="font-serif-luxury font-bold text-xl sm:text-3xl text-[#FEFAF6]">
+          <h3 className="font-serif-luxury font-bold text-xl sm:text-3xl text-white">
             Book Your Design Consultation
           </h3>
-          <p className="text-xs sm:text-sm text-[#EAD8C0] mt-1">
+          <p className="text-xs sm:text-sm text-[#E5EED3] mt-1">
             Get personalized 3D layouts, space planning & itemized estimates from a senior architect.
           </p>
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 sm:p-8 overflow-y-auto flex-1">
+        <div className="p-5 sm:p-8 overflow-y-auto flex-1 bg-white">
           {isSubmitted ? (
             <div className="py-8 text-center">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 animate-in zoom-in">
+              <div className="w-16 h-16 rounded-full bg-[#F0F5E5] text-[#8DB633] flex items-center justify-center mx-auto mb-4 animate-in zoom-in">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h4 className="font-serif-luxury font-bold text-2xl text-[#2C221E]">
+              <h4 className="font-serif-luxury font-bold text-2xl text-[#23272A]">
                 Consultation Confirmed!
               </h4>
-              <p className="text-sm text-[#57483E] mt-2 max-w-sm mx-auto">
+              <p className="text-sm text-[#525D54] mt-2 max-w-sm mx-auto">
                 Thank you, <strong>{formData.name}</strong>. Our senior interior architect for <strong>{formData.city}</strong> will contact you at <strong>+91 {formData.phone}</strong> on <strong>{new Date(formData.preferredDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>.
               </p>
-              <div className="mt-6 pt-6 border-t border-[#EAD8C0] flex items-center justify-center gap-2 text-xs text-[#8C7A75]">
-                <ShieldCheck className="w-4 h-4 text-[#A79277]" /> 100% Confidential • Zero spam guarantee
+              <div className="mt-6 pt-6 border-t border-[#E1E8DC] flex items-center justify-center gap-2 text-xs text-[#6E7A71]">
+                <ShieldCheck className="w-4 h-4 text-[#8DB633]" /> 100% Confidential • Zero spam guarantee
               </div>
               <button
                 onClick={() => {
                   setIsSubmitted(false);
                   onClose();
                 }}
-                className="mt-6 px-8 py-3 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-colors cursor-pointer border border-[#FEFAF6]/20"
+                className="mt-6 px-8 py-3 rounded-full bg-[#8DB633] text-white font-semibold text-sm hover:bg-[#759C20] transition-colors cursor-pointer border border-white/20"
               >
                 Done
               </button>
@@ -156,13 +156,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
 
               {/* Shortlisted Products Summary Box */}
               {selectedDesigns.length > 0 && (
-                <div className="p-4 rounded-2xl bg-amber-500/10 border border-[#A79277]/40 space-y-3">
+                <div className="p-4 rounded-2xl bg-[#F0F5E5]/60 border border-[#8DB633]/30 space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C221E]">
-                      <Layers className="w-4 h-4 text-[#A79277]" />
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#23272A]">
+                      <Layers className="w-4 h-4 text-[#8DB633]" />
                       <span>{selectedDesigns.length} Shortlisted Designs Included</span>
                     </div>
-                    <span className="text-xs font-bold text-[#A79277]">
+                    <span className="text-xs font-bold text-[#8DB633]">
                       Est: {estimatedCost.formatted}
                     </span>
                   </div>
@@ -175,18 +175,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     {selectedDesigns.map((design) => (
                       <div
                         key={design.id || design.productId || design.title}
-                        className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-white border border-[#D1BB9E] flex-shrink-0 shadow-2xs"
+                        className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-white border border-[#8DB633]/25 flex-shrink-0 shadow-2xs"
                       >
                         <img
                           src={design.image}
                           alt={design.title}
-                          className="w-10 h-10 rounded-lg object-cover bg-[#EAD8C0]"
+                          className="w-10 h-10 rounded-lg object-cover bg-[#F0F5E5]"
                         />
                         <div className="text-left">
-                          <p className="text-[11px] font-bold text-[#2C221E] max-w-[130px] truncate leading-tight">
+                          <p className="text-[11px] font-bold text-[#23272A] max-w-[130px] truncate leading-tight">
                             {design.title}
                           </p>
-                          <span className="text-[10px] text-[#A79277] font-semibold block">
+                          <span className="text-[10px] text-[#8DB633] font-semibold block">
                             {design.priceEst || 'Approx. quote'}
                           </span>
                         </div>
@@ -202,8 +202,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     ))}
                   </div>
 
-                  <p className="text-[10px] text-[#8C7A75] flex items-center gap-1">
-                    <Info className="w-3 h-3 text-[#A79277] flex-shrink-0" />
+                  <p className="text-[10px] text-[#6E7A71] flex items-center gap-1">
+                    <Info className="w-3 h-3 text-[#8DB633] flex-shrink-0" />
                     <span>
                       Approximate cost subject to customization, on-site measurements & material selection.
                     </span>
@@ -214,7 +214,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* 1. Compulsory Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Your Name *
                   </label>
                   <input
@@ -224,17 +224,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="e.g. Vikram Sharma"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white placeholder:text-[#8C7A75]/60"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white placeholder:text-[#6E7A71]/60"
                   />
                 </div>
 
                 {/* 2. Compulsory Phone with +91 Prefix */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Mobile Number *
                   </label>
-                  <div className="flex rounded-xl border border-[#D1BB9E] overflow-hidden focus-within:border-[#A79277] focus-within:ring-1 focus-within:ring-[#A79277] bg-white transition-all">
-                    <div className="flex items-center gap-1.5 px-3 bg-[#EAD8C0]/35 border-r border-[#D1BB9E] text-xs font-bold text-[#2C221E] select-none">
+                  <div className="flex rounded-xl border border-[#8DB633]/30 overflow-hidden focus-within:border-[#8DB633] focus-within:ring-1 focus-within:ring-[#8DB633] bg-white transition-all">
+                    <div className="flex items-center gap-1.5 px-3 bg-[#F0F5E5] border-r border-[#8DB633]/30 text-xs font-bold text-[#23272A] select-none">
                       <span className="text-sm">🇮🇳</span>
                       <span>+91</span>
                     </div>
@@ -251,7 +251,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                           phone: e.target.value.replace(/\D/g, '').slice(0, 10),
                         })
                       }
-                      className="flex-1 px-3 py-2.5 text-sm text-[#2C221E] outline-none bg-transparent placeholder:text-[#8C7A75]/60"
+                      className="flex-1 px-3 py-2.5 text-sm text-[#23272A] outline-none bg-transparent placeholder:text-[#6E7A71]/60"
                     />
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* 3. Optional Email */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Email ID (Optional)
                   </label>
                   <input
@@ -268,7 +268,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     placeholder="name@domain.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white placeholder:text-[#8C7A75]/60"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white placeholder:text-[#6E7A71]/60"
                   />
                 </div>
 
@@ -285,7 +285,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Property Configuration
                   </label>
                   <select
@@ -293,7 +293,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     onChange={(e) =>
                       setFormData({ ...formData, propertyType: e.target.value as PropertyType })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white cursor-pointer"
                   >
                     {PROPERTY_TYPES.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -304,7 +304,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Preferred Luxury Tier
                   </label>
                   <select
@@ -312,7 +312,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     onChange={(e) =>
                       setFormData({ ...formData, luxuryTier: e.target.value as LuxuryTier })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white cursor-pointer"
                   >
                     {LUXURY_TIERS.map((tier) => (
                       <option key={tier.id} value={tier.id}>
@@ -326,9 +326,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* 5. Compulsory Preferred Date with min date */}
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1 flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1 flex items-center justify-between">
                     <span>Preferred Date *</span>
-                    <span className="text-[10px] text-[#8C7A75]">Compulsory</span>
+                    <span className="text-[10px] text-[#6E7A71]">Compulsory</span>
                   </label>
                   <input
                     type="date"
@@ -336,12 +336,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     min={tomorrow}
                     value={formData.preferredDate}
                     onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white cursor-pointer"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                  <label className="block text-xs font-semibold text-[#23272A] mb-1">
                     Preferred Time Slot
                   </label>
                   <select
@@ -349,7 +349,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                     onChange={(e) =>
                       setFormData({ ...formData, preferredTimeSlot: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none bg-white cursor-pointer"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none bg-white cursor-pointer"
                   >
                     <option value="Morning (10am - 1pm)">Morning (10am - 1pm)</option>
                     <option value="Afternoon (2pm - 5pm)">Afternoon (2pm - 5pm)</option>
@@ -359,7 +359,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#2C221E] mb-1">
+                <label className="block text-xs font-semibold text-[#23272A] mb-1">
                   Specific Requirements or Floorplan Notes (Optional)
                 </label>
                 <textarea
@@ -367,16 +367,16 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   placeholder="e.g. Need open kitchen island with bar counter & pet-friendly fabrics"
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-[#D1BB9E] text-sm text-[#2C221E] focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277] outline-none resize-none bg-white placeholder:text-[#8C7A75]/60"
+                  className="w-full px-4 py-2 rounded-xl border border-[#8DB633]/30 text-sm text-[#23272A] focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] outline-none resize-none bg-white placeholder:text-[#6E7A71]/60"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] font-semibold text-sm hover:bg-[#8F795E] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer border border-[#FEFAF6]/20 flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-[#8DB633] text-white font-semibold text-sm hover:bg-[#759C20] transition-all shadow-md active:scale-98 disabled:opacity-50 cursor-pointer border border-white/20 flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-4 h-4 text-[#FEFAF6]" />
+                <Sparkles className="w-4 h-4 text-white" />
                 <span>{isSubmitting ? 'Scheduling Session...' : 'Confirm Free 3D Consultation →'}</span>
               </button>
             </form>

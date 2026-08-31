@@ -128,8 +128,8 @@ export const ScrollBackgroundCanvas: React.FC = () => {
 
       {/* Live Scroll Progress Pill at Bottom Left */}
       {showIndicator && (
-        <div className="absolute bottom-6 left-6 z-30 px-4 py-2 rounded-full bg-[#2C221E]/90 backdrop-blur-md text-[#FEFAF6] text-xs font-bold flex items-center gap-2 shadow-2xl border border-[#D1BB9E]/50 pointer-events-none transition-opacity duration-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#A79277] animate-pulse" />
+        <div className="absolute bottom-6 left-6 z-30 px-4 py-2 rounded-full bg-[#23272A]/90 backdrop-blur-md text-white text-xs font-bold flex items-center gap-2 shadow-2xl border border-[#8DB633]/40 pointer-events-none transition-opacity duration-300">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#8DB633] animate-pulse" />
           <span>Interactive Transformation • Frame {activeFrameDisplay}/{TOTAL_FRAMES}</span>
         </div>
       )}

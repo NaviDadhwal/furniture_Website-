@@ -227,62 +227,62 @@ export default function WhyChooseUsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FEFAF6] text-[#2C221E]">
+    <main className="min-h-screen bg-[#F9FAF7] text-[#23272A]">
       <Navbar onOpenConsultation={() => setConsultationOpen(true)} />
 
       {/* 1. HERO SPOTLIGHT BANNER */}
-      <section className="pt-36 sm:pt-44 pb-20 bg-gradient-to-b from-[#2C221E] via-[#241D19] to-[#2C221E] text-[#FEFAF6] relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#A79277]/20 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#D1BB9E]/10 blur-3xl pointer-events-none" />
+      <section className="pt-36 sm:pt-44 pb-20 bg-gradient-to-b from-[#181B1D] via-[#23272A] to-[#181B1D] text-white relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#8DB633]/20 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#C8DC89]/10 blur-3xl pointer-events-none" />
 
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 relative z-10 text-center">
           {/* Breadcrumbs */}
-          <div className="flex items-center justify-center gap-2 text-xs text-[#D1BB9E] mb-6">
-            <Link href="/" className="hover:text-[#FEFAF6] transition-colors">Home</Link>
+          <div className="flex items-center justify-center gap-2 text-xs text-[#C8DC89] mb-6">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#FEFAF6] font-semibold">Why Spiritual Home</span>
+            <span className="text-white font-semibold">Why Spiritual Home</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#A79277]/25 text-[#D1BB9E] text-xs font-bold uppercase tracking-widest mb-5 border border-[#D1BB9E]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#D1BB9E]" /> India's Premier Interior Atelier
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8DB633]/25 text-[#C8DC89] text-xs font-bold uppercase tracking-widest mb-5 border border-[#8DB633]/30">
+            <Sparkles className="w-3.5 h-3.5 text-[#8DB633]" /> India's Premier Interior Atelier
           </div>
 
-          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-[#FEFAF6] tracking-tight max-w-4xl mx-auto leading-tight">
-            Why Choose <span className="gold-gradient-text italic font-normal">Spiritual Home?</span>
+          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight">
+            Why Choose <span className="green-gradient-text italic font-normal">Spiritual Home Solutions?</span>
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base md:text-lg text-[#EAD8C0] max-w-3xl mx-auto leading-relaxed font-light">
+          <p className="mt-5 text-sm sm:text-base md:text-lg text-[#E5EED3] max-w-3xl mx-auto leading-relaxed font-light">
             India’s bespoke full-home interior atelier where sacred architectural harmony meets German precision engineering, 45-day guaranteed handover, and a 10-year warranty.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => setConsultationOpen(true)}
-              className="px-8 py-3.5 rounded-full bg-[#A79277] text-[#FEFAF6] hover:bg-[#8F795E] font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer border border-[#FEFAF6]/20"
+              className="px-8 py-3.5 rounded-full bg-[#8DB633] text-white hover:bg-[#759C20] font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer border border-white/20"
             >
-              <Sparkles className="w-4 h-4 text-[#FEFAF6]" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Book Free 1-on-1 Consultation</span>
             </button>
             <Link
               href="/cost-estimator"
-              className="px-8 py-3.5 rounded-full bg-[#FEFAF6]/10 text-[#FEFAF6] hover:bg-[#FEFAF6]/20 font-semibold text-xs sm:text-sm transition-all border border-[#D1BB9E]/30 flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-white/10 text-white hover:bg-white/20 font-semibold text-xs sm:text-sm transition-all border border-[#8DB633]/30 flex items-center gap-2"
             >
               <span>Instant Cost Calculator</span>
-              <ArrowRight className="w-4 h-4 text-[#D1BB9E]" />
+              <ArrowRight className="w-4 h-4 text-[#C8DC89]" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* 2. A LEGACY OF THOUGHTFULLY DESIGNED HOMES (THE 6 TRUST PILLARS) */}
-      <section className="py-16 sm:py-24 bg-[#FEFAF6] border-b border-[#D1BB9E]/40">
+      <section className="py-16 sm:py-24 bg-[#F9FAF7] border-b border-[#8DB633]/20">
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#2C221E] tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#23272A] tracking-tight">
               A Legacy of Thoughtfully <br className="hidden sm:inline" />
-              <span className="text-[#A79277] italic font-normal">Crafted Luxury Homes</span>
+              <span className="text-[#8DB633] italic font-normal">Crafted Luxury Homes</span>
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-[#57483E]">
+            <p className="mt-3 text-xs sm:text-sm text-[#525D54]">
               Over a decade of setting new benchmarks in architectural aesthetics, structural resilience, and customer transparency.
             </p>
           </div>
@@ -293,20 +293,20 @@ export default function WhyChooseUsPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#FEFAF6] rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-[#D1BB9E]/75 shadow-sm hover:shadow-xl hover:border-[#A79277] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 text-center sm:text-left"
+                  className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-[#8DB633]/25 shadow-sm hover:shadow-xl hover:border-[#8DB633] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 text-center sm:text-left"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#EAD8C0] text-[#A79277] flex items-center justify-center mb-3 mx-auto sm:mx-0 group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-[#F0F5E5] text-[#8DB633] flex items-center justify-center mb-3 mx-auto sm:mx-0 group-hover:scale-110 transition-transform">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <div className="font-serif-luxury font-extrabold text-xl sm:text-2xl text-[#2C221E]">
+                    <div className="font-serif-luxury font-extrabold text-xl sm:text-2xl text-[#23272A]">
                       {item.metric}
                     </div>
-                    <div className="font-bold text-xs text-[#A79277] mt-0.5">
+                    <div className="font-bold text-xs text-[#8DB633] mt-0.5">
                       {item.label}
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#57483E] mt-3 leading-snug hidden sm:block">
+                  <p className="text-[11px] text-[#525D54] mt-3 leading-snug hidden sm:block">
                     {item.desc}
                   </p>
                 </div>
@@ -317,23 +317,23 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* 3. DELIVERING BEAUTIFUL HOMES WITH ARCHITECTURAL DESIGN THINKING */}
-      <section className="py-16 sm:py-24 bg-[#EAD8C0]/30 border-b border-[#D1BB9E]/40">
+      <section className="py-16 sm:py-24 bg-[#F0F5E5]/40 border-b border-[#8DB633]/20">
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="max-w-4xl mx-auto text-center space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#A79277]/20 text-[#A79277] text-xs font-bold uppercase tracking-wider border border-[#D1BB9E]">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8DB633]/15 text-[#759C20] text-xs font-bold uppercase tracking-wider border border-[#8DB633]/30">
               <Compass className="w-3.5 h-3.5" /> Architectural Design Philosophy
             </div>
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#2C221E] tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#23272A] tracking-tight">
               Delivering Sacred Sanctuaries with <br className="hidden sm:inline" />
-              <span className="text-[#A79277] italic font-normal">Holistic Design Thinking</span>
+              <span className="text-[#8DB633] italic font-normal">Holistic Design Thinking</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#57483E] max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-[#525D54] max-w-2xl mx-auto leading-relaxed">
               Our design philosophy is simple: good design flows with your life, your spiritual well-being, and daily family harmony, not the other way around. Every home is a sacred sanctuary engineered for generational serenity.
             </p>
             <div className="pt-4 flex justify-center">
               <Link
                 href="/designs"
-                className="px-8 py-3.5 rounded-full bg-[#2C221E] hover:bg-[#A79277] text-[#FEFAF6] font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2"
+                className="px-8 py-3.5 rounded-full bg-[#181B1D] hover:bg-[#8DB633] text-white font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2"
               >
                 <span>Explore Complete Lookbook</span>
                 <ArrowRight className="w-4 h-4" />
@@ -343,20 +343,18 @@ export default function WhyChooseUsPage() {
         </div>
       </section>
 
-
-
       {/* 5. A THOUGHTFUL PROCESS: FROM DESIGN TO DELIVERY (INTERACTIVE 5-STEP EXPLORER) */}
-      <section className="py-16 sm:py-24 bg-[#2C221E] text-[#FEFAF6] relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-[#181B1D] text-white relative overflow-hidden">
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#A79277]/20 text-[#D1BB9E] text-xs font-bold uppercase tracking-wider mb-3 border border-[#D1BB9E]/30">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8DB633]/20 text-[#C8DC89] text-xs font-bold uppercase tracking-wider mb-3 border border-[#8DB633]/30">
               <Clock className="w-3.5 h-3.5" /> 5-Step Methodology
             </div>
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#FEFAF6] tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
               A Thoughtful Process, <br className="hidden sm:inline" />
-              <span className="gold-gradient-text italic font-normal">From Vision To Move-In</span>
+              <span className="green-gradient-text italic font-normal">From Vision To Move-In</span>
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-[#EAD8C0] max-w-xl mx-auto">
+            <p className="mt-3 text-xs sm:text-sm text-[#E5EED3] max-w-xl mx-auto">
               Calm, predictable, and stress-free. Every stage is clearly mapped so you always know what is happening and why.
             </p>
           </div>
@@ -369,8 +367,8 @@ export default function WhyChooseUsPage() {
                 onClick={() => setActiveStep(idx)}
                 className={`px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
                   activeStep === idx
-                    ? 'bg-[#A79277] text-[#FEFAF6] border-[#FEFAF6]/30 shadow-lg scale-105'
-                    : 'bg-[#FEFAF6]/10 text-[#EAD8C0] border-transparent hover:bg-[#FEFAF6]/20'
+                    ? 'bg-[#8DB633] text-white border-white/30 shadow-lg scale-105'
+                    : 'bg-white/10 text-[#E5EED3] border-transparent hover:bg-white/20'
                 }`}
               >
                 {s.stepTitle}
@@ -379,16 +377,16 @@ export default function WhyChooseUsPage() {
           </div>
 
           {/* Active Step Storyboard Showcase */}
-          <div className="bg-[#FEFAF6] text-[#2C221E] rounded-3xl p-6 sm:p-10 border border-[#D1BB9E] shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+          <div className="bg-white text-[#23272A] rounded-3xl p-6 sm:p-10 border border-[#8DB633]/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             {/* Left: Interactive Canvas Image */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAD8C0] border border-[#D1BB9E] shadow-md flex items-center justify-center">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F0F5E5] border border-[#8DB633]/30 shadow-md flex items-center justify-center">
                 <img
                   src={PROCESS_STEPS[activeStep].image}
                   alt={PROCESS_STEPS[activeStep].title}
                   className="w-full h-full object-cover object-center transition-all duration-700"
                 />
-                <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#2C221E]/85 backdrop-blur-md text-[#FEFAF6] text-xs font-bold uppercase tracking-wider border border-[#D1BB9E]/40">
+                <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#181B1D]/85 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-[#8DB633]/40">
                   {PROCESS_STEPS[activeStep].tagline}
                 </div>
               </div>
@@ -396,28 +394,28 @@ export default function WhyChooseUsPage() {
 
             {/* Right: Step Content & Deliverables */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#A79277] uppercase tracking-wider">
-                <span className="w-7 h-7 rounded-full bg-[#EAD8C0] text-[#2C221E] flex items-center justify-center font-extrabold text-xs">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#8DB633] uppercase tracking-wider">
+                <span className="w-7 h-7 rounded-full bg-[#F0F5E5] text-[#23272A] flex items-center justify-center font-extrabold text-xs">
                   {PROCESS_STEPS[activeStep].step}
                 </span>
                 <span>{PROCESS_STEPS[activeStep].stepTitle}</span>
               </div>
 
-              <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#2C221E] leading-tight">
+              <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#23272A] leading-tight">
                 {PROCESS_STEPS[activeStep].title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#57483E] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#525D54] leading-relaxed">
                 {PROCESS_STEPS[activeStep].desc}
               </p>
 
-              <div className="space-y-2.5 pt-4 border-t border-[#D1BB9E]/60">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#2C221E]">
+              <div className="space-y-2.5 pt-4 border-t border-[#8DB633]/25">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#23272A]">
                   Key Deliverables:
                 </div>
                 {PROCESS_STEPS[activeStep].deliverables.map((item, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-[#4A3E38]">
-                    <CheckCircle2 className="w-4 h-4 text-[#A79277] flex-shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2 text-xs text-[#3A4145]">
+                    <CheckCircle2 className="w-4 h-4 text-[#8DB633] flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -426,14 +424,14 @@ export default function WhyChooseUsPage() {
               <div className="pt-4 flex items-center gap-4">
                 <button
                   onClick={() => setConsultationOpen(true)}
-                  className="px-6 py-3 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Start Step 1 Today</span>
                 </button>
                 <Link
                   href="/process"
-                  className="text-xs font-bold text-[#A79277] hover:underline flex items-center gap-1"
+                  className="text-xs font-bold text-[#8DB633] hover:underline flex items-center gap-1"
                 >
                   <span>View Full Process Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -445,39 +443,39 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* 6. PRECISION BEHIND EVERY SPIRITUAL HOME (MANUFACTURING & INNOVATION LAB) */}
-      <section className="py-16 sm:py-24 bg-[#FEFAF6] border-b border-[#D1BB9E]/40">
+      <section className="py-16 sm:py-24 bg-[#F9FAF7] border-b border-[#8DB633]/20">
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 space-y-12">
           {/* Card 1: Precision Manufacturing */}
-          <div className="bg-[#EAD8C0]/30 rounded-3xl p-6 sm:p-12 border border-[#D1BB9E]/80 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="bg-[#F0F5E5]/40 rounded-3xl p-6 sm:p-12 border border-[#8DB633]/30 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/20 text-[#A79277] text-xs font-bold uppercase tracking-wider border border-[#D1BB9E]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/15 text-[#759C20] text-xs font-bold uppercase tracking-wider border border-[#8DB633]/30">
                 <Wrench className="w-3.5 h-3.5" /> 25,000 Sq.Ft In-House Workshop Hub
               </div>
-              <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#2C221E] leading-tight">
+              <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#23272A] leading-tight">
                 Factory Precision & Master Craftsmanship Behind <br />
-                <span className="text-[#A79277] italic font-normal">Every Seamless Fit</span>
+                <span className="text-[#8DB633] italic font-normal">Every Seamless Fit</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#57483E] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#525D54] leading-relaxed">
                 From calibrated marine plywood sizing to seamless hot-melt edge-sealing, every module is pre-fabricated with exacting artisan standards in our dedicated Patiala workshop. This eliminates messy on-site carpentry, dust hazards, and flawed joinery on your premises.
               </p>
-              <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#2C221E]">
+              <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#23272A]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Dedicated In-House Workshop
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Dedicated In-House Workshop
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> PUR Moisture Immunity
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> PUR Moisture Immunity
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Precision Millimeter Fit
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Precision Millimeter Fit
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Flat-Pack Safe Transit
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Flat-Pack Safe Transit
                 </div>
               </div>
               <div className="pt-3">
                 <Link
                   href="/how-we-serve"
-                  className="px-6 py-2.5 rounded-full bg-[#2C221E] hover:bg-[#A79277] text-[#FEFAF6] text-xs font-bold inline-flex items-center gap-2 transition-all shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#181B1D] hover:bg-[#8DB633] text-white text-xs font-bold inline-flex items-center gap-2 transition-all shadow-sm"
                 >
                   <span>See How We Build Quality</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -486,7 +484,7 @@ export default function WhyChooseUsPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAD8C0] border border-[#D1BB9E] shadow-xl">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F0F5E5] border border-[#8DB633]/30 shadow-xl">
                 <img
                   src="https://i.pinimg.com/1200x/f0/a3/99/f0a3990793857cf570f338d874c7eadc.jpg"
                   alt="Master Artisan Craftsmanship Workshop"
@@ -497,36 +495,36 @@ export default function WhyChooseUsPage() {
           </div>
 
           {/* Card 2: Material Science & Premium Quality Products */}
-          <div className="bg-[#EAD8C0]/30 rounded-3xl p-6 sm:p-12 border border-[#D1BB9E]/80 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="bg-[#F0F5E5]/40 rounded-3xl p-6 sm:p-12 border border-[#8DB633]/30 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 lg:order-2 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/20 text-[#A79277] text-xs font-bold uppercase tracking-wider border border-[#D1BB9E]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/15 text-[#759C20] text-xs font-bold uppercase tracking-wider border border-[#8DB633]/30">
                 <Layers className="w-3.5 h-3.5" /> Premium Quality & Craftsmanship
               </div>
-              <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#2C221E] leading-tight">
+              <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#23272A] leading-tight">
                 Best Quality Products for <br />
-                <span className="text-[#A79277] italic font-normal">Generational Longevity</span>
+                <span className="text-[#8DB633] italic font-normal">Generational Longevity</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#57483E] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#525D54] leading-relaxed">
                 We source and craft with only the finest materials and hardware, ensuring every surface, cabinet, and fitting delivers timeless beauty, superior durability, and everyday luxury. From scratch-proof super-matte acrylics and premium quartz countertops to authentic Blum soft-close mechanisms, we use the best quality products built for long-lasting performance.
               </p>
-              <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#2C221E]">
+              <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#23272A]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Best Quality Materials
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Best Quality Materials
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Premium Soft-Close Hardware
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Premium Soft-Close Hardware
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Eco-Friendly Safe Finishes
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Eco-Friendly Safe Finishes
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#A79277]" /> Stain-Proof Quartz Surfaces
+                  <CheckCircle2 className="w-4 h-4 text-[#8DB633]" /> Stain-Proof Quartz Surfaces
                 </div>
               </div>
               <div className="pt-3">
                 <Link
                   href="/designs"
-                  className="px-6 py-2.5 rounded-full bg-[#2C221E] hover:bg-[#A79277] text-[#FEFAF6] text-xs font-bold inline-flex items-center gap-2 transition-all shadow-sm"
+                  className="px-6 py-2.5 rounded-full bg-[#181B1D] hover:bg-[#8DB633] text-white text-xs font-bold inline-flex items-center gap-2 transition-all shadow-sm"
                 >
                   <span>Explore Material Lookbook</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -535,7 +533,7 @@ export default function WhyChooseUsPage() {
             </div>
 
             <div className="lg:col-span-6 lg:order-1">
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAD8C0] border border-[#D1BB9E] shadow-xl">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F0F5E5] border border-[#8DB633]/30 shadow-xl">
                 <img
                   src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80"
                   alt="Material Swatches & Innovation"
@@ -548,59 +546,59 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* 7. TRANSPARENT DIRECT COMPARISON MATRIX */}
-      <section className="py-16 sm:py-24 bg-[#FEFAF6] border-b border-[#D1BB9E]/40">
+      <section className="py-16 sm:py-24 bg-[#F9FAF7] border-b border-[#8DB633]/20">
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAD8C0] text-[#A79277] text-xs font-bold uppercase tracking-wider mb-2 border border-[#D1BB9E]/40">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F5E5] text-[#759C20] text-xs font-bold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
               <ShieldCheck className="w-3.5 h-3.5" /> Clear Comparison
             </div>
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#2C221E] tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-[#23272A] tracking-tight">
               Why Homeowners Choose Us Over <br className="hidden sm:inline" />
-              <span className="text-[#A79277] italic font-normal">Local Contractors & Generic Brands</span>
+              <span className="text-[#8DB633] italic font-normal">Local Contractors & Generic Brands</span>
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-[#57483E]">
+            <p className="mt-3 text-xs sm:text-sm text-[#525D54]">
               Zero ambiguity. Zero hidden clauses. Here is how our architectural standard stacks up.
             </p>
           </div>
 
-          <div className="bg-[#FEFAF6] rounded-3xl border border-[#D1BB9E] shadow-xl overflow-hidden">
+          <div className="bg-white rounded-3xl border border-[#8DB633]/30 shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[760px]">
                 <thead>
-                  <tr className="bg-[#2C221E] text-[#FEFAF6] text-xs uppercase tracking-wider">
+                  <tr className="bg-[#181B1D] text-white text-xs uppercase tracking-wider">
                     <th className="p-5 font-serif-luxury text-sm w-1/4">Key Benchmark</th>
-                    <th className="p-5 font-serif-luxury text-sm text-[#D1BB9E] bg-[#3D2F29] w-1/3">
+                    <th className="p-5 font-serif-luxury text-sm text-[#C8DC89] bg-[#23272A] w-1/3">
                       Spiritual Home Solutions
                     </th>
-                    <th className="p-5 font-serif-luxury text-sm text-[#FEFAF6]/70 w-1/4">
+                    <th className="p-5 font-serif-luxury text-sm text-white/70 w-1/4">
                       Local Carpenters
                     </th>
-                    <th className="p-5 font-serif-luxury text-sm text-[#FEFAF6]/70 w-1/4">
+                    <th className="p-5 font-serif-luxury text-sm text-white/70 w-1/4">
                       Generic Modular Brands
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EAD8C0] text-xs sm:text-sm text-[#4A3E38]">
+                <tbody className="divide-y divide-[#8DB633]/20 text-xs sm:text-sm text-[#3A4145]">
                   {COMPARISON_ROWS.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#EAD8C0]/20 transition-colors">
-                      <td className="p-5 font-bold text-[#2C221E]">
+                    <tr key={idx} className="hover:bg-[#F0F5E5]/40 transition-colors">
+                      <td className="p-5 font-bold text-[#23272A]">
                         {row.feature}
                       </td>
-                      <td className="p-5 font-medium text-[#2C221E] bg-[#EAD8C0]/35 border-l border-r border-[#D1BB9E]/60">
+                      <td className="p-5 font-medium text-[#23272A] bg-[#F0F5E5]/50 border-l border-r border-[#8DB633]/30">
                         <div className="flex items-start gap-1.5">
-                          <Check className="w-4 h-4 text-[#A79277] flex-shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#8DB633] flex-shrink-0 mt-0.5" />
                           <span>{row.spiritualHome}</span>
                         </div>
                       </td>
-                      <td className="p-5 text-[#57483E]">
-                        <div className="flex items-start gap-1.5 text-[#8C7A75]">
-                          <X className="w-4 h-4 text-[#A79277]/60 flex-shrink-0 mt-0.5" />
+                      <td className="p-5 text-[#525D54]">
+                        <div className="flex items-start gap-1.5 text-[#6E7A71]">
+                          <X className="w-4 h-4 text-[#8DB633]/60 flex-shrink-0 mt-0.5" />
                           <span>{row.localCarpenters}</span>
                         </div>
                       </td>
-                      <td className="p-5 text-[#57483E]">
-                        <div className="flex items-start gap-1.5 text-[#8C7A75]">
-                          <X className="w-4 h-4 text-[#A79277]/60 flex-shrink-0 mt-0.5" />
+                      <td className="p-5 text-[#525D54]">
+                        <div className="flex items-start gap-1.5 text-[#6E7A71]">
+                          <X className="w-4 h-4 text-[#8DB633]/60 flex-shrink-0 mt-0.5" />
                           <span>{row.standardBrands}</span>
                         </div>
                       </td>
@@ -614,26 +612,26 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* 8. DIRECT EMBEDDED CONSULTATION BOOKING SECTION (BONITO STYLE FORM) */}
-      <section className="py-16 sm:py-24 bg-[#EAD8C0]/30">
+      <section className="py-16 sm:py-24 bg-[#F0F5E5]/40">
         <div className="w-full max-w-4xl mx-auto px-4 sm:px-8">
-          <div className="bg-[#FEFAF6] rounded-3xl p-8 sm:p-12 border border-[#D1BB9E] shadow-2xl text-center space-y-6">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#A79277]/20 text-[#A79277] text-xs font-bold uppercase tracking-wider border border-[#D1BB9E]">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#8DB633]/30 shadow-2xl text-center space-y-6">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8DB633]/15 text-[#759C20] text-xs font-bold uppercase tracking-wider border border-[#8DB633]/30">
               <Sparkles className="w-3.5 h-3.5" /> Free 3D Design Session
             </div>
 
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl text-[#2C221E] tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl text-[#23272A] tracking-tight">
               Begin Your Home Design Journey
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#57483E] max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#525D54] max-w-xl mx-auto">
               Speak with a dedicated senior interior architect. Get custom 3D layout options, physical material guidance, and an itemized BOQ for your home.
             </p>
 
             {formSuccess ? (
-              <div className="p-6 rounded-2xl bg-[#EAD8C0]/50 border border-[#A79277] text-[#2C221E] space-y-2">
-                <CheckCircle2 className="w-8 h-8 text-[#A79277] mx-auto" />
+              <div className="p-6 rounded-2xl bg-[#F0F5E5] border border-[#8DB633] text-[#23272A] space-y-2">
+                <CheckCircle2 className="w-8 h-8 text-[#8DB633] mx-auto" />
                 <h4 className="font-serif-luxury font-bold text-xl">Thank You! Your Request Has Been Received.</h4>
-                <p className="text-xs text-[#57483E]">
+                <p className="text-xs text-[#525D54]">
                   Our lead interior architect will get in touch with you within 2 business hours to schedule your complimentary concept consultation.
                 </p>
               </div>
@@ -641,49 +639,49 @@ export default function WhyChooseUsPage() {
               <form onSubmit={handleFormSubmit} className="space-y-4 text-left max-w-2xl mx-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#2C221E] mb-1">Your Full Name *</label>
+                    <label className="block text-xs font-semibold text-[#23272A] mb-1">Your Full Name *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Vikram Sharma"
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs sm:text-sm text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/30 text-xs sm:text-sm text-[#23272A] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#2C221E] mb-1">Mobile Number *</label>
+                    <label className="block text-xs font-semibold text-[#23272A] mb-1">Mobile Number *</label>
                     <input
                       type="tel"
                       required
                       placeholder="e.g. 9876543210"
                       value={formPhone}
                       onChange={(e) => setFormPhone(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs sm:text-sm text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/30 text-xs sm:text-sm text-[#23272A] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#2C221E] mb-1">Email Address</label>
+                    <label className="block text-xs font-semibold text-[#23272A] mb-1">Email Address</label>
                     <input
                       type="email"
                       placeholder="e.g. vikram@example.com"
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs sm:text-sm text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/30 text-xs sm:text-sm text-[#23272A] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#2C221E] mb-1">City / Location *</label>
+                    <label className="block text-xs font-semibold text-[#23272A] mb-1">City / Location *</label>
                     <select
                       required
                       value={formCity}
                       onChange={(e) => setFormCity(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FEFAF6] border border-[#D1BB9E] text-xs sm:text-sm text-[#2C221E] focus:outline-none focus:border-[#A79277] focus:ring-1 focus:ring-[#A79277]"
+                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/30 text-xs sm:text-sm text-[#23272A] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633]"
                     >
                       <option value="">Select Your City</option>
                       <option value="Bangalore">Bangalore</option>
@@ -701,20 +699,20 @@ export default function WhyChooseUsPage() {
                 <button
                   type="submit"
                   disabled={formSubmitting}
-                  className="w-full py-3.5 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
+                  className="w-full py-3.5 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
                 >
-                  <Sparkles className="w-4 h-4 text-[#FEFAF6]" />
+                  <Sparkles className="w-4 h-4 text-white" />
                   <span>{formSubmitting ? 'Submitting...' : 'Book Free Design Session'}</span>
                 </button>
               </form>
             )}
 
-            <div className="pt-4 flex items-center justify-center gap-6 text-xs text-[#57483E]">
+            <div className="pt-4 flex items-center justify-center gap-6 text-xs text-[#525D54]">
               <span className="flex items-center gap-1">
-                <Lock className="w-3.5 h-3.5 text-[#A79277]" /> 100% Privacy Assured
+                <Lock className="w-3.5 h-3.5 text-[#8DB633]" /> 100% Privacy Assured
               </span>
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#A79277]" /> Zero Obligation
+                <ShieldCheck className="w-3.5 h-3.5 text-[#8DB633]" /> Zero Obligation
               </span>
             </div>
           </div>

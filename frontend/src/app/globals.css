@@ -2,19 +2,29 @@
 
 @layer base {
   :root {
-    --color-taupe: #A79277;
-    --color-sand: #D1BB9E;
-    --color-almond: #EAD8C0;
-    --color-linen: #FEFAF6;
+    --color-primary: #8DB633;
+    --color-primary-hover: #759C20;
+    --color-primary-light: #F0F5E5;
+    --color-charcoal: #23272A;
+    --color-charcoal-dark: #181B1D;
+    --color-slate-muted: #525D54;
+    --color-sage-border: #D6E4BE;
+    --color-canvas: #F9FAF7;
 
-    --bg-canvas: #FEFAF6;
-    --bg-sand: #FEFAF6;
-    --bg-cream: #EAD8C0;
-    --brand-taupe: #A79277;
-    --brand-sand: #D1BB9E;
-    --brand-almond: #EAD8C0;
-    --brand-linen: #FEFAF6;
-    --brand-espresso: #2C221E;
+    /* Legacy mapping updated to new theme */
+    --color-taupe: #8DB633;
+    --color-sand: #BBD977;
+    --color-almond: #F0F5E5;
+    --color-linen: #F9FAF7;
+
+    --bg-canvas: #F9FAF7;
+    --bg-sand: #F9FAF7;
+    --bg-cream: #F0F5E5;
+    --brand-taupe: #8DB633;
+    --brand-sand: #BBD977;
+    --brand-almond: #F0F5E5;
+    --brand-linen: #F9FAF7;
+    --brand-espresso: #23272A;
   }
 
   html {
@@ -24,7 +34,7 @@
 
   body {
     background-color: var(--bg-canvas);
-    color: #2C221E;
+    color: #23272A;
     overflow-x: hidden;
   }
 
@@ -33,14 +43,14 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #FEFAF6;
+    background: #F9FAF7;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D1BB9E;
+    background: #C2DDA0;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #A79277;
+    background: #8DB633;
   }
 }
 
@@ -55,48 +65,59 @@
 
 /* Glassmorphism */
 .glass-panel {
-  background: rgba(254, 250, 246, 0.9);
+  background: rgba(249, 250, 247, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(209, 187, 158, 0.4);
+  border: 1px solid rgba(141, 182, 51, 0.22);
 }
 
 .glass-panel-dark {
-  background: rgba(44, 34, 30, 0.85);
+  background: rgba(35, 39, 42, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(209, 187, 158, 0.2);
+  border: 1px solid rgba(141, 182, 51, 0.25);
 }
 
 .glass-pill {
-  background: rgba(234, 216, 192, 0.85);
+  background: rgba(240, 245, 229, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(167, 146, 119, 0.25);
+  border: 1px solid rgba(141, 182, 51, 0.3);
 }
 
-/* Shimmer & Gold Gradients */
+/* Brand Green & Charcoal Gradients */
+.brand-gradient-text,
 .gold-gradient-text {
-  background: linear-gradient(135deg, #A79277 0%, #D1BB9E 50%, #A79277 100%);
+  background: linear-gradient(135deg, #23272A 0%, #8DB633 50%, #759C20 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.gold-gradient-bg {
-  background: linear-gradient(135deg, #A79277 0%, #D1BB9E 100%);
+.green-gradient-text {
+  background: linear-gradient(135deg, #8DB633 0%, #A2CC42 60%, #6E941E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.taupe-gradient-bg {
-  background: linear-gradient(135deg, #A79277 0%, #8C775D 100%);
+.brand-gradient-bg,
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #8DB633 0%, #759C20 100%);
+}
+
+.taupe-gradient-bg,
+.green-gradient-bg {
+  background: linear-gradient(135deg, #8DB633 0%, #9BC63B 100%);
 }
 
 .sand-gradient-bg {
-  background: linear-gradient(135deg, #D1BB9E 0%, #EAD8C0 100%);
+  background: linear-gradient(135deg, #F0F5E5 0%, #E2EDBE 100%);
 }
 
-.espresso-gradient-bg {
-  background: linear-gradient(135deg, #2C221E 0%, #1E1714 100%);
+.espresso-gradient-bg,
+.charcoal-gradient-bg {
+  background: linear-gradient(135deg, #23272A 0%, #181B1D 100%);
 }
 
 /* Infinite Marquee Animation */

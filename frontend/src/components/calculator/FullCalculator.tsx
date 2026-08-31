@@ -229,16 +229,11 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
     }
   };
 
-  const selectedTierData = LUXURY_TIERS.find((t) => t.id === luxuryTier) || LUXURY_TIERS[1];
-  const selectedPlaceData = PROPERTY_TYPES.find((p) => p.id === propertyType) || PROPERTY_TYPES[2];
-
   return (
     <div className={`w-full ${embeddedMode ? 'max-w-6xl mx-auto' : 'max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 py-6'}`}>
-      <div className="bg-[#FEFAF6] rounded-3xl sm:rounded-[2.5rem] shadow-2xl border border-[#D1BB9E]/80 overflow-hidden relative">
+      <div className="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-2xl border border-[#8DB633]/30 overflow-hidden relative">
         
-        {/* Step Indicator Header (Hierarchy: Level of Luxury -> Choose Place -> Choose Area -> Dashboard) */}
-        {/* Step Indicator Header (Hierarchy: Level of Luxury -> Choose Place -> Choose Area -> Dashboard) */}
-        <div className="grid grid-cols-4 border-b border-[#D1BB9E]/60 bg-[#EAD8C0]/30 text-[11px] sm:text-sm font-semibold">
+        <div className="grid grid-cols-4 border-b border-[#8DB633]/25 bg-[#F0F5E5]/40 text-[11px] sm:text-sm font-semibold">
           {[
             { num: 1, label: '1. Level of Luxury', mobileLabel: '1. Luxury', icon: Crown },
             { num: 2, label: '2. Choose Place', mobileLabel: '2. Place', icon: Home },
@@ -255,25 +250,25 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 onClick={() => setCurrentStep(tab.num as 1 | 2 | 3 | 4)}
                 className={`py-3 sm:py-5 px-1 sm:px-4 flex items-center justify-center gap-1 sm:gap-2.5 transition-all cursor-pointer border-b-2 sm:border-b-3 ${
                   isActive
-                    ? 'border-[#A79277] bg-[#FEFAF6] text-[#2C221E] font-bold shadow-xs'
+                    ? 'border-[#8DB633] bg-white text-[#23272A] font-bold shadow-xs'
                     : isCompleted
-                    ? 'border-emerald-600/40 text-emerald-800 hover:bg-[#FEFAF6]/60'
-                    : 'border-transparent text-[#7B6A60] hover:bg-[#FEFAF6]/40'
+                    ? 'border-[#8DB633]/50 text-[#8DB633] hover:bg-white/60'
+                    : 'border-transparent text-[#525D54] hover:bg-white/40'
                 }`}
               >
                 <div
                   className={`w-5 h-5 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-[10px] sm:text-xs flex-shrink-0 font-bold transition-transform ${
                     isActive
-                      ? 'bg-[#A79277] text-[#FEFAF6] scale-105 sm:scale-110 shadow-sm'
+                      ? 'bg-[#8DB633] text-white scale-105 sm:scale-110 shadow-sm'
                       : isCompleted
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[#D1BB9E]/40 text-[#2C221E]'
+                      ? 'bg-[#8DB633] text-white'
+                      : 'bg-[#F0F5E5] text-[#23272A]'
                   }`}
                 >
                   {isCompleted ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : tab.num}
                 </div>
                 <div className="text-left hidden md:block">
-                  <div className="leading-tight text-[11px] sm:text-xs uppercase tracking-wider text-[#A79277] font-bold">
+                  <div className="leading-tight text-[11px] sm:text-xs uppercase tracking-wider text-[#8DB633] font-bold">
                     {tab.num === 4 ? 'Dashboard' : `Step 0${tab.num}`}
                   </div>
                   <div className="text-xs sm:text-sm font-semibold truncate">{tab.label}</div>
@@ -284,24 +279,23 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
           })}
         </div>
 
-        {/* Live Estimate Quick Ticker Bar (Visible on Steps 1, 2, 3) */}
         {currentStep !== 4 && (
-          <div className="bg-[#2C221E] text-[#FEFAF6] px-4 sm:px-6 py-2.5 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm border-b border-[#A79277]/30">
+          <div className="bg-[#23272A] text-white px-4 sm:px-6 py-2.5 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm border-b border-[#8DB633]/30">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 text-[#D1BB9E] font-bold uppercase tracking-wider text-[10px] sm:text-xs">
-                <Sparkles className="w-3 h-3 text-[#D1BB9E]" /> Live Estimate:
+              <span className="inline-flex items-center gap-1 text-[#C8DC89] font-bold uppercase tracking-wider text-[10px] sm:text-xs">
+                <Sparkles className="w-3 h-3 text-[#C8DC89]" /> Live Estimate:
               </span>
-              <span className="font-serif-luxury font-bold text-sm sm:text-lg text-[#FEFAF6]">
+              <span className="font-serif-luxury font-bold text-sm sm:text-lg text-white">
                 {liveEstimate.formattedMin} – {liveEstimate.formattedMax}
               </span>
-              <span className="text-[#EAD8C0]/70 text-[10px] sm:text-xs hidden md:inline">
+              <span className="text-[#E5EED3]/70 text-[10px] sm:text-xs hidden md:inline">
                 ({luxuryTier} • {propertyType} • {selectedAreas.length} Spaces)
               </span>
             </div>
 
             <button
               onClick={() => setCurrentStep(4)}
-              className="w-full sm:w-auto px-4 py-1.5 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ml-auto"
+              className="w-full sm:w-auto px-4 py-1.5 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ml-auto"
             >
               <span>View Full Dashboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -310,19 +304,16 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
         )}
 
         <div className="p-6 sm:p-10 lg:p-12">
-          {/* ============================================================ */}
-          {/* STEP 1: LEVEL OF LUXURY                                      */}
-          {/* ============================================================ */}
           {currentStep === 1 && (
             <div>
               <div className="mb-8 sm:mb-10 text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/15 border border-[#A79277]/30 text-[#A79277] text-xs font-bold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/15 border border-[#8DB633]/30 text-[#8DB633] text-xs font-bold uppercase tracking-wider mb-2">
                   <Crown className="w-3.5 h-3.5" /> Step 1: Level of Luxury
                 </div>
-                <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#2C221E]">
+                <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#23272A]">
                   Choose Your Desired Luxury & Material Tier
                 </h3>
-                <p className="text-xs sm:text-sm text-[#57483E] mt-2 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#525D54] mt-2 max-w-2xl leading-relaxed">
                   Select the craftsmanship tier for your woodwork, hardware mechanisms, surface laminates, and lighting architecture.
                 </p>
               </div>
@@ -338,14 +329,13 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       onClick={() => setLuxuryTier(tier.id as LuxuryTier)}
                       className={`rounded-3xl border-2 transition-all duration-300 cursor-pointer relative flex flex-col justify-between overflow-hidden group ${
                         isSelected
-                          ? 'border-[#A79277] bg-[#EAD8C0]/35 shadow-2xl scale-[1.02] ring-2 ring-[#A79277]/30'
-                          : 'border-[#D1BB9E]/60 bg-[#FEFAF6] hover:border-[#A79277]/60 hover:bg-[#EAD8C0]/15'
+                          ? 'border-[#8DB633] bg-[#F0F5E5]/60 shadow-2xl scale-[1.02] ring-2 ring-[#8DB633]/30'
+                          : 'border-[#8DB633]/25 bg-white hover:border-[#8DB633]/60 hover:bg-[#F0F5E5]/20'
                       }`}
                     >
-                      {/* Popular Badge */}
                       {isPopular && (
-                        <div className="bg-[#2C221E] text-[#D1BB9E] text-[11px] font-bold uppercase tracking-wider text-center py-1.5 border-b border-[#A79277]/30 flex items-center justify-center gap-1.5">
-                          <Crown className="w-3.5 h-3.5 text-[#D1BB9E]" /> Most Selected by Homeowners
+                        <div className="bg-[#23272A] text-[#C8DC89] text-[11px] font-bold uppercase tracking-wider text-center py-1.5 border-b border-[#8DB633]/30 flex items-center justify-center gap-1.5">
+                          <Crown className="w-3.5 h-3.5 text-[#8DB633]" /> Most Selected by Homeowners
                         </div>
                       )}
 
@@ -353,30 +343,30 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                         <div>
                           <div className="flex items-center justify-between mb-3">
                             <div>
-                              <h4 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#2C221E]">
+                              <h4 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#23272A]">
                                 {tier.title}
                               </h4>
-                              <p className="text-xs text-[#7B6A60] font-medium mt-0.5">{tier.tagline}</p>
+                              <p className="text-xs text-[#525D54] font-medium mt-0.5">{tier.tagline}</p>
                             </div>
                             <div
-                              className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all ${
+                              className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all ${
                                 isSelected
-                                  ? 'bg-[#A79277] border-[#A79277] text-white shadow-sm'
-                                  : 'border-[#D1BB9E] group-hover:border-[#A79277]'
+                                  ? 'bg-[#8DB633] border-[#8DB633] text-white shadow-sm'
+                                  : 'border-[#8DB633]/40 group-hover:border-[#8DB633]'
                               }`}
                             >
-                              {isSelected && <Check className="w-3.5 h-3.5" />}
+                              {isSelected && <Check className="w-4 h-4" />}
                             </div>
                           </div>
 
-                          <div className="my-5 pt-4 border-t border-[#D1BB9E]/40">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A79277] block mb-3">
+                          <div className="my-5 pt-4 border-t border-[#8DB633]/20">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#8DB633] block mb-3">
                               Specifications Included:
                             </span>
                             <ul className="space-y-2.5">
                               {tier.features.map((feat, idx) => (
-                                <li key={idx} className="flex items-start gap-2 text-xs text-[#2C221E] leading-snug">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                                <li key={idx} className="flex items-start gap-2 text-xs text-[#23272A] leading-snug">
+                                  <CheckCircle2 className="w-4 h-4 text-[#8DB633] flex-shrink-0 mt-0.5" />
                                   <span>{feat}</span>
                                 </li>
                               ))}
@@ -384,12 +374,12 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                           </div>
                         </div>
 
-                        <div className="pt-4 border-t border-[#D1BB9E]/40 flex items-center justify-between text-xs font-semibold">
-                          <span className="text-[#57483E]">{tier.priceNote}</span>
-                          <span className={`px-3 py-1 rounded-full text-[11px] font-bold ${
-                            isSelected ? 'bg-[#A79277] text-white' : 'bg-[#D1BB9E]/30 text-[#2C221E]'
+                        <div className="pt-4 border-t border-[#8DB633]/20 flex items-center justify-between text-xs font-semibold">
+                          <span className="text-[#525D54]">{tier.priceNote}</span>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold ${
+                            isSelected ? 'bg-[#8DB633] text-white' : 'bg-[#F0F5E5] text-[#23272A]'
                           }`}>
-                            {isSelected ? 'Active Tier' : 'Select Tier'}
+                            {isSelected ? 'Selected' : 'Select Tier'}
                           </span>
                         </div>
                       </div>
@@ -398,15 +388,14 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 })}
               </div>
 
-              {/* Step 1 Footer Navigation */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#D1BB9E]/40">
-                <div className="text-xs sm:text-sm text-[#57483E]">
-                  Selected Level: <strong className="text-[#2C221E] font-serif-luxury text-base">{luxuryTier}</strong>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#8DB633]/20">
+                <div className="text-xs sm:text-sm text-[#525D54]">
+                  Selected Level: <strong className="text-[#23272A] font-serif-luxury text-base">{luxuryTier}</strong>
                 </div>
 
                 <button
                   onClick={() => setCurrentStep(2)}
-                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#FEFAF6]/20"
+                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
                 >
                   <span>Proceed to Step 2: Choose Place</span>
                   <ArrowRight className="w-4 h-4" />
@@ -415,19 +404,16 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
             </div>
           )}
 
-          {/* ============================================================ */}
-          {/* STEP 2: CHOOSE THE PLACE                                     */}
-          {/* ============================================================ */}
           {currentStep === 2 && (
             <div>
               <div className="mb-8 sm:mb-10 text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/15 border border-[#A79277]/30 text-[#A79277] text-xs font-bold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/15 border border-[#8DB633]/30 text-[#8DB633] text-xs font-bold uppercase tracking-wider mb-2">
                   <Home className="w-3.5 h-3.5" /> Step 2: Choose the Place
                 </div>
-                <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#2C221E]">
+                <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#23272A]">
                   Select Your Property Layout & Size
                 </h3>
-                <p className="text-xs sm:text-sm text-[#57483E] mt-2 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#525D54] mt-2 max-w-2xl leading-relaxed">
                   Choose your configuration (2BHK, 3BHK, Villa, etc.) so we can calibrate room dimensions and structural woodwork area.
                 </p>
               </div>
@@ -442,37 +428,37 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       onClick={() => setPropertyType(prop.id)}
                       className={`p-6 sm:p-7 rounded-3xl border-2 transition-all duration-300 cursor-pointer text-left relative group flex flex-col justify-between ${
                         isSelected
-                          ? 'border-[#A79277] bg-[#EAD8C0]/35 shadow-xl scale-[1.02] ring-2 ring-[#A79277]/30'
-                          : 'border-[#D1BB9E]/60 bg-[#FEFAF6] hover:border-[#A79277]/60 hover:bg-[#EAD8C0]/15'
+                          ? 'border-[#8DB633] bg-[#F0F5E5]/60 shadow-xl scale-[1.02] ring-2 ring-[#8DB633]/30'
+                          : 'border-[#8DB633]/25 bg-white hover:border-[#8DB633]/60 hover:bg-[#F0F5E5]/20'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <div className="w-10 h-10 rounded-2xl bg-[#EAD8C0] text-[#A79277] flex items-center justify-center font-bold">
+                          <div className="w-10 h-10 rounded-2xl bg-[#F0F5E5] text-[#8DB633] flex items-center justify-center font-bold">
                             <Building2 className="w-5 h-5" />
                           </div>
                           <div
                             className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all ${
                               isSelected
-                                ? 'bg-[#A79277] border-[#A79277] text-white shadow-sm'
-                                : 'border-[#D1BB9E] group-hover:border-[#A79277]'
+                                ? 'bg-[#8DB633] border-[#8DB633] text-white shadow-sm'
+                                : 'border-[#8DB633]/40 group-hover:border-[#8DB633]'
                             }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5" />}
                           </div>
                         </div>
 
-                        <h4 className="font-serif-luxury font-bold text-xl text-[#2C221E] mb-1">
+                        <h4 className="font-serif-luxury font-bold text-xl text-[#23272A] mb-1">
                           {prop.label}
                         </h4>
-                        <p className="text-xs text-[#57483E] mb-4 leading-relaxed">{prop.desc}</p>
+                        <p className="text-xs text-[#525D54] mb-4 leading-relaxed">{prop.desc}</p>
                       </div>
 
-                      <div className="pt-4 border-t border-[#D1BB9E]/40 flex items-center justify-between text-xs">
-                        <span className="px-2.5 py-1 rounded-md bg-[#D1BB9E]/30 text-[#A79277] font-bold text-[11px] tracking-wider">
+                      <div className="pt-4 border-t border-[#8DB633]/20 flex items-center justify-between text-xs">
+                        <span className="px-2.5 py-1 rounded-md bg-[#F0F5E5] text-[#8DB633] font-bold text-[11px] tracking-wider">
                           ~{prop.baseAreaSqft} SQ.FT AVG
                         </span>
-                        <span className={`font-semibold ${isSelected ? 'text-[#A79277]' : 'text-[#7B6A60]'}`}>
+                        <span className={`font-semibold ${isSelected ? 'text-[#8DB633]' : 'text-[#525D54]'}`}>
                           {isSelected ? 'Selected' : 'Click to Pick'}
                         </span>
                       </div>
@@ -481,23 +467,22 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 })}
               </div>
 
-              {/* Step 2 Footer Navigation */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#D1BB9E]/40">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#8DB633]/20">
                 <button
                   onClick={() => setCurrentStep(1)}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#D1BB9E] hover:bg-[#EAD8C0] text-xs font-semibold text-[#2C221E] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#8DB633]/30 hover:bg-[#F0F5E5] text-xs font-semibold text-[#23272A] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Level of Luxury</span>
                 </button>
 
-                <div className="text-xs sm:text-sm text-[#57483E] text-center">
-                  Selected Place: <strong className="text-[#2C221E] font-serif-luxury text-base">{propertyType}</strong>
+                <div className="text-xs sm:text-sm text-[#525D54] text-center">
+                  Selected Place: <strong className="text-[#23272A] font-serif-luxury text-base">{propertyType}</strong>
                 </div>
 
                 <button
                   onClick={() => setCurrentStep(3)}
-                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#FEFAF6]/20"
+                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
                 >
                   <span>Proceed to Step 3: Choose Area</span>
                   <ArrowRight className="w-4 h-4" />
@@ -506,33 +491,29 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
             </div>
           )}
 
-          {/* ============================================================ */}
-          {/* STEP 3: CHOOSE THE AREA (ROOMS & SPACES)                     */}
-          {/* ============================================================ */}
           {currentStep === 3 && (
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10 text-center sm:text-left">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/15 border border-[#A79277]/30 text-[#A79277] text-xs font-bold uppercase tracking-wider mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/15 border border-[#8DB633]/30 text-[#8DB633] text-xs font-bold uppercase tracking-wider mb-2">
                     <Layers className="w-3.5 h-3.5" /> Step 3: Choose the Area
                   </div>
-                  <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#2C221E]">
+                  <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#23272A]">
                     Which Specific Spaces Would You Like Us to Design?
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#57483E] mt-2 max-w-2xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#525D54] mt-2 max-w-2xl leading-relaxed">
                     Pick all the rooms you need (Bedroom, Living Room, Bathroom, Kitchen, etc.). Customize your space list.
                   </p>
                 </div>
 
                 <button
                   onClick={handleSelectAll}
-                  className="px-5 py-2.5 rounded-full border border-[#A79277] text-[#A79277] hover:bg-[#A79277] hover:text-[#FEFAF6] text-xs font-bold transition-all self-center sm:self-auto cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-full border border-[#8DB633] text-[#8DB633] hover:bg-[#8DB633] hover:text-white text-xs font-bold transition-all self-center sm:self-auto cursor-pointer shadow-xs"
                 >
                   {selectedAreas.length === ROOM_ITEMS.length ? 'Reset to Essentials' : 'Select All 10 Spaces'}
                 </button>
               </div>
 
-              {/* Room Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mb-10">
                 {ROOM_ITEMS.map((room) => {
                   const isSelected = selectedAreas.includes(room.id);
@@ -543,40 +524,40 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       onClick={() => toggleRoom(room.id)}
                       className={`p-5 rounded-2xl border-2 transition-all duration-200 cursor-pointer text-left relative flex flex-col justify-between ${
                         isSelected
-                          ? 'border-[#A79277] bg-[#EAD8C0]/35 shadow-md scale-[1.01] ring-1 ring-[#A79277]/40'
-                          : 'border-[#D1BB9E]/60 bg-[#FEFAF6] hover:border-[#A79277]/50 hover:bg-[#EAD8C0]/10'
+                          ? 'border-[#8DB633] bg-[#F0F5E5]/60 shadow-md scale-[1.01] ring-1 ring-[#8DB633]/40'
+                          : 'border-[#8DB633]/25 bg-white hover:border-[#8DB633]/50 hover:bg-[#F0F5E5]/20'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
-                            isSelected ? 'bg-[#A79277] text-[#FEFAF6]' : 'bg-[#EAD8C0] text-[#7B6A60]'
+                            isSelected ? 'bg-[#8DB633] text-white' : 'bg-[#F0F5E5] text-[#525D54]'
                           }`}>
                             {renderRoomIcon(room.iconName)}
                           </div>
                           <div
                             className={`w-5 h-5 rounded-md flex items-center justify-center border transition-all ${
                               isSelected
-                                ? 'bg-[#A79277] border-[#A79277] text-white shadow-xs'
-                                : 'border-[#D1BB9E]'
+                                ? 'bg-[#8DB633] border-[#8DB633] text-white shadow-xs'
+                                : 'border-[#8DB633]/40'
                             }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5" />}
                           </div>
                         </div>
 
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#A79277] mb-1">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#8DB633] mb-1">
                           {room.category}
                         </div>
-                        <h4 className="font-serif-luxury font-bold text-base text-[#2C221E] mb-1.5">
+                        <h4 className="font-serif-luxury font-bold text-base text-[#23272A] mb-1.5">
                           {room.label}
                         </h4>
-                        <p className="text-xs text-[#57483E] leading-relaxed mb-3">{room.desc}</p>
+                        <p className="text-xs text-[#525D54] leading-relaxed mb-3">{room.desc}</p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#D1BB9E]/40 flex items-center justify-between text-[11px]">
-                        <span className="text-[#7B6A60] font-medium">{room.standardSize}</span>
-                        <span className={`font-bold ${isSelected ? 'text-[#A79277]' : 'text-[#8C7A75]'}`}>
+                      <div className="pt-3 border-t border-[#8DB633]/20 flex items-center justify-between text-[11px]">
+                        <span className="text-[#525D54] font-medium">{room.standardSize}</span>
+                        <span className={`font-bold ${isSelected ? 'text-[#8DB633]' : 'text-[#6E7A71]'}`}>
                           {isSelected ? '✓ Included' : '+ Add Space'}
                         </span>
                       </div>
@@ -585,23 +566,22 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 })}
               </div>
 
-              {/* Step 3 Footer Navigation */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#D1BB9E]/40">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#8DB633]/20">
                 <button
                   onClick={() => setCurrentStep(2)}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#D1BB9E] hover:bg-[#EAD8C0] text-xs font-semibold text-[#2C221E] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-[#8DB633]/30 hover:bg-[#F0F5E5] text-xs font-semibold text-[#23272A] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Choose Place</span>
                 </button>
 
-                <div className="text-xs sm:text-sm text-[#57483E] text-center">
-                  Total Selected: <strong className="text-[#2C221E] font-serif-luxury text-base">{selectedAreas.length} Rooms</strong>
+                <div className="text-xs sm:text-sm text-[#525D54] text-center">
+                  Total Selected: <strong className="text-[#23272A] font-serif-luxury text-base">{selectedAreas.length} Rooms</strong>
                 </div>
 
                 <button
                   onClick={() => setCurrentStep(4)}
-                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#FEFAF6]/20"
+                  className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
                 >
                   <span>Generate Price Dashboard & BOQ</span>
                   <ArrowRight className="w-4 h-4" />
@@ -610,97 +590,90 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
             </div>
           )}
 
-          {/* ============================================================ */}
-          {/* STEP 4: PRICE DASHBOARD & DETAILED BOQ BREAKDOWN             */}
-          {/* ============================================================ */}
           {currentStep === 4 && (
             <div>
-              {/* Dashboard Header */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#D1BB9E]/50">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#8DB633]/25">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F5E5] text-[#8DB633] text-xs font-bold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Official Price Intelligence Report
                   </div>
-                  <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#2C221E]">
+                  <h3 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-[#23272A]">
                     Your Customized Interior BOQ Dashboard
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#57483E] mt-1">
+                  <p className="text-xs sm:text-sm text-[#525D54] mt-1">
                     Live itemized quotation configured for your property size, luxury tier, and room selection.
                   </p>
                 </div>
 
-                {/* Configuration Tags with Quick Edit Links */}
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setCurrentStep(1)}
-                    className="px-3.5 py-1.5 rounded-full bg-[#EAD8C0] hover:bg-[#D1BB9E] text-xs font-bold text-[#2C221E] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F0F5E5] hover:bg-[#E5EED3] text-xs font-bold text-[#23272A] flex items-center gap-1.5 cursor-pointer transition-colors border border-[#8DB633]/30"
                     title="Change Luxury Level"
                   >
                     <span>Tier: {luxuryTier}</span>
-                    <Sliders className="w-3 h-3 text-[#A79277]" />
+                    <Sliders className="w-3 h-3 text-[#8DB633]" />
                   </button>
                   <button
                     onClick={() => setCurrentStep(2)}
-                    className="px-3.5 py-1.5 rounded-full bg-[#EAD8C0] hover:bg-[#D1BB9E] text-xs font-bold text-[#2C221E] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F0F5E5] hover:bg-[#E5EED3] text-xs font-bold text-[#23272A] flex items-center gap-1.5 cursor-pointer transition-colors border border-[#8DB633]/30"
                     title="Change Place/Layout"
                   >
                     <span>Place: {propertyType}</span>
-                    <Sliders className="w-3 h-3 text-[#A79277]" />
+                    <Sliders className="w-3 h-3 text-[#8DB633]" />
                   </button>
                   <button
                     onClick={() => setCurrentStep(3)}
-                    className="px-3.5 py-1.5 rounded-full bg-[#EAD8C0] hover:bg-[#D1BB9E] text-xs font-bold text-[#2C221E] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F0F5E5] hover:bg-[#E5EED3] text-xs font-bold text-[#23272A] flex items-center gap-1.5 cursor-pointer transition-colors border border-[#8DB633]/30"
                     title="Change Rooms"
                   >
                     <span>{selectedAreas.length} Spaces</span>
-                    <Sliders className="w-3 h-3 text-[#A79277]" />
+                    <Sliders className="w-3 h-3 text-[#8DB633]" />
                   </button>
                 </div>
               </div>
 
-              {/* Main Total Highlight Hero Card */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-                <div className="lg:col-span-2 p-8 sm:p-10 rounded-3xl bg-[#2C221E] text-[#FEFAF6] shadow-2xl border border-[#A79277]/40 relative overflow-hidden flex flex-col justify-between">
-                  <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#A79277]/15 blur-3xl pointer-events-none" />
+                <div className="lg:col-span-2 p-8 sm:p-10 rounded-3xl bg-[#23272A] text-white shadow-2xl border border-[#8DB633]/40 relative overflow-hidden flex flex-col justify-between">
+                  <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#8DB633]/15 blur-3xl pointer-events-none" />
 
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs uppercase tracking-widest text-[#D1BB9E] font-bold">
+                      <span className="text-xs uppercase tracking-widest text-[#C8DC89] font-bold">
                         Estimated Turnkey Price Range
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-[#A79277]/30 text-[#FEFAF6] text-xs font-semibold border border-[#FEFAF6]/15">
+                      <span className="px-3 py-1 rounded-full bg-[#8DB633]/30 text-white text-xs font-semibold border border-white/15">
                         Fixed-Price Assurance
                       </span>
                     </div>
 
-                    <div className="font-serif-luxury font-bold text-2xl sm:text-4xl lg:text-5xl text-[#FEFAF6] tracking-tight mb-3">
+                    <div className="font-serif-luxury font-bold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-3">
                       {liveEstimate.formattedMin} – {liveEstimate.formattedMax}
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#EAD8C0]/85 max-w-xl leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#E5EED3]/85 max-w-xl leading-relaxed">
                       Includes 100% factory-manufactured woodwork, hardware, countertop slabs, electrical ambient lighting, installation labour, GST & 10-year warranty.
                     </p>
                   </div>
 
-                  <div className="relative z-10 pt-6 mt-6 border-t border-[#A79277]/30 flex flex-wrap items-center justify-between gap-4 text-xs text-[#D1BB9E]">
+                  <div className="relative z-10 pt-6 mt-6 border-t border-[#8DB633]/30 flex flex-wrap items-center justify-between gap-4 text-xs text-[#C8DC89]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                      <ShieldCheck className="w-4 h-4 text-[#8DB633]" />
                       <span>Zero Price Escalation Guarantee</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#D1BB9E]" />
+                      <Clock className="w-4 h-4 text-[#C8DC89]" />
                       <span>45-Day Handover Assurance</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Quick Action Sidecard */}
-                <div className="p-6 sm:p-8 rounded-3xl bg-[#EAD8C0]/35 border border-[#D1BB9E] flex flex-col justify-between">
+                <div className="p-6 sm:p-8 rounded-3xl bg-[#F0F5E5]/60 border border-[#8DB633]/30 flex flex-col justify-between">
                   <div>
-                    <h4 className="font-serif-luxury font-bold text-lg text-[#2C221E] mb-2">
+                    <h4 className="font-serif-luxury font-bold text-lg text-[#23272A] mb-2">
                       Ready to Bring This Design to Life?
                     </h4>
-                    <p className="text-xs text-[#57483E] leading-relaxed mb-6">
+                    <p className="text-xs text-[#525D54] leading-relaxed mb-6">
                       Schedule a complimentary 1-on-1 session with our senior architect for personalized 3D VR renders and site measurements.
                     </p>
                   </div>
@@ -708,7 +681,7 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                   <div className="space-y-3">
                     <button
                       onClick={onOpenConsultation}
-                      className="w-full py-3.5 px-6 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#FEFAF6]/20"
+                      className="w-full py-3.5 px-6 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>Book Free 3D Consultation</span>
@@ -716,66 +689,65 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
 
                     <button
                       onClick={() => window.print()}
-                      className="w-full py-3 px-6 rounded-full bg-[#FEFAF6] hover:bg-[#EAD8C0] text-[#2C221E] border border-[#D1BB9E] font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-6 rounded-full bg-white hover:bg-[#F0F5E5] text-[#23272A] border border-[#8DB633]/30 font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Printer className="w-4 h-4 text-[#A79277]" />
+                      <Printer className="w-4 h-4 text-[#8DB633]" />
                       <span>Print / Save BOQ Summary</span>
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Itemized Room-by-Room Breakdown Table */}
               <div className="mb-10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-                  <h4 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#2C221E]">
+                  <h4 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#23272A]">
                     Itemized Space-by-Space Cost Breakdown
                   </h4>
-                  <span className="text-xs text-[#7B6A60]">
+                  <span className="text-xs text-[#525D54]">
                     Showing <strong>{selectedAreas.length}</strong> configured areas
                   </span>
                 </div>
-                <div className="sm:hidden text-[11px] text-[#A79277] mb-2 font-medium">
+                <div className="sm:hidden text-[11px] text-[#8DB633] mb-2 font-medium">
                   ← Swipe horizontally to see room inclusions & costs →
                 </div>
 
-                <div className="bg-[#FEFAF6] rounded-2xl border border-[#D1BB9E] shadow-sm overflow-hidden">
+                <div className="bg-white rounded-2xl border border-[#8DB633]/30 shadow-sm overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse min-w-[650px]">
                       <thead>
-                        <tr className="bg-[#2C221E] text-[#FEFAF6] text-xs uppercase tracking-wider">
+                        <tr className="bg-[#23272A] text-white text-xs uppercase tracking-wider">
                           <th className="p-4 font-serif-luxury w-1/4">Space / Room</th>
                           <th className="p-4 font-serif-luxury w-1/2">Standard Inclusions & Modules</th>
                           <th className="p-4 font-serif-luxury w-1/4 text-right">Estimated Cost</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#EAD8C0] text-xs sm:text-sm text-[#4A3E38]">
+                      <tbody className="divide-y divide-[#E1E8DC] text-xs sm:text-sm text-[#3A4145]">
                         {(liveEstimate.roomBreakdown || []).map((item, idx) => (
-                          <tr key={idx} className="hover:bg-[#EAD8C0]/20 transition-colors">
-                            <td className="p-4 font-bold text-[#2C221E]">
+                          <tr key={idx} className="hover:bg-[#F0F5E5]/40 transition-colors">
+                            <td className="p-4 font-bold text-[#23272A]">
                               <div className="flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 text-[#A79277] flex-shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-[#8DB633] flex-shrink-0" />
                                 <span>{item.room}</span>
                               </div>
                             </td>
-                            <td className="p-4 text-xs text-[#57483E] leading-relaxed">
+                            <td className="p-4 text-xs text-[#525D54] leading-relaxed">
                               {item.inclusions}
                             </td>
-                            <td className="p-4 font-bold text-[#2C221E] text-right font-serif-luxury text-sm sm:text-base">
+                            <td className="p-4 font-bold text-[#23272A] text-right font-serif-luxury text-sm sm:text-base">
                               {item.formattedMin} – {item.formattedMax}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                       <tfoot>
-                        <tr className="bg-[#EAD8C0]/40 font-bold text-xs sm:text-sm text-[#2C221E]">
+                        <tr className="bg-[#F0F5E5]/80 font-bold text-xs sm:text-sm text-[#23272A]">
                           <td className="p-4 uppercase tracking-wider font-serif-luxury">
                             Total Turnkey Estimate ({propertyType})
                           </td>
-                          <td className="p-4 text-xs text-[#7B6A60]">
+                          <td className="p-4 text-xs text-[#525D54]">
                             Tier: {luxuryTier} • All materials, installation & warranty included
                           </td>
-                          <td className="p-4 text-right font-serif-luxury text-base sm:text-lg text-[#2C221E]">
+                          <td className="p-4 text-right font-serif-luxury text-base sm:text-lg text-[#23272A]">
                             {liveEstimate.formattedMin} – {liveEstimate.formattedMax}
                           </td>
                         </tr>
@@ -785,59 +757,57 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 </div>
               </div>
 
-              {/* Material & Hardware Specifications Card */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#EAD8C0]/25 border border-[#D1BB9E] mb-10">
-                <h4 className="font-serif-luxury font-bold text-lg text-[#2C221E] mb-3">
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#F0F5E5]/40 border border-[#8DB633]/30 mb-10">
+                <h4 className="font-serif-luxury font-bold text-lg text-[#23272A] mb-3">
                   Included Material & Hardware Architecture ({luxuryTier} Grade)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-[#FEFAF6] border border-[#D1BB9E]/60">
-                    <span className="text-[10px] uppercase font-bold text-[#A79277] block mb-1">Core Board</span>
-                    <strong className="text-[#2C221E] block">
+                  <div className="p-4 rounded-2xl bg-white border border-[#8DB633]/25">
+                    <span className="text-[10px] uppercase font-bold text-[#8DB633] block mb-1">Core Board</span>
+                    <strong className="text-[#23272A] block">
                       {luxuryTier === 'Essentials' ? 'MR-Grade Commercial Ply' : luxuryTier === 'Luxury' ? '100% Calibrated Marine Ply IS 710' : 'Bespoke European Birch Ply'}
                     </strong>
-                    <span className="text-[#7B6A60] text-[11px]">Borer & Termite Proof</span>
+                    <span className="text-[#525D54] text-[11px]">Borer & Termite Proof</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FEFAF6] border border-[#D1BB9E]/60">
-                    <span className="text-[10px] uppercase font-bold text-[#A79277] block mb-1">Shutter Finish</span>
-                    <strong className="text-[#2C221E] block">
+                  <div className="p-4 rounded-2xl bg-white border border-[#8DB633]/25">
+                    <span className="text-[10px] uppercase font-bold text-[#8DB633] block mb-1">Shutter Finish</span>
+                    <strong className="text-[#23272A] block">
                       {luxuryTier === 'Essentials' ? '1mm Anti-Scratch Laminate' : luxuryTier === 'Luxury' ? 'High-Gloss Acrylic / PU Finish' : 'Italian Natural Wood Veneer'}
                     </strong>
-                    <span className="text-[#7B6A60] text-[11px]">Seamless Edge-Banded</span>
+                    <span className="text-[#525D54] text-[11px]">Seamless Edge-Banded</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FEFAF6] border border-[#D1BB9E]/60">
-                    <span className="text-[10px] uppercase font-bold text-[#A79277] block mb-1">Motion Hardware</span>
-                    <strong className="text-[#2C221E] block">
+                  <div className="p-4 rounded-2xl bg-white border border-[#8DB633]/25">
+                    <span className="text-[10px] uppercase font-bold text-[#8DB633] block mb-1">Motion Hardware</span>
+                    <strong className="text-[#23272A] block">
                       {luxuryTier === 'Essentials' ? 'Hettich Soft-Close Channels' : luxuryTier === 'Luxury' ? 'Blum Concealed Hinges & Tandem' : 'Blum Servo-Drive Motorized'}
                     </strong>
-                    <span className="text-[#7B6A60] text-[11px]">German Tested 2,00,000 Cycles</span>
+                    <span className="text-[#525D54] text-[11px]">German Tested 2,00,000 Cycles</span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FEFAF6] border border-[#D1BB9E]/60">
-                    <span className="text-[10px] uppercase font-bold text-[#A79277] block mb-1">Warranty</span>
-                    <strong className="text-[#2C221E] block">
+                  <div className="p-4 rounded-2xl bg-white border border-[#8DB633]/25">
+                    <span className="text-[10px] uppercase font-bold text-[#8DB633] block mb-1">Warranty</span>
+                    <strong className="text-[#23272A] block">
                       {luxuryTier === 'Essentials' ? '5-Year Warranty' : luxuryTier === 'Luxury' ? '10-Year Comprehensive' : 'Lifetime Concierge Care'}
                     </strong>
-                    <span className="text-[#7B6A60] text-[11px]">Direct Atelier Certificate</span>
+                    <span className="text-[#525D54] text-[11px]">Direct Atelier Certificate</span>
                   </div>
                 </div>
               </div>
 
-              {/* Lead Submission Form (Instant BOQ delivery to Phone/Email) */}
-              <div className="p-6 sm:p-10 rounded-3xl bg-[#2C221E] text-[#FEFAF6] border border-[#A79277]/30 shadow-xl">
+              <div className="p-6 sm:p-10 rounded-3xl bg-[#23272A] text-white border border-[#8DB633]/30 shadow-xl">
                 {!leadSaved ? (
                   <form onSubmit={handleSendDetailedBOQ}>
                     <div className="text-center max-w-xl mx-auto mb-6">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A79277]/20 text-[#D1BB9E] text-xs font-bold uppercase tracking-wider mb-2">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/20 text-[#C8DC89] text-xs font-bold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
                         <Send className="w-3.5 h-3.5" /> Instant Delivery
                       </div>
-                      <h4 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[#FEFAF6]">
+                      <h4 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-white">
                         Get Official PDF Quotation on WhatsApp / Email
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#EAD8C0]/80 mt-1">
-                        We'll send the detailed architectural specification sheet with CAD 2D plan recommendations.
+                      <p className="text-xs sm:text-sm text-[#E5EED3]/80 mt-1">
+                        We&apos;ll send the detailed architectural specification sheet with CAD 2D plan recommendations.
                       </p>
                     </div>
 
@@ -849,60 +819,60 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                       <div>
-                        <label className="block text-xs font-semibold text-[#D1BB9E] uppercase mb-1">Your Name *</label>
+                        <label className="block text-xs font-semibold text-[#C8DC89] uppercase mb-1">Your Name *</label>
                         <div className="relative">
-                          <User className="w-4 h-4 text-[#A79277] absolute left-3.5 top-3.5" />
+                          <User className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
                           <input
                             type="text"
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. Rahul Verma"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#1E1714] border border-[#A79277]/40 focus:outline-none focus:ring-2 focus:ring-[#A79277] text-sm text-[#FEFAF6]"
+                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 focus:outline-none focus:ring-2 focus:ring-[#8DB633] text-sm text-white"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#D1BB9E] uppercase mb-1">Mobile Number *</label>
+                        <label className="block text-xs font-semibold text-[#C8DC89] uppercase mb-1">Mobile Number *</label>
                         <div className="relative">
-                          <Phone className="w-4 h-4 text-[#A79277] absolute left-3.5 top-3.5" />
+                          <Phone className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
                           <input
                             type="tel"
                             required
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="10-digit number"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#1E1714] border border-[#A79277]/40 focus:outline-none focus:ring-2 focus:ring-[#A79277] text-sm text-[#FEFAF6]"
+                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 focus:outline-none focus:ring-2 focus:ring-[#8DB633] text-sm text-white"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#D1BB9E] uppercase mb-1">Email Address</label>
+                        <label className="block text-xs font-semibold text-[#C8DC89] uppercase mb-1">Email Address</label>
                         <div className="relative">
-                          <Mail className="w-4 h-4 text-[#A79277] absolute left-3.5 top-3.5" />
+                          <Mail className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
                           <input
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="name@domain.com"
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#1E1714] border border-[#A79277]/40 focus:outline-none focus:ring-2 focus:ring-[#A79277] text-sm text-[#FEFAF6]"
+                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 focus:outline-none focus:ring-2 focus:ring-[#8DB633] text-sm text-white"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-[#D1BB9E] uppercase mb-1">Project City</label>
+                        <label className="block text-xs font-semibold text-[#C8DC89] uppercase mb-1">Project City</label>
                         <div className="relative">
-                          <MapPin className="w-4 h-4 text-[#A79277] absolute left-3.5 top-3.5" />
+                          <MapPin className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
                           <select
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#1E1714] border border-[#A79277]/40 focus:outline-none focus:ring-2 focus:ring-[#A79277] text-sm text-[#FEFAF6]"
+                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 focus:outline-none focus:ring-2 focus:ring-[#8DB633] text-sm text-white"
                           >
                             {CITIES.map((c) => (
-                              <option key={c} value={c} className="bg-[#2C221E] text-white">
+                              <option key={c} value={c} className="bg-[#23272A] text-white">
                                 {c}
                               </option>
                             ))}
@@ -915,7 +885,7 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="px-10 py-4 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95 inline-flex items-center gap-2 cursor-pointer border border-[#FEFAF6]/20 disabled:opacity-50"
+                        className="px-10 py-4 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95 inline-flex items-center gap-2 cursor-pointer border border-white/20 disabled:opacity-50"
                       >
                         <Send className="w-4 h-4" />
                         <span>{isSubmitting ? 'Sending Quotation...' : 'Send Detailed BOQ to My WhatsApp & Email'}</span>
@@ -924,18 +894,18 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                   </form>
                 ) : (
                   <div className="text-center py-6">
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-600/20 text-emerald-400 mb-4">
+                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#8DB633]/20 text-[#8DB633] mb-4">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h4 className="font-serif-luxury font-bold text-2xl text-[#FEFAF6] mb-2">
+                    <h4 className="font-serif-luxury font-bold text-2xl text-white mb-2">
                       Quotation Successfully Dispatched!
                     </h4>
-                    <p className="text-xs sm:text-sm text-[#EAD8C0]/90 max-w-md mx-auto mb-6">
+                    <p className="text-xs sm:text-sm text-[#E5EED3]/90 max-w-md mx-auto mb-6">
                       We have recorded your specifications for <strong>{propertyType}</strong> ({luxuryTier} Tier). Our architectural lead will connect with your itemized quotation.
                     </p>
                     <button
                       onClick={onOpenConsultation}
-                      className="px-8 py-3.5 rounded-full bg-[#A79277] hover:bg-[#8F795E] text-[#FEFAF6] font-bold text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                      className="px-8 py-3.5 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4" />
                       <span>Book Free 3D Design Session</span>
@@ -944,20 +914,19 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                 )}
               </div>
 
-              {/* Bottom Recalculate / Reset Actions */}
-              <div className="mt-8 pt-6 border-t border-[#D1BB9E]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="mt-8 pt-6 border-t border-[#8DB633]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   onClick={() => setCurrentStep(1)}
-                  className="px-6 py-3 rounded-full border border-[#D1BB9E] hover:bg-[#EAD8C0] text-xs font-semibold text-[#2C221E] inline-flex items-center gap-2 cursor-pointer transition-colors"
+                  className="px-6 py-3 rounded-full border border-[#8DB633]/30 hover:bg-[#F0F5E5] text-xs font-semibold text-[#23272A] inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
-                  <RefreshCcw className="w-4 h-4 text-[#A79277]" />
+                  <RefreshCcw className="w-4 h-4 text-[#8DB633]" />
                   <span>Start Fresh / Recalculate from Step 1</span>
                 </button>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setCurrentStep(3)}
-                    className="px-6 py-3 rounded-full bg-[#EAD8C0] hover:bg-[#D1BB9E] text-xs font-bold text-[#2C221E] inline-flex items-center gap-2 cursor-pointer transition-colors"
+                    className="px-6 py-3 rounded-full bg-[#F0F5E5] hover:bg-[#E5EED3] text-xs font-bold text-[#23272A] inline-flex items-center gap-2 cursor-pointer transition-colors border border-[#8DB633]/30"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Adjust Spaces & Rooms</span>

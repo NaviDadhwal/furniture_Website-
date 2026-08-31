@@ -21,7 +21,7 @@ export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
 
   return (
-    <main className="min-h-screen bg-[#FEFAF6] text-[#2C221E]">
+    <main className="min-h-screen bg-[#F9FAF7] text-[#23272A]">
       {/* Floating Navbar */}
       <Navbar
         onOpenConsultation={() => setConsultationOpen(true)}
