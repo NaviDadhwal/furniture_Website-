@@ -130,11 +130,11 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
   );
   const whatsappUrl = `https://wa.me/${waPhone}?text=${waText}`;  return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl w-full max-w-3xl shadow-2xl border border-[#8DB633]/30 overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-3xl w-full max-w-3xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="bg-[#181B1D] text-white px-6 py-5 flex items-center justify-between border-b border-[#8DB633]/30 flex-shrink-0">
+        <div className="bg-[#181B1D] text-white px-6 py-5 flex items-center justify-between border-b border-neutral-800 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#8DB633] flex items-center justify-center text-white font-bold font-serif-luxury text-lg shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#7A9E2D] flex items-center justify-center text-white font-bold font-serif-luxury text-lg shadow-sm">
               {lead.name.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -148,7 +148,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                   {currentStatus}
                 </span>
               </div>
-              <p className="text-xs text-[#C8DC89] flex items-center gap-1.5 mt-0.5">
+              <p className="text-xs text-neutral-300 flex items-center gap-1.5 mt-0.5">
                 <span>Lead ID: {lead._id}</span>
                 <span>•</span>
                 <span>Source: {lead.source}</span>
@@ -160,7 +160,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#23272A] hover:bg-[#8DB633] text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -173,9 +173,9 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <a
               href={`tel:${lead.phone}`}
-              className="px-4 py-3 rounded-2xl bg-[#F0F5E5] hover:bg-[#E5EED3] text-[#23272A] border border-[#8DB633]/30 flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs"
+              className="px-4 py-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-[#181B1D] border border-neutral-200 flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs"
             >
-              <Phone className="w-4 h-4 text-[#8DB633]" />
+              <Phone className="w-4 h-4 text-[#7A9E2D]" />
               <span>Call: {lead.phone}</span>
             </a>
 
@@ -183,7 +183,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs"
+              className="px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs"
             >
               <MessageSquare className="w-4 h-4 text-white" />
               <span>Chat on WhatsApp</span>
@@ -193,9 +193,9 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
             {lead.email ? (
               <a
                 href={`mailto:${lead.email}?subject=Spiritual Home Solutions - Your Interior Consultation`}
-                className="px-4 py-3 rounded-2xl bg-[#F0F5E5] hover:bg-[#E5EED3] text-[#23272A] border border-[#8DB633]/30 flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs truncate"
+                className="px-4 py-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 text-[#181B1D] border border-neutral-200 flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-xs truncate"
               >
-                <Mail className="w-4 h-4 text-[#8DB633]" />
+                <Mail className="w-4 h-4 text-[#7A9E2D]" />
                 <span className="truncate">Email Client</span>
               </a>
             ) : (
@@ -208,15 +208,15 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 
           {/* Customer Shortlisted Products & Reference Images */}
           {lead.selectedProducts && lead.selectedProducts.length > 0 && (
-            <div className="p-5 rounded-2xl bg-[#F0F5E5]/60 border border-[#8DB633]/30 space-y-4">
+            <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#8DB633]" />
-                  <h4 className="font-serif-luxury font-bold text-sm text-[#23272A]">
+                  <Layers className="w-4 h-4 text-[#7A9E2D]" />
+                  <h4 className="font-serif-luxury font-bold text-sm text-[#181B1D]">
                     Client Shortlisted Designs ({lead.selectedProducts.length} Products Liked)
                   </h4>
                 </div>
-                <span className="text-[11px] font-bold text-[#8DB633] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#7A9E2D] uppercase tracking-wider">
                   Visual Quotation Context
                 </span>
               </div>
@@ -226,14 +226,14 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 {lead.selectedProducts.map((prod, idx) => (
                   <div
                     key={idx}
-                    className="flex gap-3 p-3 rounded-2xl bg-white border border-[#8DB633]/25 shadow-2xs hover:shadow-sm transition-all"
+                    className="flex gap-3 p-3 rounded-2xl bg-white border border-neutral-200 shadow-2xs hover:shadow-sm transition-all"
                   >
                     {/* Image Thumbnail with Link */}
                     <a
                       href={prod.image}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-[#F0F5E5] group cursor-pointer block border border-[#8DB633]/30"
+                      className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-neutral-100 group cursor-pointer block border border-neutral-200"
                       title="Open full reference image"
                     >
                       <img
@@ -250,29 +250,29 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
                         {prod.category && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-[#8DB633] block">
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-[#7A9E2D] block">
                             {prod.category}
                           </span>
                         )}
-                        <h5 className="font-serif-luxury font-bold text-xs text-[#23272A] leading-snug line-clamp-2">
+                        <h5 className="font-serif-luxury font-bold text-xs text-[#181B1D] leading-snug line-clamp-2">
                           {prod.title}
                         </h5>
                         {prod.dimensions && (
-                          <span className="text-[10px] text-[#6E7A71] block mt-0.5">
+                          <span className="text-[10px] text-[#5A625C] block mt-0.5">
                             {prod.dimensions}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between mt-1 pt-1 border-t border-[#8DB633]/20">
-                        <span className="text-[11px] font-bold text-[#23272A]">
+                      <div className="flex items-center justify-between mt-1 pt-1 border-t border-neutral-100">
+                        <span className="text-[11px] font-bold text-[#181B1D]">
                           {prod.priceEst || 'Approx. estimate'}
                         </span>
                         <a
                           href={prod.image}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[10px] text-[#8DB633] hover:underline flex items-center gap-0.5 font-semibold"
+                          className="text-[10px] text-[#7A9E2D] hover:underline flex items-center gap-0.5 font-semibold"
                         >
                           <span>View Image</span>
                           <ExternalLink className="w-2.5 h-2.5" />
@@ -288,27 +288,27 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           {/* Client & Property Details Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Contact Specs */}
-            <div className="p-5 rounded-2xl bg-white border border-[#8DB633]/25 space-y-3">
-              <span className="text-[10px] uppercase tracking-wider font-bold text-[#8DB633] block">
+            <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-[#7A9E2D] block">
                 Client Profile
               </span>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Full Name:</span>
-                  <strong className="text-[#23272A]">{lead.name}</strong>
+                  <span className="text-[#5A625C]">Full Name:</span>
+                  <strong className="text-[#181B1D]">{lead.name}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Mobile:</span>
-                  <strong className="text-[#23272A]">{lead.phone}</strong>
+                  <span className="text-[#5A625C]">Mobile:</span>
+                  <strong className="text-[#181B1D]">{lead.phone}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Email:</span>
-                  <span className="text-[#23272A] font-medium">{lead.email || '—'}</span>
+                  <span className="text-[#5A625C]">Email:</span>
+                  <span className="text-[#181B1D] font-medium">{lead.email || '—'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">City:</span>
-                  <strong className="text-[#23272A] flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#8DB633]" />
+                  <span className="text-[#5A625C]">City:</span>
+                  <strong className="text-[#181B1D] flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#7A9E2D]" />
                     {lead.city}
                   </strong>
                 </div>
@@ -316,30 +316,30 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
             </div>
 
             {/* Property & Specification */}
-            <div className="p-5 rounded-2xl bg-white border border-[#8DB633]/25 space-y-3">
-              <span className="text-[10px] uppercase tracking-wider font-bold text-[#8DB633] block">
+            <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-3">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-[#7A9E2D] block">
                 Interior Configuration
               </span>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Property Layout:</span>
-                  <strong className="text-[#23272A]">{lead.propertyType}</strong>
+                  <span className="text-[#5A625C]">Property Layout:</span>
+                  <strong className="text-[#181B1D]">{lead.propertyType}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Luxury Tier:</span>
-                  <span className="px-2 py-0.5 rounded bg-[#F0F5E5] text-[#23272A] border border-[#8DB633]/30 font-bold">
+                  <span className="text-[#5A625C]">Luxury Tier:</span>
+                  <span className="px-2 py-0.5 rounded bg-neutral-100 text-[#181B1D] border border-neutral-200 font-bold">
                     {lead.luxuryTier}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Estimated BOQ:</span>
-                  <strong className="text-[#23272A] font-serif-luxury text-sm">
+                  <span className="text-[#5A625C]">Estimated BOQ:</span>
+                  <strong className="text-[#181B1D] font-serif-luxury text-sm">
                     {lead.estimatedPriceMin ? `${formatPrice(lead.estimatedPriceMin)} – ${formatPrice(lead.estimatedPriceMax)}` : 'Custom Quote'}
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6E7A71]">Source Channel:</span>
-                  <span className="text-[#23272A] font-semibold">{lead.source}</span>
+                  <span className="text-[#5A625C]">Source Channel:</span>
+                  <span className="text-[#181B1D] font-semibold">{lead.source}</span>
                 </div>
               </div>
             </div>
@@ -347,14 +347,14 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 
           {/* Consultation / Studio Appointment Details (If applicable) */}
           {(lead.preferredDate || lead.preferredTimeSlot || lead.studioLocation) && (
-            <div className="p-5 rounded-2xl bg-[#F0F5E5]/50 border border-[#8DB633]/25 space-y-2">
-              <span className="text-[10px] uppercase tracking-wider font-bold text-[#8DB633] block">
+            <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-[#7A9E2D] block">
                 Appointment Preferences
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 {lead.preferredDate && (
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#8DB633]" />
+                    <Calendar className="w-4 h-4 text-[#7A9E2D]" />
                     <span>
                       Date:{' '}
                       <strong>
@@ -369,7 +369,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 )}
                 {lead.preferredTimeSlot && (
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#8DB633]" />
+                    <Clock className="w-4 h-4 text-[#7A9E2D]" />
                     <span>
                       Slot: <strong>{lead.preferredTimeSlot}</strong>
                     </span>
@@ -377,7 +377,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 )}
                 {lead.studioLocation && (
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-[#8DB633]" />
+                    <Building2 className="w-4 h-4 text-[#7A9E2D]" />
                     <span>
                       Studio: <strong>{lead.studioLocation}</strong>
                     </span>
@@ -390,14 +390,14 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           {/* Selected Spaces Chips */}
           {lead.selectedAreas && lead.selectedAreas.length > 0 && (
             <div>
-              <span className="text-[10px] uppercase tracking-wider font-bold text-[#8DB633] block mb-2">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-[#7A9E2D] block mb-2">
                 Selected Spaces ({lead.selectedAreas.length} Modules):
               </span>
               <div className="flex flex-wrap gap-2">
                 {lead.selectedAreas.map((area, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-full bg-white border border-[#8DB633]/30 text-xs font-semibold text-[#23272A] shadow-2xs"
+                    className="px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-semibold text-[#181B1D] shadow-2xs"
                   >
                     ✓ {area}
                   </span>
@@ -407,13 +407,13 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           )}
 
           {/* Pipeline Status & Team Notes Editor */}
-          <div className="p-5 rounded-2xl bg-white border border-[#8DB633]/25 space-y-4">
+          <div className="p-5 rounded-2xl bg-white border border-neutral-200 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#23272A] uppercase mb-1">
+                <label className="block text-xs font-bold text-[#181B1D] uppercase mb-1">
                   Update Lead Pipeline Status
                 </label>
-                <p className="text-[11px] text-[#6E7A71]">
+                <p className="text-[11px] text-[#5A625C]">
                   Changes save instantaneously to the backend database.
                 </p>
               </div>
@@ -421,7 +421,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               <select
                 value={currentStatus}
                 onChange={handleStatusChange}
-                className="px-4 py-2.5 rounded-xl bg-white border-2 border-[#8DB633] text-xs font-bold text-[#23272A] focus:outline-none focus:ring-2 focus:ring-[#8DB633] cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs font-bold text-[#181B1D] focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] cursor-pointer"
               >
                 {STATUS_OPTIONS.map((st) => (
                   <option key={st} value={st}>
@@ -431,8 +431,8 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               </select>
             </div>
 
-            <div className="pt-3 border-t border-[#8DB633]/20">
-              <label className="block text-xs font-bold text-[#23272A] uppercase mb-1.5">
+            <div className="pt-3 border-t border-neutral-100">
+              <label className="block text-xs font-bold text-[#181B1D] uppercase mb-1.5">
                 Internal Team Notes & Designer Assignment
               </label>
               <textarea
@@ -440,7 +440,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Add conversation notes, client budget flexibility, assigned senior architect, site measurement status..."
-                className="w-full p-3 rounded-xl bg-white border border-[#8DB633]/30 text-xs text-[#23272A] focus:outline-none focus:ring-2 focus:ring-[#8DB633] resize-none leading-relaxed"
+                className="w-full p-3 rounded-xl bg-white border border-neutral-300 text-xs text-[#181B1D] focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] resize-none leading-relaxed"
               />
 
               <div className="flex items-center justify-between mt-2">
@@ -451,7 +451,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 <button
                   onClick={handleSaveNotes}
                   disabled={savingNotes}
-                  className="px-5 py-2 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-full bg-[#7A9E2D] hover:bg-[#688723] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{savingNotes ? 'Saving...' : 'Save Notes'}</span>
@@ -462,7 +462,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="bg-[#F0F5E5]/40 px-6 py-4 border-t border-[#8DB633]/25 flex items-center justify-between flex-shrink-0">
+        <div className="bg-neutral-100/70 px-6 py-4 border-t border-neutral-200 flex items-center justify-between flex-shrink-0">
           {!confirmDelete ? (
             <button
               onClick={() => setConfirmDelete(true)}

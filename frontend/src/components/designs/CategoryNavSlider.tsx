@@ -26,13 +26,13 @@ export const CategoryNavSlider: React.FC<CategoryNavSliderProps> = ({
   };
 
   return (
-    <div className="sticky top-[72px] md:top-[88px] z-30 bg-[#F9FAF7]/95 backdrop-blur-md border-b border-[#8DB633]/20 shadow-xs">
+    <div className="sticky top-[72px] md:top-[88px] z-30 bg-[#FAFAF8]/95 backdrop-blur-md border-b border-neutral-200 shadow-2xs">
       <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-1 sm:px-6 relative flex items-center">
         {/* Left Scroll Arrow (Desktop only) */}
         <button
           onClick={() => handleScroll('left')}
           aria-label="Scroll categories left"
-          className="hidden sm:flex absolute left-1 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#8DB633]/30 shadow-md items-center justify-center text-[#23272A] hover:bg-[#F0F5E5] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          className="hidden sm:flex absolute left-1 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-neutral-200 shadow-md items-center justify-center text-[#181B1D] hover:bg-neutral-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -51,8 +51,8 @@ export const CategoryNavSlider: React.FC<CategoryNavSliderProps> = ({
                 onClick={() => onSelectCategory(item.slug)}
                 className={`whitespace-nowrap px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 flex-shrink-0 ${
                   isActive
-                    ? 'bg-white text-[#8DB633] border-2 border-[#8DB633] shadow-sm font-bold scale-[1.02]'
-                    : 'bg-[#F0F5E5]/60 text-[#525D54] hover:bg-[#F0F5E5] hover:text-[#23272A] border border-transparent'
+                    ? 'bg-[#181B1D] text-white border border-black/10 shadow-xs font-bold scale-[1.02]'
+                    : 'bg-white text-[#5A625C] hover:bg-neutral-100 hover:text-[#181B1D] border border-neutral-200'
                 }`}
               >
                 <span>{item.name}</span>
@@ -65,7 +65,7 @@ export const CategoryNavSlider: React.FC<CategoryNavSliderProps> = ({
         <button
           onClick={() => handleScroll('right')}
           aria-label="Scroll categories right"
-          className="hidden sm:flex absolute right-1 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#8DB633]/30 shadow-md items-center justify-center text-[#23272A] hover:bg-[#F0F5E5] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          className="hidden sm:flex absolute right-1 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-neutral-200 shadow-md items-center justify-center text-[#181B1D] hover:bg-neutral-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

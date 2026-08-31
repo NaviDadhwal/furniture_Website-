@@ -26,7 +26,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen bg-[#181B1D] text-white flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#8DB633]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#7A9E2D]" />
           <span className="text-xs uppercase tracking-widest text-[#C8DC89] font-semibold">
             Loading Admin Gateway...
           </span>

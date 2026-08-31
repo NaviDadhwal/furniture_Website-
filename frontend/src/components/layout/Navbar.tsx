@@ -38,9 +38,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
   return (
     <>
       {/* Top micro-announcement bar */}
-      <div className="bg-[#181B1D] text-[#F9FAF7] py-2 px-4 text-xs font-medium tracking-wide text-center flex items-center justify-center gap-4 transition-all border-b border-[#8DB633]/20">
+      <div className="bg-[#181B1D] text-[#F9FAF7] py-2 px-4 text-xs font-medium tracking-wide text-center flex items-center justify-center gap-4 transition-all border-b border-white/10">
         <span className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#8DB633]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#7A9E2D]" />
           Flat 10-Year Warranty • 45-Day Move-in Guarantee
         </span>
         <span className="hidden md:inline text-white/30">•</span>
@@ -48,8 +48,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
           Direct Factory Precision • 100% Transparent BOQ
         </span>
         <span className="hidden lg:inline text-white/30">•</span>
-        <a href="tel:18004199999" className="hidden lg:inline-flex items-center gap-1 text-[#F0F5E5] hover:text-[#8DB633] transition-colors">
-          <PhoneCall className="w-3 h-3 text-[#8DB633]" /> 1800-419-9999 (Toll Free)
+        <a href="tel:18004199999" className="hidden lg:inline-flex items-center gap-1 text-neutral-300 hover:text-[#7A9E2D] transition-colors">
+          <PhoneCall className="w-3 h-3 text-[#7A9E2D]" /> 1800-419-9999 (Toll Free)
         </a>
       </div>
 
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
         }`}
       >
         <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto">
-          <nav className="glass-panel rounded-full shadow-[0_8px_32px_rgba(35,39,42,0.08)] border border-[#8DB633]/25 flex items-center justify-between px-3 sm:px-6 py-2 sm:py-2.5">
+          <nav className="glass-panel rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-black/10 flex items-center justify-between px-3 sm:px-6 py-2 sm:py-2.5 bg-white/95">
             {/* Brand Logo */}
             <BrandLogo href="/" size="md" />
 
@@ -74,8 +74,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                     href={item.href}
                     className={`transition-all px-4 py-1.5 rounded-full ${
                       isActive
-                        ? 'text-[#23272A] font-bold bg-[#F0F5E5] border border-[#8DB633]/30 shadow-xs'
-                        : 'hover:text-[#8DB633] hover:bg-[#F0F5E5]/50'
+                        ? 'text-[#181B1D] font-bold bg-neutral-100 border border-neutral-200 shadow-2xs'
+                        : 'hover:text-[#181B1D] hover:bg-neutral-100/60'
                     }`}
                   >
                     {item.name}
@@ -89,18 +89,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
               {/* Quick Admin Portal Access Icon */}
               <Link
                 href="/admin"
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#F0F5E5] hover:bg-[#8DB633] text-[#23272A] hover:text-white flex items-center justify-center transition-all border border-[#8DB633]/30 shadow-2xs group"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-neutral-100 hover:bg-[#181B1D] text-[#23272A] hover:text-white flex items-center justify-center transition-all border border-neutral-200 shadow-2xs group"
                 title="Admin Leads Portal"
                 aria-label="Admin Leads Portal"
               >
-                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8DB633] group-hover:text-white transition-colors" />
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#525D54] group-hover:text-white transition-colors" />
               </Link>
 
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-semibold bg-[#8DB633] hover:bg-[#759C20] text-white transition-all shadow-md hover:shadow-lg active:scale-95 cursor-pointer border border-white/20 whitespace-nowrap"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-semibold bg-[#181B1D] hover:bg-[#7A9E2D] text-white transition-all shadow-md hover:shadow-lg active:scale-95 cursor-pointer border border-white/10 whitespace-nowrap"
               >
-                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white animate-pulse" />
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C8DC89] animate-pulse" />
                 <span className="hidden xs:inline sm:inline">Book Consultation</span>
                 <span className="inline xs:hidden sm:hidden">Consult</span>
               </button>
@@ -118,12 +118,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
 
           {/* Mobile drawer */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 bg-[#F9FAF7]/98 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-[#8DB633]/30 animate-in fade-in slide-in-from-top-4">
+            <div className="lg:hidden mt-2 bg-white/98 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-neutral-200 animate-in fade-in slide-in-from-top-4">
               <div className="flex flex-col gap-3 text-base font-medium text-[#3A4145]">
                 <Link
                   href="/why-choose-us"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 border-b border-[#E1E8DC] flex items-center justify-between ${pathname === '/why-choose-us' ? 'text-[#8DB633] font-bold' : 'hover:text-[#8DB633]'}`}
+                  className={`py-2.5 border-b border-neutral-100 flex items-center justify-between ${pathname === '/why-choose-us' ? 'text-[#181B1D] font-bold' : 'hover:text-[#7A9E2D]'}`}
                 >
                   <span>Why Choose Spiritual Home</span>
                   <span>→</span>
@@ -131,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                 <Link
                   href="/designs"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 border-b border-[#E1E8DC] flex items-center justify-between ${pathname === '/designs' ? 'text-[#8DB633] font-bold' : 'hover:text-[#8DB633]'}`}
+                  className={`py-2.5 border-b border-neutral-100 flex items-center justify-between ${pathname === '/designs' ? 'text-[#181B1D] font-bold' : 'hover:text-[#7A9E2D]'}`}
                 >
                   <span>Designs Lookbook</span>
                   <span>→</span>
@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                 <Link
                   href="/how-we-serve"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 border-b border-[#E1E8DC] flex items-center justify-between ${pathname === '/how-we-serve' ? 'text-[#8DB633] font-bold' : 'hover:text-[#8DB633]'}`}
+                  className={`py-2.5 border-b border-neutral-100 flex items-center justify-between ${pathname === '/how-we-serve' ? 'text-[#181B1D] font-bold' : 'hover:text-[#7A9E2D]'}`}
                 >
                   <span>How We Serve You (Process)</span>
                   <span>→</span>
@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                 <Link
                   href="/cost-estimator"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-2.5 border-b border-[#E1E8DC] flex items-center justify-between text-[#8DB633] font-semibold ${pathname === '/cost-estimator' ? 'font-bold' : ''}`}
+                  className={`py-2.5 border-b border-neutral-100 flex items-center justify-between text-[#7A9E2D] font-semibold ${pathname === '/cost-estimator' ? 'font-bold' : ''}`}
                 >
                   <span className="flex items-center gap-2">
                     <Calculator className="w-4 h-4" />
@@ -159,10 +159,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                 <Link
                   href="/admin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 border-b border-[#E1E8DC] flex items-center justify-between text-[#3A4145] hover:text-[#23272A]"
+                  className="py-2.5 border-b border-neutral-100 flex items-center justify-between text-[#3A4145] hover:text-[#181B1D]"
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold">
-                    <ShieldCheck className="w-4 h-4 text-[#8DB633]" />
+                    <ShieldCheck className="w-4 h-4 text-[#7A9E2D]" />
                     Admin Leads Portal
                   </span>
                   <span>→</span>
@@ -174,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
                       setMobileMenuOpen(false);
                       onOpenConsultation();
                     }}
-                    className="w-full py-3.5 rounded-xl bg-[#8DB633] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:bg-[#759C20] cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-[#7A9E2D] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:bg-[#688723] cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-white" />
                     Book Free 1-on-1 Consultation

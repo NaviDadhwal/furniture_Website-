@@ -49,12 +49,12 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
     <div
       className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col group h-full ${
         isSelected
-          ? 'border-[#8DB633] ring-2 ring-[#8DB633]/40 shadow-lg'
-          : 'border-[#8DB633]/25 shadow-xs hover:shadow-xl hover:border-[#8DB633]'
+          ? 'border-[#181B1D] ring-2 ring-black/20 shadow-lg'
+          : 'border-neutral-200 shadow-2xs hover:shadow-xl hover:border-neutral-300'
       }`}
     >
       {/* Card Image Container */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0F5E5]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
         <img
           src={item.image}
           alt={item.title}
@@ -68,8 +68,8 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
           aria-label={isSelected ? 'Remove from estimate' : 'Add to estimate'}
           className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-md backdrop-blur-md ${
             isSelected
-              ? 'bg-[#8DB633] text-white scale-105 ring-2 ring-white/50'
-              : 'bg-[#23272A]/80 text-white hover:bg-[#23272A] hover:scale-105'
+              ? 'bg-[#181B1D] text-white scale-105 ring-2 ring-white/50'
+              : 'bg-black/70 text-white hover:bg-black hover:scale-105'
           }`}
         >
           {isSelected ? (
@@ -91,8 +91,8 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
           aria-label="Save to favorites"
           className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
             isSelected
-              ? 'bg-red-500 text-white scale-105'
-              : 'bg-white/90 text-[#23272A] hover:bg-white hover:scale-105'
+              ? 'bg-rose-600 text-white scale-105'
+              : 'bg-white/90 text-[#181B1D] hover:bg-white hover:scale-105'
           }`}
         >
           <Heart className={`w-4 h-4 ${isSelected ? 'fill-white' : ''}`} />
@@ -100,7 +100,7 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
 
         {/* Dimension Badge */}
         {item.dimensions && (
-          <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#23272A]/80 backdrop-blur-xs text-[#E5EED3] text-[11px] font-semibold">
+          <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-white text-[11px] font-semibold">
             {item.dimensions}
           </div>
         )}
@@ -109,10 +109,10 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
       {/* Card Content */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
         <div>
-          <div className="text-[11px] font-bold text-[#8DB633] uppercase tracking-wider mb-1">
+          <div className="text-[11px] font-bold text-[#5A625C] uppercase tracking-wider mb-1">
             {item.styleTag}
           </div>
-          <h3 className="font-serif-luxury font-bold text-base text-[#23272A] leading-snug line-clamp-2">
+          <h3 className="font-serif-luxury font-bold text-base text-[#181B1D] leading-snug line-clamp-2">
             {item.title}
           </h3>
 
@@ -121,7 +121,7 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
             {item.tags?.slice(0, 3).map((tag, idx) => (
               <span
                 key={idx}
-                className="text-[10px] px-2 py-0.5 rounded-md bg-[#F0F5E5] text-[#525D54] font-medium"
+                className="text-[10px] px-2 py-0.5 rounded-md bg-neutral-100 text-[#5A625C] font-medium"
               >
                 {tag}
               </span>
@@ -130,17 +130,17 @@ export const LookbookCard: React.FC<LookbookCardProps> = ({
         </div>
 
         {/* Action Row */}
-        <div className="pt-3 border-t border-[#E1E8DC] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
           <div>
             <span className="text-[10px] text-[#6E7A71] block">Est. Range</span>
-            <span className="text-xs font-bold text-[#23272A]">{item.priceEst}</span>
+            <span className="text-xs font-bold text-[#181B1D]">{item.priceEst}</span>
           </div>
 
           <button
             onClick={handleGetQuote}
-            className="px-4 py-2 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 border border-white/20"
+            className="px-4 py-2 rounded-full bg-[#181B1D] hover:bg-[#7A9E2D] text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer active:scale-95 border border-white/10"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-[#C8DC89]" />
             <span>Get Free Quote</span>
           </button>
         </div>

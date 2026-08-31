@@ -2,29 +2,29 @@
 
 @layer base {
   :root {
-    --color-primary: #8DB633;
-    --color-primary-hover: #759C20;
-    --color-primary-light: #F0F5E5;
-    --color-charcoal: #23272A;
-    --color-charcoal-dark: #181B1D;
-    --color-slate-muted: #525D54;
-    --color-sage-border: #D6E4BE;
-    --color-canvas: #F9FAF7;
+    --color-primary: #7A9E2D;
+    --color-primary-hover: #678822;
+    --color-primary-light: #F5F7F0;
+    --color-charcoal: #1E2224;
+    --color-charcoal-dark: #141718;
+    --color-slate-muted: #5A625C;
+    --color-neutral-border: #E6E8E3;
+    --color-canvas: #FAFAF8;
 
-    /* Legacy mapping updated to new theme */
-    --color-taupe: #8DB633;
-    --color-sand: #BBD977;
-    --color-almond: #F0F5E5;
-    --color-linen: #F9FAF7;
+    /* Semantic mapping */
+    --color-taupe: #7A9E2D;
+    --color-sand: #EAECE6;
+    --color-almond: #F5F7F0;
+    --color-linen: #FAFAF8;
 
-    --bg-canvas: #F9FAF7;
-    --bg-sand: #F9FAF7;
-    --bg-cream: #F0F5E5;
-    --brand-taupe: #8DB633;
-    --brand-sand: #BBD977;
-    --brand-almond: #F0F5E5;
-    --brand-linen: #F9FAF7;
-    --brand-espresso: #23272A;
+    --bg-canvas: #FAFAF8;
+    --bg-sand: #FAFAF8;
+    --bg-cream: #F5F5F2;
+    --brand-taupe: #7A9E2D;
+    --brand-sand: #EAECE6;
+    --brand-almond: #F5F7F0;
+    --brand-linen: #FAFAF8;
+    --brand-espresso: #1E2224;
   }
 
   html {
@@ -34,23 +34,23 @@
 
   body {
     background-color: var(--bg-canvas);
-    color: #23272A;
+    color: #1E2224;
     overflow-x: hidden;
   }
 
-  /* Custom luxury scrollbar */
+  /* Subtle clean scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #F9FAF7;
+    background: #FAFAF8;
   }
   ::-webkit-scrollbar-thumb {
-    background: #C2DDA0;
-    border-radius: 4px;
+    background: #D5D8D0;
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #8DB633;
+    background: #A0A696;
   }
 }
 
@@ -65,37 +65,37 @@
 
 /* Glassmorphism */
 .glass-panel {
-  background: rgba(249, 250, 247, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(141, 182, 51, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .glass-panel-dark {
-  background: rgba(35, 39, 42, 0.88);
+  background: rgba(24, 27, 29, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(141, 182, 51, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-pill {
-  background: rgba(240, 245, 229, 0.9);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(141, 182, 51, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.09);
 }
 
-/* Brand Green & Charcoal Gradients */
+/* Restrained Brand Gradients */
 .brand-gradient-text,
 .gold-gradient-text {
-  background: linear-gradient(135deg, #23272A 0%, #8DB633 50%, #759C20 100%);
+  background: linear-gradient(135deg, #1E2224 0%, #384232 70%, #638224 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .green-gradient-text {
-  background: linear-gradient(135deg, #8DB633 0%, #A2CC42 60%, #6E941E 100%);
+  background: linear-gradient(135deg, #23272A 0%, #5B7B22 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -103,16 +103,16 @@
 
 .brand-gradient-bg,
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #8DB633 0%, #759C20 100%);
+  background: linear-gradient(135deg, #7A9E2D 0%, #678822 100%);
 }
 
 .taupe-gradient-bg,
 .green-gradient-bg {
-  background: linear-gradient(135deg, #8DB633 0%, #9BC63B 100%);
+  background: linear-gradient(135deg, #7A9E2D 0%, #8CB336 100%);
 }
 
 .sand-gradient-bg {
-  background: linear-gradient(135deg, #F0F5E5 0%, #E2EDBE 100%);
+  background: linear-gradient(135deg, #FAFAF8 0%, #F0F2EB 100%);
 }
 
 .espresso-gradient-bg,

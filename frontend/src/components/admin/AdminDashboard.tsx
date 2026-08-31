@@ -225,9 +225,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAF7] text-[#23272A] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F9FAF7] text-[#181B1D] flex flex-col justify-between">
       {/* Top Admin Navigation Header */}
-      <header className="bg-[#181B1D] text-white border-b border-[#8DB633]/30 sticky top-0 z-40 shadow-lg">
+      <header className="bg-[#181B1D] text-white border-b border-white/10 sticky top-0 z-40 shadow-lg">
         <div className="max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
           {/* Brand */}
           <div className="flex items-center gap-3">
@@ -237,7 +237,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 <span className="font-serif-luxury font-bold text-white text-base tracking-tight leading-none">
                   Spiritual Home Solutions
                 </span>
-                <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[#8DB633] leading-none mt-1">
+                <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[#7A9E2D] leading-none mt-1">
                   Executive Admin Portal
                 </span>
               </div>
@@ -249,16 +249,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
             <Link
               href="/"
               target="_blank"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#23272A] hover:bg-[#8DB633] text-xs font-semibold text-white transition-colors border border-[#8DB633]/30"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#23272A] hover:bg-[#7A9E2D] text-xs font-semibold text-white transition-colors border border-white/15"
             >
               <span>View Website</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
 
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181B1D] border border-[#8DB633]/30 text-xs">
-              <div className="w-2 h-2 rounded-full bg-[#8DB633] animate-pulse" />
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181B1D] border border-white/15 text-xs">
+              <div className="w-2 h-2 rounded-full bg-[#7A9E2D] animate-pulse" />
               <span className="text-white font-medium">{currentUser.name}</span>
-              <span className="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-[#8DB633] text-white">
+              <span className="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-[#7A9E2D] text-white">
                 {currentUser.role}
               </span>
             </div>
@@ -283,15 +283,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
         
         {/* Top Key Metrics Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5 sm:gap-4">
-          <div className="p-3.5 sm:p-5 rounded-2xl bg-white border border-[#8DB633]/25 shadow-xs flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[10px] sm:text-xs text-[#6E7A71] font-semibold uppercase tracking-wider">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-white border border-neutral-200 shadow-xs flex flex-col justify-between">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs text-[#5A625C] font-semibold uppercase tracking-wider">
               <span>Total Leads</span>
-              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8DB633]" />
+              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7A9E2D]" />
             </div>
-            <div className="font-serif-luxury font-bold text-xl sm:text-3xl text-[#23272A] mt-1.5 sm:mt-2">
+            <div className="font-serif-luxury font-bold text-xl sm:text-3xl text-[#181B1D] mt-1.5 sm:mt-2">
               {metrics.total}
             </div>
-            <span className="text-[9px] sm:text-[10px] text-[#6E7A71] mt-0.5">All channels</span>
+            <span className="text-[9px] sm:text-[10px] text-[#5A625C] mt-0.5">All channels</span>
           </div>
 
           <div className="p-3.5 sm:p-5 rounded-2xl bg-white border border-amber-300 shadow-xs flex flex-col justify-between bg-amber-50/20">
@@ -327,20 +327,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
             <span className="text-[9px] sm:text-[10px] text-emerald-700 mt-0.5">BOQ signed</span>
           </div>
 
-          <div className="col-span-2 md:col-span-1 p-3.5 sm:p-5 rounded-2xl bg-[#181B1D] text-white border border-[#8DB633]/40 shadow-xs flex flex-col justify-between">
+          <div className="col-span-2 md:col-span-1 p-3.5 sm:p-5 rounded-2xl bg-[#181B1D] text-white border border-white/15 shadow-xs flex flex-col justify-between">
             <div className="flex items-center justify-between text-[10px] sm:text-xs text-[#C8DC89] font-semibold uppercase tracking-wider">
               <span>Est. Pipeline</span>
-              <FileSpreadsheet className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8DB633]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7A9E2D]" />
             </div>
             <div className="font-serif-luxury font-bold text-lg sm:text-2xl text-white mt-1.5 sm:mt-2">
               {metrics.formattedPipeline}
             </div>
-            <span className="text-[9px] sm:text-[10px] text-[#E5EED3]/70 mt-0.5">Active inquiries volume</span>
+            <span className="text-[9px] sm:text-[10px] text-neutral-400 mt-0.5">Active inquiries volume</span>
           </div>
         </div>
 
         {/* Source Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-[#8DB633]/25 pb-3 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-2 border-b border-neutral-200 pb-3 overflow-x-auto scrollbar-none">
           {SOURCE_TABS.map((tab) => {
             const active = activeSource === tab.id;
             return (
@@ -353,7 +353,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#181B1D] text-white shadow-sm'
-                    : 'bg-[#F0F5E5] text-[#23272A] hover:bg-[#E5EED3]'
+                    : 'bg-neutral-100 text-[#181B1D] hover:bg-neutral-200'
                 }`}
               >
                 {tab.label}
@@ -363,10 +363,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
         </div>
 
         {/* Search, Filter Toolbar & Export Actions */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#F0F5E5]/40 border border-[#8DB633]/25 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#7A9E2D] absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
@@ -375,12 +375,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 setPage(1);
               }}
               placeholder="Search by client name, mobile, email, city..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-[#8DB633]/30 text-xs text-[#23272A] focus:outline-none focus:ring-2 focus:ring-[#8DB633]"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs text-[#181B1D] focus:outline-none focus:ring-2 focus:ring-[#7A9E2D]"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-3 text-[#8DB633] hover:text-[#23272A]"
+                className="absolute right-3 top-3 text-neutral-400 hover:text-[#181B1D]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -396,7 +396,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 setStatusFilter(e.target.value as any);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-white border border-[#8DB633]/30 text-xs text-[#23272A] font-medium focus:outline-none focus:ring-2 focus:ring-[#8DB633] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-neutral-300 text-xs text-[#181B1D] font-medium focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] cursor-pointer"
             >
               <option value="All">Status: All</option>
               <option value="New">Status: New</option>
@@ -413,7 +413,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 setTierFilter(e.target.value as any);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-white border border-[#8DB633]/30 text-xs text-[#23272A] font-medium focus:outline-none focus:ring-2 focus:ring-[#8DB633] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-neutral-300 text-xs text-[#181B1D] font-medium focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] cursor-pointer"
             >
               <option value="All">Tier: All</option>
               <option value="Essentials">Essentials</option>
@@ -428,7 +428,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 setCityFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-white border border-[#8DB633]/30 text-xs text-[#23272A] font-medium focus:outline-none focus:ring-2 focus:ring-[#8DB633] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-neutral-300 text-xs text-[#181B1D] font-medium focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] cursor-pointer"
             >
               <option value="All">City: All</option>
               {CITIES.map((c) => (
@@ -443,7 +443,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
             <button
               onClick={loadLeads}
               disabled={loading}
-              className="p-2.5 rounded-xl bg-white hover:bg-[#F0F5E5] border border-[#8DB633]/30 text-[#23272A] transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 text-[#181B1D] transition-colors cursor-pointer"
               title="Refresh Leads"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -452,10 +452,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
             {/* Export to CSV */}
             <button
               onClick={handleExportCSV}
-              className="px-4 py-2 rounded-xl bg-[#181B1D] hover:bg-[#23272A] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer border border-[#8DB633]/30"
+              className="px-4 py-2 rounded-xl bg-[#181B1D] hover:bg-[#23272A] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer border border-neutral-800"
               title="Export all visible leads to CSV"
             >
-              <Download className="w-3.5 h-3.5 text-[#8DB633]" />
+              <Download className="w-3.5 h-3.5 text-[#7A9E2D]" />
               <span>Export CSV</span>
             </button>
           </div>
@@ -463,12 +463,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
 
         {/* Main Leads Table */}
         <div className="space-y-2">
-          <div className="sm:hidden text-[11px] text-[#8DB633] font-semibold px-2 flex items-center justify-between">
+          <div className="sm:hidden text-[11px] text-[#7A9E2D] font-semibold px-2 flex items-center justify-between">
             <span>← Swipe table horizontally to inspect all columns →</span>
             <span>{leads.length} records</span>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#8DB633]/25 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-3xl border border-neutral-200 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[980px]">
               <thead>
@@ -485,7 +485,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#8DB633]/20 text-xs text-[#23272A]">
+              <tbody className="divide-y divide-neutral-100 text-xs text-[#181B1D]">
                 {leads.length > 0 ? (
                   leads.map((lead) => {
                     const statusInfo = STATUS_CONFIG[lead.status] || STATUS_CONFIG.New;
@@ -496,17 +496,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                     return (
                       <tr
                         key={lead._id}
-                        className="hover:bg-[#F0F5E5]/40 transition-colors group"
+                        className="hover:bg-neutral-50/80 transition-colors group"
                       >
                         {/* Date */}
-                        <td className="p-4 text-[#6E7A71] whitespace-nowrap">
+                        <td className="p-4 text-[#5A625C] whitespace-nowrap">
                           <div>
                             {new Date(lead.createdAt).toLocaleDateString('en-IN', {
                               day: 'numeric',
                               month: 'short',
                             })}
                           </div>
-                          <span className="text-[10px] text-[#8DB633]">
+                          <span className="text-[10px] text-[#7A9E2D]">
                             {new Date(lead.createdAt).toLocaleTimeString('en-IN', {
                               hour: '2-digit',
                               minute: '2-digit',
@@ -515,20 +515,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                         </td>
 
                         {/* Client Name & City */}
-                        <td className="p-4 font-bold text-[#23272A]">
+                        <td className="p-4 font-bold text-[#181B1D]">
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => {
                                 setSelectedLead(lead);
                                 setModalOpen(true);
                               }}
-                              className="font-serif-luxury font-bold text-sm text-[#23272A] hover:text-[#8DB633] text-left transition-colors cursor-pointer"
+                              className="font-serif-luxury font-bold text-sm text-[#181B1D] hover:text-[#7A9E2D] text-left transition-colors cursor-pointer"
                             >
                               {lead.name}
                             </button>
                           </div>
-                          <div className="text-[11px] text-[#6E7A71] flex items-center gap-1 mt-0.5">
-                            <MapPin className="w-3.5 h-3.5 text-[#8DB633]" />
+                          <div className="text-[11px] text-[#5A625C] flex items-center gap-1 mt-0.5">
+                            <MapPin className="w-3.5 h-3.5 text-[#7A9E2D]" />
                             {lead.city}
                           </div>
                         </td>
@@ -538,10 +538,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                           <div className="flex items-center gap-2">
                             <a
                               href={`tel:${lead.phone}`}
-                              className="font-semibold text-[#23272A] hover:underline flex items-center gap-1"
+                              className="font-semibold text-[#181B1D] hover:underline flex items-center gap-1"
                               title="Call"
                             >
-                              <Phone className="w-3.5 h-3.5 text-[#8DB633]" />
+                              <Phone className="w-3.5 h-3.5 text-[#7A9E2D]" />
                               {lead.phone}
                             </a>
 
@@ -556,7 +556,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                             </a>
                           </div>
                           {lead.email && (
-                            <div className="text-[11px] text-[#6E7A71] truncate max-w-[150px] mt-0.5">
+                            <div className="text-[11px] text-[#5A625C] truncate max-w-[150px] mt-0.5">
                               {lead.email}
                             </div>
                           )}
@@ -564,13 +564,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
 
                         {/* Property & Spaces */}
                         <td className="p-4">
-                          <span className="font-semibold text-[#23272A] block">
+                          <span className="font-semibold text-[#181B1D] block">
                             {lead.propertyType}
                           </span>
                           {lead.selectedProducts && lead.selectedProducts.length > 0 ? (
                             <div className="flex items-center gap-1.5 mt-1">
-                              <span className="px-2 py-0.5 rounded-md bg-[#F0F5E5] text-[#23272A] border border-[#8DB633]/30 text-[10px] font-bold flex items-center gap-1">
-                                <Layers className="w-3 h-3 text-[#8DB633]" />
+                              <span className="px-2 py-0.5 rounded-md bg-neutral-100 text-[#181B1D] border border-neutral-200 text-[10px] font-bold flex items-center gap-1">
+                                <Layers className="w-3 h-3 text-[#7A9E2D]" />
                                 {lead.selectedProducts.length} {lead.selectedProducts.length === 1 ? 'Design' : 'Designs'} Liked
                               </span>
                               <div className="flex items-center -space-x-1.5">
@@ -579,14 +579,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                                     key={idx}
                                     src={p.image}
                                     alt={p.title}
-                                    className="w-4 h-4 rounded-full object-cover border border-[#23272A]/20"
+                                    className="w-4 h-4 rounded-full object-cover border border-[#181B1D]/20"
                                     title={p.title}
                                   />
                                 ))}
                               </div>
                             </div>
                           ) : (
-                            <span className="text-[10px] text-[#6E7A71]">
+                            <span className="text-[10px] text-[#5A625C]">
                               {lead.selectedAreas && lead.selectedAreas.length > 0
                                 ? `${lead.selectedAreas.length} configured spaces`
                                 : 'Full Home'}
@@ -601,7 +601,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                               lead.luxuryTier === 'Ultra Luxury'
                                 ? 'bg-amber-100 text-amber-900 border border-amber-300'
                                 : lead.luxuryTier === 'Luxury'
-                                ? 'bg-[#F0F5E5] text-[#23272A] border border-[#8DB633]/30'
+                                ? 'bg-neutral-100 text-[#181B1D] border border-neutral-200'
                                 : 'bg-gray-100 text-gray-700'
                             }`}
                           >
@@ -610,22 +610,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                         </td>
 
                         {/* Estimate */}
-                        <td className="p-4 font-serif-luxury font-bold text-[#23272A] whitespace-nowrap">
+                        <td className="p-4 font-serif-luxury font-bold text-[#181B1D] whitespace-nowrap">
                           {lead.estimatedPriceMin ? (
                             <div>
                               <span>{formatPrice(lead.estimatedPriceMin)}</span>
-                              <span className="text-[10px] text-[#6E7A71] block font-sans">
+                              <span className="text-[10px] text-[#5A625C] block font-sans">
                                 up to {formatPrice(lead.estimatedPriceMax)}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-[#6E7A71] font-sans text-xs">Custom Quote</span>
+                            <span className="text-[#5A625C] font-sans text-xs">Custom Quote</span>
                           )}
                         </td>
 
                         {/* Source */}
-                        <td className="p-4 text-[11px] text-[#525D54] whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-white border border-[#8DB633]/30">
+                        <td className="p-4 text-[11px] text-[#5A625C] whitespace-nowrap">
+                          <span className="px-2 py-0.5 rounded bg-white border border-neutral-200">
                             {lead.source}
                           </span>
                         </td>
@@ -655,7 +655,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                                 setSelectedLead(lead);
                                 setModalOpen(true);
                               }}
-                              className="px-3 py-1 rounded-lg bg-[#F0F5E5] hover:bg-[#8DB633] hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1 text-[#23272A]"
+                              className="px-3 py-1 rounded-lg bg-neutral-100 hover:bg-[#7A9E2D] hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1 text-[#181B1D]"
                               title="Inspect Full Lead Profile"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -676,17 +676,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                   })
                 ) : (
                   <tr>
-                    <td colSpan={9} className="p-12 text-center text-sm text-[#6E7A71]">
-                      <div className="w-12 h-12 rounded-full bg-[#F0F5E5] flex items-center justify-center mx-auto mb-3 text-[#8DB633]">
+                    <td colSpan={9} className="p-12 text-center text-sm text-[#5A625C]">
+                      <div className="w-12 h-12 rounded-full bg-neutral-100 flex items-center justify-center mx-auto mb-3 text-[#7A9E2D]">
                         <SlidersHorizontal className="w-6 h-6" />
                       </div>
-                      <p className="font-semibold text-[#23272A] text-base">No lead inquiries found</p>
-                      <p className="text-xs text-[#6E7A71] mt-1">
+                      <p className="font-semibold text-[#181B1D] text-base">No lead inquiries found</p>
+                      <p className="text-xs text-[#5A625C] mt-1">
                         Try adjusting your search terms or filter criteria.
                       </p>
                       <button
                         onClick={handleResetFilters}
-                        className="mt-4 px-4 py-2 rounded-full bg-[#8DB633] text-white text-xs font-bold hover:bg-[#759C20] transition-all cursor-pointer"
+                        className="mt-4 px-4 py-2 rounded-full bg-[#7A9E2D] text-white text-xs font-bold hover:bg-[#688723] transition-all cursor-pointer"
                       >
                         Reset All Filters
                       </button>
@@ -698,10 +698,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
           </div>
 
           {/* Table Pagination Footer */}
-          <div className="p-4 sm:p-5 bg-[#F0F5E5]/40 border-t border-[#8DB633]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E7A71]">
+          <div className="p-4 sm:p-5 bg-neutral-50 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A625C]">
             <div>
-              Showing <strong className="text-[#23272A]">{leads.length}</strong> of{' '}
-              <strong className="text-[#23272A]">{pagination.total}</strong> total inquiries
+              Showing <strong className="text-[#181B1D]">{leads.length}</strong> of{' '}
+              <strong className="text-[#181B1D]">{pagination.total}</strong> total inquiries
             </div>
 
             <div className="flex items-center gap-3">
@@ -713,7 +713,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                     setLimit(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="px-2 py-1 rounded-lg bg-white border border-[#8DB633]/30 text-xs font-medium cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-white border border-neutral-300 text-xs font-medium cursor-pointer"
                 >
                   <option value={10}>10</option>
                   <option value={20}>20</option>
@@ -725,20 +725,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="p-1.5 rounded-lg border border-[#8DB633]/30 bg-white hover:bg-[#F0F5E5] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  className="p-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   title="Previous Page"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <span className="px-3 py-1 font-bold text-[#23272A]">
+                <span className="px-3 py-1 font-bold text-[#181B1D]">
                   Page {page} of {pagination.totalPages || 1}
                 </span>
 
                 <button
                   onClick={() => setPage((p) => Math.min(pagination.totalPages || 1, p + 1))}
                   disabled={page >= pagination.totalPages}
-                  className="p-1.5 rounded-lg border border-[#8DB633]/30 bg-white hover:bg-[#F0F5E5] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  className="p-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   title="Next Page"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -764,7 +764,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onL
       />
 
       {/* Footer */}
-      <footer className="bg-[#181B1D] text-[#C8DC89]/70 text-xs py-4 text-center border-t border-[#8DB633]/20">
+      <footer className="bg-[#181B1D] text-[#C8DC89]/70 text-xs py-4 text-center border-t border-white/10">
         Spiritual Home Solutions • Luxury Interior Management System
       </footer>
     </div>

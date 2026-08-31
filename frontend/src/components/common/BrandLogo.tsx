@@ -31,9 +31,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   // Color configurations based on background variant
   const isDarkBg = variant === 'dark';
-  const charcoalColor = isDarkBg ? '#FFFFFF' : '#23272A';
+  const charcoalColor = isDarkBg ? '#FFFFFF' : '#181B1D';
   const windowColor = isDarkBg ? '#8E9992' : '#BAC2BA';
-  const greenColor = '#8DB633';
+  const greenColor = '#7A9E2D';
 
   const logoIcon = (
     <svg

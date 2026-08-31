@@ -75,8 +75,8 @@ export const LookbookGrid: React.FC<LookbookGridProps> = ({
       {/* "What Are You Looking For?" Filter Section */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-3">
-          <SlidersHorizontal className="w-4 h-4 text-[#8DB633]" />
-          <h2 className="font-serif-luxury font-bold text-lg sm:text-xl text-[#23272A]">
+          <SlidersHorizontal className="w-4 h-4 text-[#7A9E2D]" />
+          <h2 className="font-serif-luxury font-bold text-lg sm:text-xl text-[#181B1D]">
             What are you looking for?
           </h2>
         </div>
@@ -97,8 +97,8 @@ export const LookbookGrid: React.FC<LookbookGridProps> = ({
                 }}
                 className={`whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex-shrink-0 border ${
                   isSelected
-                    ? 'bg-[#23272A] text-white border-[#23272A] shadow-sm'
-                    : 'bg-white text-[#525D54] hover:bg-[#F0F5E5] border-[#8DB633]/30'
+                    ? 'bg-[#181B1D] text-white border-[#181B1D] shadow-sm'
+                    : 'bg-white text-[#5A625C] hover:bg-neutral-100 border-neutral-200'
                 }`}
               >
                 {tag}
@@ -153,16 +153,16 @@ export const LookbookGrid: React.FC<LookbookGridProps> = ({
           <button
             onClick={handleLoadMore}
             disabled={loadingMore}
-            className="px-8 sm:px-10 py-3.5 rounded-full bg-white hover:bg-[#F0F5E5] text-[#23272A] border-2 border-[#8DB633] text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer inline-flex items-center gap-2"
+            className="px-8 sm:px-10 py-3.5 rounded-full bg-white hover:bg-neutral-50 text-[#181B1D] border border-neutral-300 hover:border-[#181B1D] text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer inline-flex items-center gap-2"
           >
             {loadingMore ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#8DB633]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#7A9E2D]" />
                 <span>Loading More Designs...</span>
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4 text-[#8DB633]" />
+                <Sparkles className="w-4 h-4 text-[#7A9E2D]" />
                 <span>Load More Design Ideas</span>
               </>
             )}

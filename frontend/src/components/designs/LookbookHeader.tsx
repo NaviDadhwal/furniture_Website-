@@ -32,26 +32,26 @@ export const LookbookHeader: React.FC<LookbookHeaderProps> = ({
       </nav>
 
       {/* Results Counter Tag */}
-      <div className="text-xs sm:text-sm font-semibold text-[#6E7A71] mb-2 tracking-wide">
-        Showing <span className="text-[#23272A] font-bold">{totalResults || 119}</span> Results for {category.title}
+      <div className="text-xs sm:text-sm font-semibold text-[#5A625C] mb-2 tracking-wide">
+        Showing <span className="text-[#181B1D] font-bold">{totalResults || 119}</span> Results for {category.title}
       </div>
 
       {/* Category Heading with Vertical Accent Bar */}
       <div className="flex items-center gap-3">
-        <div className="w-1.5 sm:w-2 h-7 sm:h-9 bg-[#8DB633] rounded-full flex-shrink-0" />
-        <h1 className="font-serif-luxury font-bold text-2xl sm:text-3xl md:text-4xl text-[#23272A] tracking-tight">
+        <div className="w-1.5 sm:w-2 h-7 sm:h-9 bg-[#7A9E2D] rounded-full flex-shrink-0" />
+        <h1 className="font-serif-luxury font-bold text-2xl sm:text-3xl md:text-4xl text-[#181B1D] tracking-tight">
           {category.title}
         </h1>
       </div>
 
       {/* Description with Expandable "Read More" */}
-      <div className="mt-3 max-w-4xl text-xs sm:text-sm text-[#525D54] leading-relaxed">
+      <div className="mt-3 max-w-4xl text-xs sm:text-sm text-[#5A625C] leading-relaxed">
         <p className={isExpanded ? '' : 'line-clamp-2'}>
           {category.description}
         </p>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-1 text-xs font-bold text-[#8DB633] hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors"
+          className="mt-1 text-xs font-bold text-[#7A9E2D] hover:underline inline-flex items-center gap-1 cursor-pointer transition-colors"
         >
           <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
           {isExpanded ? (

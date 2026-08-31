@@ -23,7 +23,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md animate-in fade-in">
-      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#8DB633]/30 max-h-[90vh] flex flex-col animate-in zoom-in-95">
+      <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-200 max-h-[90vh] flex flex-col animate-in zoom-in-95">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -64,14 +64,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* Bottom Title on Image */}
             <div className="absolute bottom-6 left-6 right-6 text-white">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-[#8DB633] text-white text-xs font-bold uppercase tracking-wider shadow-sm border border-white/20">
+                <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider shadow-sm border border-white/20">
                   {project.style}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">
                   {project.bhk}
                 </span>
-                <span className="flex items-center gap-1 text-xs text-[#C8DC89]">
-                  <Star className="w-3.5 h-3.5 fill-[#C8DC89] text-[#C8DC89]" /> {project.rating} Star Review
+                <span className="flex items-center gap-1 text-xs text-white/90">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {project.rating} Star Review
                 </span>
               </div>
               <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-white">
@@ -82,13 +82,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
           {/* Image Thumbnails Strip */}
           {images.length > 1 && (
-            <div className="flex gap-2 p-4 bg-[#F0F5E5]/40 overflow-x-auto border-b border-[#8DB633]/20">
+            <div className="flex gap-2 p-4 bg-neutral-100 overflow-x-auto border-b border-neutral-200">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
                   className={`w-20 h-14 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all cursor-pointer ${
-                    activeImageIndex === idx ? 'border-[#8DB633] scale-105 shadow-md' : 'border-transparent opacity-70 hover:opacity-100'
+                    activeImageIndex === idx ? 'border-[#181B1D] scale-105 shadow-md' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
@@ -100,33 +100,33 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           {/* Details & Specs */}
           <div className="p-6 sm:p-8 space-y-6">
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#F0F5E5]/60 border border-[#8DB633]/30">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-200">
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-[#6E7A71] font-semibold">Location</div>
-                <div className="text-sm font-bold text-[#23272A] flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#8DB633]" /> {project.city}
+                <div className="text-sm font-bold text-[#181B1D] flex items-center gap-1 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#7A9E2D]" /> {project.city}
                 </div>
               </div>
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-[#6E7A71] font-semibold">Cost Range</div>
-                <div className="text-sm font-bold text-[#23272A] mt-0.5">{project.costRange}</div>
+                <div className="text-sm font-bold text-[#181B1D] mt-0.5">{project.costRange}</div>
               </div>
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-[#6E7A71] font-semibold">Delivery Time</div>
-                <div className="text-sm font-bold text-[#23272A] flex items-center gap-1 mt-0.5">
-                  <Clock className="w-3.5 h-3.5 text-[#8DB633]" /> {project.handoverDays} Days Handover
+                <div className="text-sm font-bold text-[#181B1D] flex items-center gap-1 mt-0.5">
+                  <Clock className="w-3.5 h-3.5 text-[#7A9E2D]" /> {project.handoverDays} Days Handover
                 </div>
               </div>
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-[#6E7A71] font-semibold">Floor Area</div>
-                <div className="text-sm font-bold text-[#23272A] mt-0.5">{project.areaSqft || 1650} sq.ft</div>
+                <div className="text-sm font-bold text-[#181B1D] mt-0.5">{project.areaSqft || 1650} sq.ft</div>
               </div>
             </div>
 
             {/* Description */}
             <div>
-              <h4 className="font-serif-luxury font-bold text-lg text-[#23272A] mb-2">Design Concept & Architecture</h4>
-              <p className="text-sm text-[#525D54] leading-relaxed">
+              <h4 className="font-serif-luxury font-bold text-lg text-[#181B1D] mb-2">Design Concept & Architecture</h4>
+              <p className="text-sm text-[#5A625C] leading-relaxed">
                 {project.description}
               </p>
             </div>
@@ -134,11 +134,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* Key Architectural Highlights */}
             {project.highlights && project.highlights.length > 0 && (
               <div>
-                <h4 className="font-serif-luxury font-bold text-lg text-[#23272A] mb-3">Key Highlights</h4>
+                <h4 className="font-serif-luxury font-bold text-lg text-[#181B1D] mb-3">Key Highlights</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {project.highlights.map((h, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#3A4145]">
-                      <CheckCircle className="w-4 h-4 text-[#8DB633] flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-[#7A9E2D] flex-shrink-0" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -149,8 +149,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         </div>
 
         {/* Modal Footer CTA */}
-        <div className="p-4 sm:p-6 bg-[#F0F5E5]/50 border-t border-[#8DB633]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#525D54]">
+        <div className="p-4 sm:p-6 bg-neutral-50 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#5A625C]">
             Love this aesthetic? We can customize this exact style for your floorplan.
           </div>
           <button
@@ -158,9 +158,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               onClose();
               onBookConsultation();
             }}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#8DB633] text-white font-semibold text-xs sm:text-sm hover:bg-[#759C20] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer border border-white/20"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#181B1D] text-white font-semibold text-xs sm:text-sm hover:bg-[#7A9E2D] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer border border-white/10"
           >
-            <Sparkles className="w-4 h-4 text-white" /> Get Similar Design For My Home
+            <Sparkles className="w-4 h-4 text-[#C8DC89]" /> Get Similar Design For My Home
           </button>
         </div>
       </div>

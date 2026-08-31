@@ -130,7 +130,7 @@ const BRANDS: BrandInfo[] = [
         <text x="12" y="33" fontFamily="'Playfair Display', Georgia, serif" fontWeight="900" fontSize="30" fill="#23272A" letterSpacing="4">
           KOHLER
         </text>
-        <line x1="12" y1="39" x2="175" y2="39" stroke="#8DB633" strokeWidth="1.5" />
+        <line x1="12" y1="39" x2="175" y2="39" stroke="#7A9E2D" strokeWidth="1.5" />
       </svg>
     ),
   },
@@ -165,7 +165,7 @@ const BRANDS: BrandInfo[] = [
     name: 'Circa',
     logoSvg: (
       <svg viewBox="0 0 190 48" className="h-11 sm:h-13 md:h-14 w-auto max-w-[190px]" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="24" r="14" stroke="#8DB633" strokeWidth="3" fill="none" />
+        <circle cx="20" cy="24" r="14" stroke="#7A9E2D" strokeWidth="3" fill="none" />
         <circle cx="20" cy="24" r="7" fill="#23272A" />
         <text x="42" y="32" fontFamily="'Playfair Display', Georgia, serif" fontWeight="900" fontSize="24" fill="#23272A" letterSpacing="2">
           CIRCA
@@ -192,16 +192,16 @@ export const PartnersSection: React.FC = () => {
   const marqueeBrands = [...BRANDS, ...BRANDS, ...BRANDS];
 
   return (
-    <section className="py-16 sm:py-24 bg-[#F0F5E5]/40 border-y border-[#8DB633]/25 overflow-hidden relative">
+    <section className="py-16 sm:py-24 bg-[#FAFAF8] border-y border-neutral-200 overflow-hidden relative">
       <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 mb-10 text-center">
         {/* Section Header */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F5E5] text-[#8DB633] text-xs font-bold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
-          <Award className="w-3.5 h-3.5 text-[#8DB633]" /> Certified Genuine Materials
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-[#181B1D] text-xs font-bold uppercase tracking-wider mb-2 border border-neutral-200">
+          <Award className="w-3.5 h-3.5 text-[#7A9E2D]" /> Certified Genuine Materials
         </div>
-        <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#23272A]">
-          Built Exclusively With <span className="italic font-normal text-[#8DB633]">World-Class Brands</span>
+        <h3 className="font-serif-luxury font-bold text-2xl sm:text-3xl lg:text-4xl text-[#181B1D]">
+          Built Exclusively With <span className="italic font-normal">World-Class Brands</span>
         </h3>
-        <p className="text-xs sm:text-sm text-[#525D54] mt-2 max-w-3xl mx-auto">
+        <p className="text-xs sm:text-sm text-[#5A625C] mt-2 max-w-3xl mx-auto">
           Zero counterfeit materials. 100% authentic factory supply with verifiable manufacturer warranty certificates.
         </p>
       </div>
@@ -209,14 +209,14 @@ export const PartnersSection: React.FC = () => {
       {/* Infinite Scrolling Ticker (Left to Right) */}
       <div className="relative w-full overflow-hidden py-4">
         {/* Left & Right Gradient Shadows for Seamless Fade Effect */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-40 bg-gradient-to-r from-[#F9FAF7] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-40 bg-gradient-to-l from-[#F9FAF7] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-40 bg-gradient-to-r from-[#FAFAF8] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-40 bg-gradient-to-l from-[#FAFAF8] to-transparent z-10" />
 
         <div className="animate-marquee-right flex items-center gap-6 sm:gap-8">
           {marqueeBrands.map((brand, idx) => (
             <div
               key={idx}
-              className="h-28 sm:h-32 min-w-[230px] sm:min-w-[270px] px-8 py-5 rounded-2xl bg-white border border-[#8DB633]/30 shadow-xs hover:shadow-xl hover:border-[#8DB633] transition-all duration-300 flex items-center justify-center text-center group cursor-pointer hover:scale-105 flex-shrink-0"
+              className="h-28 sm:h-32 min-w-[230px] sm:min-w-[270px] px-8 py-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-lg hover:border-neutral-400 transition-all duration-300 flex items-center justify-center text-center group cursor-pointer hover:scale-105 flex-shrink-0"
               title={brand.name}
             >
               {/* Large, Bold Official Brand Logo */}
@@ -229,17 +229,17 @@ export const PartnersSection: React.FC = () => {
       </div>
 
       {/* Quality Assurance Strip */}
-      <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 mt-8 pt-6 border-t border-[#8DB633]/25 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs text-[#525D54]">
+      <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10 mt-8 pt-6 border-t border-neutral-200 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs text-[#5A625C]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#8DB633]" />
+          <ShieldCheck className="w-4 h-4 text-[#7A9E2D]" />
           <span>100% Genuine Barcoded Supply</span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#8DB633]" />
+          <CheckCircle2 className="w-4 h-4 text-[#7A9E2D]" />
           <span>Up to 10-Year Direct Manufacturer Warranty</span>
         </div>
         <div className="flex items-center gap-2">
-          <Award className="w-4 h-4 text-[#8DB633]" />
+          <Award className="w-4 h-4 text-[#7A9E2D]" />
           <span>ISO 9001:2015 Precision Fitment</span>
         </div>
       </div>

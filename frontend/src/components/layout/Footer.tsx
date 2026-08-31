@@ -12,7 +12,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudioVisit }) => {
   return (
-    <footer className="bg-[#181B1D] text-[#E5EED3] pt-16 pb-12 border-t border-[#8DB633]/25 w-full">
+    <footer className="bg-[#141718] text-white/80 pt-16 pb-12 border-t border-white/10 w-full">
       <div className="w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-4 sm:px-8 lg:px-10">
         {/* Main Footer Links */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16">
@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
             <div className="mb-4">
               <BrandLogo variant="dark" size="lg" href="/" />
             </div>
-            <p className="text-sm text-[#E5EED3]/80 leading-relaxed max-w-sm">
+            <p className="text-sm text-white/70 leading-relaxed max-w-sm">
               India&apos;s premier bespoke luxury interior design atelier. We transform apartments, penthouses, and villas into sacred, harmonious sanctuaries crafted for generational living.
             </p>
 
@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
                 href="https://www.instagram.com/spiritualhomesolutions4445/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full bg-[#23272A] border border-[#8DB633]/30 flex items-center justify-center text-[#C8DC89] hover:bg-[#8DB633] hover:text-white hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/15 hover:text-white hover:scale-105 transition-all shadow-xs group" 
                 aria-label="Instagram: @spiritualhomesolutions4445"
                 title="Instagram: @spiritualhomesolutions4445"
               >
@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
                 href="https://www.facebook.com/spiritualhomesolutions" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full bg-[#23272A] border border-[#8DB633]/30 flex items-center justify-center text-[#C8DC89] hover:bg-[#8DB633] hover:text-white hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/15 hover:text-white hover:scale-105 transition-all shadow-xs group" 
                 aria-label="Facebook: Spiritual Home Solutions"
                 title="Facebook: Spiritual Home Solutions"
               >
@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
               </a>
               <a 
                 href="mailto:Spiritualhomesolutions4445@gmail.com"
-                className="w-10 h-10 rounded-full bg-[#23272A] border border-[#8DB633]/30 flex items-center justify-center text-[#C8DC89] hover:bg-[#8DB633] hover:text-white hover:scale-105 transition-all shadow-sm group" 
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/15 hover:text-white hover:scale-105 transition-all shadow-xs group" 
                 aria-label="Email Us"
                 title="Email: Spiritualhomesolutions4445@gmail.com"
               >
@@ -56,8 +56,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
               </a>
             </div>
 
-            <div className="mt-4 text-xs text-[#C8DC89]">
-              📸 Instagram: <span className="text-[#F9FAF7] font-medium">@spiritualhomesolutions4445</span>
+            <div className="mt-4 text-xs text-white/60">
+              📸 Instagram: <span className="text-white font-medium">@spiritualhomesolutions4445</span>
             </div>
           </div>
 
@@ -66,13 +66,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
             <h5 className="font-sans font-bold text-white text-base mb-4 tracking-wide">
               Designs & Spaces
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#E5EED3]/80">
-              <li><Link href="/designs/modular-kitchen" className="hover:text-[#8DB633] transition-colors">Modular Kitchens</Link></li>
-              <li><Link href="/designs/living-room" className="hover:text-[#8DB633] transition-colors">Living Room Designs</Link></li>
-              <li><Link href="/designs/wardrobe" className="hover:text-[#8DB633] transition-colors">Wardrobes & Walk-in Suites</Link></li>
-              <li><Link href="/designs/bedroom" className="hover:text-[#8DB633] transition-colors">Master Bedrooms</Link></li>
-              <li><Link href="/designs/bathroom" className="hover:text-[#8DB633] transition-colors">Luxury Bathrooms & Vanities</Link></li>
-              <li><Link href="/designs/puja-room" className="hover:text-[#8DB633] transition-colors">Pooja Mandir Sanctums</Link></li>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              <li><Link href="/designs/modular-kitchen" className="hover:text-white transition-colors">Modular Kitchens</Link></li>
+              <li><Link href="/designs/living-room" className="hover:text-white transition-colors">Living Room Designs</Link></li>
+              <li><Link href="/designs/wardrobe" className="hover:text-white transition-colors">Wardrobes & Walk-in Suites</Link></li>
+              <li><Link href="/designs/bedroom" className="hover:text-white transition-colors">Master Bedrooms</Link></li>
+              <li><Link href="/designs/bathroom" className="hover:text-white transition-colors">Luxury Bathrooms & Vanities</Link></li>
+              <li><Link href="/designs/puja-room" className="hover:text-white transition-colors">Pooja Mandir Sanctums</Link></li>
             </ul>
           </div>
 
@@ -81,13 +81,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
             <h5 className="font-sans font-bold text-white text-base mb-4 tracking-wide">
               Quick Links
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#E5EED3]/80">
-              <li><Link href="/why-choose-us" className="hover:text-[#8DB633] transition-colors">Why Choose Us</Link></li>
-              <li><Link href="/designs" className="hover:text-[#8DB633] transition-colors">Designs Lookbook</Link></li>
-              <li><Link href="/cost-estimator" className="hover:text-[#8DB633] transition-colors">Interior Cost Estimator</Link></li>
-              <li><Link href="/how-we-serve" className="hover:text-[#8DB633] transition-colors">Our 6-Step Methodology</Link></li>
-              <li><Link href="/process" className="hover:text-[#8DB633] transition-colors">45-Day Move-in Guarantee</Link></li>
-              <li><button onClick={onOpenConsultation} className="hover:text-[#8DB633] text-left transition-colors text-[#C8DC89] cursor-pointer">Book Free Consultation</button></li>
+            <ul className="space-y-2.5 text-sm text-white/70">
+              <li><Link href="/why-choose-us" className="hover:text-white transition-colors">Why Choose Us</Link></li>
+              <li><Link href="/designs" className="hover:text-white transition-colors">Designs Lookbook</Link></li>
+              <li><Link href="/cost-estimator" className="hover:text-white transition-colors">Interior Cost Estimator</Link></li>
+              <li><Link href="/how-we-serve" className="hover:text-white transition-colors">Our 6-Step Methodology</Link></li>
+              <li><Link href="/process" className="hover:text-white transition-colors">45-Day Move-in Guarantee</Link></li>
+              <li><button onClick={onOpenConsultation} className="hover:text-white text-left transition-colors text-white/90 underline cursor-pointer">Book Free Consultation</button></li>
             </ul>
           </div>
 
@@ -96,31 +96,31 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
             <h5 className="font-sans font-bold text-white text-base mb-4 tracking-wide">
               Headquarters & Hub
             </h5>
-            <ul className="space-y-2.5 text-sm text-[#E5EED3]/80">
+            <ul className="space-y-2.5 text-sm text-white/70">
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8DB633] mt-0.5 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#C8DC89] mt-0.5 flex-shrink-0" />
                 <span><strong>Manufacturing Hub:</strong> D-299 Focal Point, Patiala-147001, Punjab</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8DB633] mt-0.5 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#C8DC89] mt-0.5 flex-shrink-0" />
                 <span><strong>Pan-India Service:</strong> Delivering across all major metropolitan regions</span>
               </li>
             </ul>
-            <div className="mt-4 pt-4 border-t border-[#8DB633]/20 text-xs text-[#E5EED3]/80 space-y-1.5">
+            <div className="mt-4 pt-4 border-t border-white/10 text-xs text-white/70 space-y-1.5">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#8DB633] flex-shrink-0" /> 
-                <a href="tel:18004199999" className="hover:text-[#8DB633]">1800-419-9999</a> / <a href="tel:+911752994445" className="hover:text-[#8DB633]">+91 175 299 4445</a>
+                <Phone className="w-3.5 h-3.5 text-[#C8DC89] flex-shrink-0" /> 
+                <a href="tel:18004199999" className="hover:text-white">1800-419-9999</a> / <a href="tel:+911752994445" className="hover:text-white">+91 175 299 4445</a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#8DB633] flex-shrink-0" /> 
-                <a href="mailto:Spiritualhomesolutions4445@gmail.com" className="hover:text-[#8DB633] truncate">Spiritualhomesolutions4445@gmail.com</a>
+                <Mail className="w-3.5 h-3.5 text-[#C8DC89] flex-shrink-0" /> 
+                <a href="mailto:Spiritualhomesolutions4445@gmail.com" className="hover:text-white truncate">Spiritualhomesolutions4445@gmail.com</a>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom copyright */}
-        <div className="pt-8 border-t border-[#8DB633]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[#E5EED3]/60 gap-4">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
           <p>© {new Date().getFullYear()} Spiritual Home Solutions Private Limited. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

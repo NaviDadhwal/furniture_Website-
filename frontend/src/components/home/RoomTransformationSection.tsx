@@ -169,18 +169,18 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[160vh] bg-[#181B1D] text-white py-12"
+      className="relative min-h-[160vh] bg-[#141718] text-white py-12"
     >
       {/* Sticky Viewport Container */}
       <div className="sticky top-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-between min-h-[82vh]">
         {/* Header Strip */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633]/20 text-[#C8DC89] text-xs font-bold uppercase tracking-wider mb-2 border border-[#8DB633]/30">
-              <Sparkles className="w-3.5 h-3.5 text-[#8DB633]" /> Interactive Living Space Transformation
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-bold uppercase tracking-wider mb-2 border border-white/15">
+              <Sparkles className="w-3.5 h-3.5 text-[#C8DC89]" /> Interactive Living Space Transformation
             </div>
             <h2 className="font-serif-luxury font-bold text-2xl sm:text-4xl text-white tracking-tight">
-              Scroll To Watch Your <span className="italic font-normal text-[#8DB633]">Dream Home Evolve</span>
+              Scroll To Watch Your <span className="italic font-normal text-white/90">Dream Home Evolve</span>
             </h2>
           </div>
 
@@ -188,7 +188,7 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
           <div className="flex items-center gap-3 flex-wrap">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="px-4 py-2 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer border border-white/20"
+              className="px-4 py-2 rounded-full bg-white text-[#141718] hover:bg-neutral-200 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{isPlaying ? 'Pause Auto-Play' : 'Play Transformation'}</span>
@@ -199,13 +199,13 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
                 setIsPlaying(false);
                 setCurrentFrame(1);
               }}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#C8DC89] transition-all cursor-pointer border border-[#8DB633]/30"
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer border border-white/10"
               title="Reset to frame 1"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
 
-            <span className="text-xs font-semibold text-[#C8DC89] bg-[#23272A] px-3 py-1.5 rounded-full border border-[#8DB633]/30">
+            <span className="text-xs font-semibold text-white/80 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
               Frame {currentFrame}/{TOTAL_FRAMES} ({progressPercent}%)
             </span>
           </div>
@@ -214,21 +214,21 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
         {/* Central Canvas & Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-1">
           {/* Main Visual Canvas (Left) */}
-          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden shadow-2xl border border-[#8DB633]/30 bg-[#121415] aspect-square sm:aspect-[16/10] max-h-[520px]">
+          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-[#101213] aspect-square sm:aspect-[16/10] max-h-[520px]">
             <canvas
               ref={canvasRef}
               className="w-full h-full object-cover block"
             />
 
             {/* Top Stage Pill */}
-            <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-[#23272A]/85 backdrop-blur-md text-xs font-bold text-[#C8DC89] border border-[#8DB633]/40 flex items-center gap-1.5 shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-[#8DB633] animate-pulse" />
+            <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-xs font-bold text-white border border-white/15 flex items-center gap-1.5 shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-[#7A9E2D] animate-pulse" />
               <span>{activeMilestone.phase}: {activeMilestone.title}</span>
             </div>
 
             {/* Bottom Scrubber Slider inside Canvas Container */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 p-3 rounded-2xl bg-[#23272A]/90 backdrop-blur-md border border-[#8DB633]/30">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#C8DC89] mb-1.5">
+            <div className="absolute bottom-4 left-4 right-4 z-10 p-3 rounded-2xl bg-black/80 backdrop-blur-md border border-white/15">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-white/80 mb-1.5">
                 <span>Raw Bare Space</span>
                 <span className="text-white font-bold">Drag to Animate ({progressPercent}%)</span>
                 <span>Finished Master Living</span>
@@ -242,7 +242,7 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
                   setIsPlaying(false);
                   setCurrentFrame(Number(e.target.value));
                 }}
-                className="w-full accent-[#8DB633] cursor-pointer h-1.5 bg-[#F0F5E5]/20 rounded-lg"
+                className="w-full accent-[#7A9E2D] cursor-pointer h-1.5 bg-white/20 rounded-lg"
               />
             </div>
           </div>
@@ -261,20 +261,20 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
                     }}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#23272A] border-[#8DB633] shadow-xl scale-102 ring-1 ring-[#8DB633]'
-                        : 'bg-white/5 border-white/10 hover:border-[#8DB633]/50 opacity-70 hover:opacity-100'
+                        ? 'bg-white/10 border-white/40 shadow-xl scale-102 ring-1 ring-white/30'
+                        : 'bg-white/5 border-white/10 hover:border-white/20 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className={`text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-[#8DB633]' : 'text-white/60'}`}>
+                      <span className={`text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-[#C8DC89]' : 'text-white/60'}`}>
                         {m.phase}
                       </span>
-                      {isActive && <CheckCircle2 className="w-4 h-4 text-[#8DB633]" />}
+                      {isActive && <CheckCircle2 className="w-4 h-4 text-[#C8DC89]" />}
                     </div>
                     <h3 className="font-serif-luxury font-bold text-sm sm:text-base text-white mb-1">
                       {m.title}
                     </h3>
-                    <p className="text-xs text-[#E5EED3]/80 leading-relaxed">
+                    <p className="text-xs text-white/70 leading-relaxed">
                       {m.desc}
                     </p>
                   </div>
@@ -283,14 +283,14 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
             </div>
 
             {/* Bottom Conversion Action */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-[#8DB633]/20 to-[#F0F5E5]/10 border border-[#8DB633]/30 flex items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-bold text-white">Love this transformation?</div>
-                <div className="text-[11px] text-[#E5EED3]/80">Get 3D VR simulation for your floor plan.</div>
+                <div className="text-[11px] text-white/70">Get 3D VR simulation for your floor plan.</div>
               </div>
               <button
                 onClick={onOpenConsultation}
-                className="px-4 py-2.5 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer flex-shrink-0 shadow-md border border-white/20"
+                className="px-4 py-2.5 rounded-full bg-white text-[#141718] hover:bg-neutral-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer flex-shrink-0 shadow-md"
               >
                 <span>Book 3D Design</span>
                 <ArrowRight className="w-3.5 h-3.5" />

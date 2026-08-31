@@ -111,22 +111,24 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
       <div className="fixed inset-0" onClick={handleClose} />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden z-10 border border-[#8DB633]/25">
-        {/* Floating Close Button at Top-Right (Livspace style) */}
+      <div
+        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-200 animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Icon Button */}
         <button
           onClick={handleClose}
-          aria-label="Close offer modal"
-          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/95 text-[#23272A] hover:bg-[#181B1D] hover:text-white shadow-lg flex items-center justify-center transition-all duration-200 cursor-pointer border border-black/10 hover:scale-105"
+          aria-label="Close welcome offer"
+          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* 1. TOP PROMOTIONAL BANNER */}
-        <div className="relative w-full h-44 sm:h-52 bg-gradient-to-r from-[#181B1D] to-[#23272A] overflow-hidden">
-          {/* High-res interior background image */}
+        {/* 1. TOP INTERIOR HERO BANNER WITH FESTIVE SALE OFFER */}
+        <div className="relative h-44 sm:h-52 w-full bg-[#181B1D] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
-            alt="Exclusive Interior Offer Banner"
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+            alt="Festive Interior Offer"
             className="w-full h-full object-cover object-center opacity-85"
           />
 
@@ -136,22 +138,22 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
           {/* Promotional Banner Badge Content */}
           <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-center text-white z-10">
             {/* Sale Tag Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8DB633] text-white text-[11px] font-extrabold uppercase tracking-widest w-fit mb-2 shadow-md">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-white text-[11px] font-extrabold uppercase tracking-widest w-fit mb-2 border border-white/20 shadow-md">
+              <Sparkles className="w-3.5 h-3.5 text-[#C8DC89]" />
               <span>FESTIVE SALE</span>
             </div>
 
             {/* Big Headline */}
             <div className="font-serif-luxury font-black text-2xl sm:text-3xl text-white tracking-tight leading-tight">
-              Flat 20% off<span className="text-[#8DB633]">*</span>
+              Flat 20% off<span className="text-[#C8DC89]">*</span>
             </div>
 
-            <div className="text-xs sm:text-sm text-[#E5EED3] font-medium mt-0.5">
+            <div className="text-xs sm:text-sm text-white/80 font-medium mt-0.5">
               on modular & full-home interiors
             </div>
 
-            <div className="text-[10px] text-[#C8DC89] font-light mt-1.5 flex items-center gap-1">
-              <Tag className="w-3 h-3 text-[#8DB633]" />
+            <div className="text-[10px] text-white/70 font-light mt-1.5 flex items-center gap-1">
+              <Tag className="w-3 h-3 text-[#C8DC89]" />
               <span>Limited period slots available this month</span>
             </div>
           </div>
@@ -162,25 +164,25 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
           {isSubmitted ? (
             /* SUCCESS STATE */
             <div className="text-center py-4 space-y-4">
-              <div className="w-14 h-14 rounded-full bg-[#F0F5E5] text-[#8DB633] flex items-center justify-center mx-auto border border-[#8DB633]/40 shadow-sm animate-bounce">
+              <div className="w-14 h-14 rounded-full bg-neutral-100 text-[#7A9E2D] flex items-center justify-center mx-auto border border-neutral-200 shadow-sm animate-bounce">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div>
-                <h3 className="font-serif-luxury font-bold text-2xl text-[#23272A]">
+                <h3 className="font-serif-luxury font-bold text-2xl text-[#181B1D]">
                   Offer Unlocked Successfully!
                 </h3>
-                <p className="text-xs text-[#525D54] mt-1.5 max-w-xs mx-auto leading-relaxed">
+                <p className="text-xs text-[#5A625C] mt-1.5 max-w-xs mx-auto leading-relaxed">
                   Congratulations! Your 20% discount voucher has been reserved. Our Senior Design Architect will connect with you within 2 business hours.
                 </p>
               </div>
 
               {/* Voucher Code Card */}
-              <div className="p-4 rounded-2xl bg-[#F0F5E5] border border-[#8DB633]/40 text-center space-y-1">
-                <span className="text-[11px] font-semibold text-[#525D54] uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 text-center space-y-1">
+                <span className="text-[11px] font-semibold text-[#5A625C] uppercase tracking-wider">
                   Your Exclusive Voucher Code
                 </span>
-                <div className="font-mono font-black text-lg text-[#8DB633] tracking-widest">
+                <div className="font-mono font-black text-lg text-[#181B1D] tracking-widest">
                   {voucherCode}
                 </div>
                 <span className="text-[10px] text-[#6E7A71] block">
@@ -191,7 +193,7 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
               <div className="pt-2">
                 <button
                   onClick={handleClose}
-                  className="w-full py-3 rounded-xl bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-[#181B1D] hover:bg-[#7A9E2D] text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer active:scale-95 flex items-center justify-center gap-2"
                 >
                   <span>Explore Designs With Discount</span>
                   <ArrowRight className="w-4 h-4" />
@@ -202,10 +204,10 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
             /* LEAD CAPTURE FORM */
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="text-center mb-4">
-                <h3 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#23272A] tracking-tight">
+                <h3 className="font-serif-luxury font-bold text-xl sm:text-2xl text-[#181B1D] tracking-tight">
                   Fill details to unlock the offer
                 </h3>
-                <p className="text-xs text-[#525D54] mt-1">
+                <p className="text-xs text-[#5A625C] mt-1">
                   Get instant 20% off voucher + Free 3D design consultation
                 </p>
               </div>
@@ -224,13 +226,13 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
                   placeholder="Enter your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/35 text-xs sm:text-sm text-[#23272A] placeholder-[#8C7A75] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-neutral-200 text-xs sm:text-sm text-[#181B1D] placeholder-neutral-400 focus:outline-none focus:border-[#181B1D] focus:ring-1 focus:ring-[#181B1D] transition-all"
                 />
               </div>
 
               {/* 2. Country Code + Mobile Number Input (Exact Livspace Style) */}
-              <div className="flex rounded-xl border border-[#8DB633]/35 overflow-hidden focus-within:border-[#8DB633] focus-within:ring-1 focus-within:ring-[#8DB633] transition-all">
-                <div className="flex items-center gap-1.5 px-3 py-3 bg-[#F0F5E5] border-r border-[#8DB633]/30 text-xs font-bold text-[#23272A] select-none flex-shrink-0">
+              <div className="flex rounded-xl border border-neutral-200 overflow-hidden focus-within:border-[#181B1D] focus-within:ring-1 focus-within:ring-[#181B1D] transition-all">
+                <div className="flex items-center gap-1.5 px-3 py-3 bg-neutral-100 border-r border-neutral-200 text-xs font-bold text-[#181B1D] select-none flex-shrink-0">
                   <span className="text-sm">🇮🇳</span>
                   <span>+91</span>
                 </div>
@@ -241,7 +243,7 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
                   placeholder="Enter Mobile No."
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-3.5 py-3 bg-white text-xs sm:text-sm text-[#23272A] placeholder-[#8C7A75] focus:outline-none"
+                  className="w-full px-3.5 py-3 bg-white text-xs sm:text-sm text-[#181B1D] placeholder-neutral-400 focus:outline-none"
                 />
               </div>
 
@@ -253,35 +255,35 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
                   placeholder="Enter Pincode (e.g. 147001 / 560001)"
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#8DB633]/35 text-xs sm:text-sm text-[#23272A] placeholder-[#8C7A75] focus:outline-none focus:border-[#8DB633] focus:ring-1 focus:ring-[#8DB633] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-neutral-200 text-xs sm:text-sm text-[#181B1D] placeholder-neutral-400 focus:outline-none focus:border-[#181B1D] focus:ring-1 focus:ring-[#181B1D] transition-all"
                 />
               </div>
 
-              {/* 4. Vibrant Submit Button */}
+              {/* 4. Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#8DB633] hover:bg-[#759C20] text-white font-extrabold text-sm sm:text-base tracking-wide transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-[#181B1D] hover:bg-[#7A9E2D] text-white font-extrabold text-sm sm:text-base tracking-wide transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50"
               >
-                <Sparkles className="w-4 h-4 text-white" />
+                <Sparkles className="w-4 h-4 text-[#C8DC89]" />
                 <span>{isSubmitting ? 'Unlocking Your Offer...' : 'Submit'}</span>
               </button>
 
               {/* 5. Terms Notice */}
               <p className="text-[10px] text-center text-[#6E7A71] leading-snug pt-1">
                 By continuing, I agree to Spiritual Home Solutions{' '}
-                <span className="text-[#8DB633] hover:underline cursor-pointer">Terms of Use</span> &{' '}
-                <span className="text-[#8DB633] hover:underline cursor-pointer">Privacy Policy</span>
+                <span className="text-[#181B1D] underline cursor-pointer">Terms of Use</span> &{' '}
+                <span className="text-[#181B1D] underline cursor-pointer">Privacy Policy</span>
               </p>
 
               {/* Privacy badge */}
-              <div className="flex items-center justify-center gap-3 pt-1 text-[10px] text-[#525D54]">
+              <div className="flex items-center justify-center gap-3 pt-1 text-[10px] text-[#5A625C]">
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#8DB633]" /> 100% Privacy
+                  <ShieldCheck className="w-3 h-3 text-[#7A9E2D]" /> 100% Privacy
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-[#8DB633]" /> Zero Obligation
+                  <CheckCircle2 className="w-3 h-3 text-[#7A9E2D]" /> Zero Obligation
                 </span>
               </div>
             </form>

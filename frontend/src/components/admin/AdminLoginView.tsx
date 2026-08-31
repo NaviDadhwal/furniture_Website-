@@ -53,7 +53,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#181B1D] via-[#23272A] to-[#121415] text-white flex flex-col justify-between relative overflow-hidden">
       {/* Luxury Ambient Glows */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#8DB633]/15 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#7A9E2D]/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#C8DC89]/10 blur-3xl pointer-events-none" />
 
       {/* Top Brand Bar */}
@@ -64,7 +64,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
             <span className="font-serif-luxury font-bold text-white text-lg tracking-tight">
               Spiritual Home Solutions
             </span>
-            <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[#8DB633]">
+            <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[#7A9E2D]">
               Executive Portal
             </span>
           </div>
@@ -80,7 +80,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
 
       {/* Main Login Card */}
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-12 relative z-10">
-        <div className="w-full max-w-md bg-[#23272A]/90 backdrop-blur-xl p-8 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border border-[#8DB633]/35 shadow-2xl space-y-6">
+        <div className="w-full max-w-md bg-[#181B1D]/95 backdrop-blur-xl p-8 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border border-white/10 shadow-2xl space-y-6">
           
           <div className="text-center space-y-2">
             <div className="flex justify-center mb-2">
@@ -89,7 +89,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
             <h1 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-white">
               Admin Authentication
             </h1>
-            <p className="text-xs sm:text-sm text-[#E5EED3]/80">
+            <p className="text-xs sm:text-sm text-neutral-300">
               Sign in to manage client pipeline, lead inquiries, and BOQ estimates.
             </p>
           </div>
@@ -104,41 +104,41 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Field */}
             <div>
-              <label className="block text-xs font-semibold text-[#C8DC89] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">
                 Staff Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
+                <Mail className="w-4 h-4 text-[#7A9E2D] absolute left-3.5 top-3.5" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@spiritualhomesolutions.com"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8DB633] transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#141718] border border-white/15 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] transition-all"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div>
-              <label className="block text-xs font-semibold text-[#C8DC89] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1.5">
                 Secure Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#8DB633] absolute left-3.5 top-3.5" />
+                <Lock className="w-4 h-4 text-[#7A9E2D] absolute left-3.5 top-3.5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl bg-[#181B1D] border border-[#8DB633]/40 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8DB633] transition-all"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl bg-[#141718] border border-white/15 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3.5 text-[#8DB633] hover:text-white transition-colors"
+                  className="absolute right-3.5 top-3.5 text-neutral-400 hover:text-white transition-colors"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -148,12 +148,12 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
 
             {/* Remember Me Toggle */}
             <div className="flex items-center justify-between text-xs pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-[#E5EED3]/80">
+              <label className="flex items-center gap-2 cursor-pointer text-neutral-300">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-[#8DB633] text-[#8DB633] focus:ring-[#8DB633] bg-[#181B1D]"
+                  className="rounded border-neutral-700 text-[#7A9E2D] focus:ring-[#7A9E2D] bg-[#141718]"
                 />
                 <span>Remember session</span>
               </label>
@@ -161,7 +161,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
               <button
                 type="button"
                 onClick={handleFillDemo}
-                className="text-[#8DB633] hover:text-[#C8DC89] underline text-[11px] flex items-center gap-1 cursor-pointer"
+                className="text-[#7A9E2D] hover:text-[#C8DC89] underline text-[11px] flex items-center gap-1 cursor-pointer"
               >
                 <KeyRound className="w-3 h-3" />
                 <span>Fill Default Credentials</span>
@@ -172,7 +172,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 rounded-full bg-[#8DB633] hover:bg-[#759C20] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl hover:shadow-[#8DB633]/40 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20 disabled:opacity-50 mt-2"
+              className="w-full py-4 rounded-full bg-[#7A9E2D] hover:bg-[#688723] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20 disabled:opacity-50 mt-2"
             >
               {loading ? (
                 <>
@@ -188,15 +188,15 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
             </button>
           </form>
 
-          <div className="pt-4 border-t border-[#8DB633]/20 flex items-center justify-center gap-2 text-[11px] text-[#C8DC89]/70 text-center">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#8DB633]" />
+          <div className="pt-4 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] text-neutral-400 text-center">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#7A9E2D]" />
             <span>256-Bit SSL Encrypted Admin Gateway</span>
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="p-6 text-center text-xs text-[#E5EED3]/50 relative z-10">
+      <footer className="p-6 text-center text-xs text-neutral-500 relative z-10">
         © {new Date().getFullYear()} Spiritual Home Solutions Private Limited. All internal systems monitored.
       </footer>
     </div>
