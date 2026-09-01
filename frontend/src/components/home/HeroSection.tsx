@@ -140,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
 
         {/* Crisp, Focused Headline */}
         <h1 className="font-serif-luxury font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.12] tracking-tight max-w-4xl mx-auto text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
-          Crafting <span className="italic font-normal text-white/95">Sacred Sanctuaries</span> & Timeless Homes
+          Awakening <span className="italic font-normal text-white/95">Sanctuaries of Peace</span> & Elegance
         </h1>
 
         {/* Minimal Short Subline */}
