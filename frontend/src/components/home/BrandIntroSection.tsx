@@ -47,7 +47,7 @@ export const BrandIntroSection: React.FC<BrandIntroSectionProps> = ({ onOpenCons
     },
     {
       icon: ShieldCheck,
-      title: '10-Year Assured Warranty',
+      title: '5-Year Assured Warranty',
       tagline: 'Enduring Quality',
       description:
         'BWP-grade marine ply, anti-termite treatment, and anti-scratch laminates crafted to sustain generations of family memories.',
@@ -58,7 +58,7 @@ export const BrandIntroSection: React.FC<BrandIntroSectionProps> = ({ onOpenCons
   const stats = [
     { value: '2,000+', label: 'Homes Crafted', sub: 'Across top prime residences' },
     { value: '45 Days', label: 'Guaranteed Handover', sub: 'From design freeze' },
-    { value: '10 Years', label: 'Material Warranty', sub: 'Comprehensive coverage' },
+    { value: '5 Years', label: 'Material Warranty', sub: 'Comprehensive coverage' },
     { value: '100%', label: 'Transparent Pricing', sub: 'Zero hidden surprises' },
   ];
 

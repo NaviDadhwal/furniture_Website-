@@ -47,8 +47,8 @@ const TIER_COMPARISONS = [
   {
     feature: 'Warranty & Handover',
     essential: '5-Year Warranty',
-    premium: '10-Year Warranty • 45-Day Handover',
-    luxury: '10-Year Warranty • 45-Day Rent Guarantee',
+    premium: '5-Year Warranty • 45-Day Handover',
+    luxury: '5-Year Warranty • 45-Day Rent Guarantee',
     bespoke: 'Lifetime Support • Dedicated Site Architect',
   },
 ];
@@ -180,9 +180,9 @@ export default function CostEstimatorPage() {
                 <div className="w-12 h-12 rounded-2xl bg-neutral-100 text-[#7A9E2D] flex items-center justify-center mb-4">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif-luxury font-bold text-lg text-[#181B1D] mb-2">10-Year Comprehensive Warranty</h3>
+                <h3 className="font-serif-luxury font-bold text-lg text-[#181B1D] mb-2">5-Year Comprehensive Warranty</h3>
                 <p className="text-xs text-[#5A625C] leading-relaxed">
-                  Covers all structural core woodwork, termite damage, hinge failure, and drawer runner mechanics for a full decade.
+                  Covers all structural core woodwork, termite damage, hinge failure, and drawer runner mechanics for 5 full years.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-neutral-200 text-xs font-semibold text-[#7A9E2D] flex items-center gap-1">

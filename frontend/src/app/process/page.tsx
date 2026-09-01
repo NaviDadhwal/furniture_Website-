@@ -59,16 +59,16 @@ const DETAILED_SCHEDULE = [
     tasks: [
       'Comprehensive multi-point snag list audit',
       'Industrial deep cleaning and sanitization',
-      'Handover of 10-Year Warranty Certificate & keys',
+      'Handover of 5-Year Warranty Certificate & keys',
     ],
     gate: 'Deliverable: Move-in Ready Sanctuary',
   },
 ];
 
 const WARRANTY_ITEMS = [
-  { title: 'Core Structural Marine Ply', period: '10 Years', desc: 'Protected against delamination, warping, and fungal/termite infestation.' },
-  { title: 'Blum & Hettich Hardware', period: '10 Years', desc: 'Soft-close hinges, drawer channels, and hydraulic lift mechanisms.' },
-  { title: 'Factory Edge-banding (PUR)', period: '10 Years', desc: 'Zero peeling or water ingress on all cabinet edges.' },
+  { title: 'Core Structural Marine Ply', period: '5 Years', desc: 'Protected against delamination, warping, and fungal/termite infestation.' },
+  { title: 'Blum & Hettich Hardware', period: '5 Years', desc: 'Soft-close hinges, drawer channels, and hydraulic lift mechanisms.' },
+  { title: 'Factory Edge-banding (PUR)', period: '5 Years', desc: 'Zero peeling or water ingress on all cabinet edges.' },
   { title: 'Electrical & Track Lighting', period: '2 Years', desc: 'Driver replacements, track raceway connections, and LED strips.' },
 ];
 
@@ -201,14 +201,14 @@ export default function ProcessPage() {
             </div>
           </div>
 
-          {/* 10-Year Comprehensive Warranty Breakdown */}
+          {/* 5-Year Comprehensive Warranty Breakdown */}
           <div className="mt-20">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-neutral-200 text-xs font-bold uppercase tracking-wider mb-2 border border-white/10">
-                <Award className="w-3.5 h-3.5 text-[#7A9E2D]" /> 10-Year Protection
+                <Award className="w-3.5 h-3.5 text-[#7A9E2D]" /> 5-Year Protection
               </div>
               <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl text-white">
-                What's Covered in <span className="green-gradient-text italic font-normal">Our 10-Year Warranty</span>
+                What's Covered in <span className="green-gradient-text italic font-normal">Our 5-Year Warranty</span>
               </h2>
             </div>
 

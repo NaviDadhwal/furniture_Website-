@@ -83,8 +83,8 @@ const TRUST_CARDS: TrustCard[] = [
   },
   {
     id: 'warranty',
-    title: '10-year warranty¹',
-    badgeText: '10',
+    title: '5-year warranty¹',
+    badgeText: '5',
     icon: (
       <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-20 h-20 sm:w-22 sm:h-22">
         <path d="M18 32C16 18 30 12 44 14C58 16 66 28 66 44C66 60 52 68 36 66C20 64 20 46 18 32Z" fill="#EEF2E6" fillOpacity="0.85" />
@@ -94,7 +94,7 @@ const TRUST_CARDS: TrustCard[] = [
         <path d="M34 40C32 38 32 36 34 34C36 32 38 34 40 37C42 40 44 42 46 40C48 38 48 36 46 34C44 32 42 34 40 37" stroke="#7A9E2D" strokeWidth="2" strokeLinecap="round" />
         {/* Badge */}
         <circle cx="56" cy="22" r="9" fill="#7A9E2D" stroke="#FFFFFF" strokeWidth="1.5" />
-        <text x="56" y="25.5" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="bold">10</text>
+        <text x="56" y="25.5" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="bold">5</text>
       </svg>
     ),
   },

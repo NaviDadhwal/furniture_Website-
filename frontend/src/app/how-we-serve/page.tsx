@@ -63,12 +63,12 @@ const DETAILED_STEPS = [
   },
   {
     step: '05',
-    title: 'Deep Clean, Handover & 10-Yr Warranty',
+    title: 'Deep Clean, Handover & 5-Yr Warranty',
     tagline: 'Step 5 • Move-In Celebration',
-    desc: 'Before handing you the keys, our team performs industrial deep cleaning and a comprehensive 146-point audit. You receive your physical 10-Year Warranty Certificate and access to our priority customer care app.',
+    desc: 'Before handing you the keys, our team performs industrial deep cleaning and a comprehensive 146-point audit. You receive your physical 5-Year Warranty Certificate and access to our priority customer care app.',
     deliverables: [
       'Industrial deep cleaning & sanitization',
-      '10-Year Comprehensive Warranty certificate',
+      '5-Year Comprehensive Warranty certificate',
       'Annual free maintenance health check',
     ],
     timeframe: 'Day 45 • Move-in Day',
@@ -99,7 +99,7 @@ const COMPARISON_POINTS = [
   },
   {
     parameter: 'Warranty & Support',
-    spiritualHome: '10-Year comprehensive structural warranty & annual free checks.',
+    spiritualHome: '5-Year comprehensive structural warranty & annual free checks.',
     localCarpenter: 'Zero written warranty; carpenter often unavailable for repairs post payment.',
   },
 ];

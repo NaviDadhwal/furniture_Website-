@@ -60,7 +60,7 @@ export const LUXURY_TIERS = [
       'Blum / Grass concealed German hardware',
       'Profile lighting & magnetic track lights',
       'Fluted charcoal wall panels & stone accents',
-      '10-Year Comprehensive Warranty'
+      '5-Year Comprehensive Warranty'
     ]
   },
   {
@@ -163,7 +163,7 @@ export const MILESTONE_ROADMAP = [
   {
     percentage: '100%',
     title: '45-Day Handover & Deep Clean',
-    desc: 'Comprehensive 146-point quality audit, professional deep cleaning, and presentation of 10-year warranty card.',
+    desc: 'Comprehensive 146-point quality audit, professional deep cleaning, and presentation of 5-year warranty card.',
     deliverable: 'Key Handover & Welcome Box'
   }
 ];
@@ -396,8 +396,8 @@ export const FAQS: FAQItem[] = [
   {
     id: 'faq-3',
     category: 'Quality & Warranty',
-    question: 'What is covered under the 10-Year Warranty?',
-    answer: 'Our 10-year warranty covers all structural woodwork against delamination, borer, and termite infestation, as well as lifetime functional warranty on German hardware (Hettich/Blum hinges and drawer runners).'
+    question: 'What is covered under the 5-Year Warranty?',
+    answer: 'Our 5-year warranty covers all structural woodwork against delamination, borer, and termite infestation, as well as lifetime functional warranty on German hardware (Hettich/Blum hinges and drawer runners).'
   },
   {
     id: 'faq-4',

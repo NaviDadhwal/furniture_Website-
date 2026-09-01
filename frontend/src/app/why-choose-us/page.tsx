@@ -58,9 +58,9 @@ const TRUST_METRICS = [
     icon: Clock,
   },
   {
-    metric: '10-Year',
+    metric: '5-Year',
     label: 'Comprehensive Warranty',
-    desc: 'Full decade structural protection on marine plywood & German fittings.',
+    desc: '5-year structural protection on marine plywood & German fittings.',
     icon: ShieldCheck,
   },
   {
@@ -176,9 +176,9 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Warranty & After-Sales',
-    spiritualHome: '10-Year Comprehensive Structural Warranty & 48-hr service SLA',
+    spiritualHome: '5-Year Comprehensive Structural Warranty & 48-hr service SLA',
     localCarpenters: 'Zero written warranty; carpenter unavailable post final payment',
-    standardBrands: 'Limited 1 to 5-year warranty with lengthy warranty claims',
+    standardBrands: 'Limited 1 to 2-year warranty with lengthy warranty claims',
   },
   {
     feature: 'Design & Visual Realism',
@@ -252,7 +252,7 @@ export default function WhyChooseUsPage() {
           </h1>
 
           <p className="mt-5 text-sm sm:text-base md:text-lg text-neutral-300 max-w-3xl mx-auto leading-relaxed font-light">
-            India’s bespoke full-home interior atelier where sacred architectural harmony meets German precision engineering, 45-day guaranteed handover, and a 10-year warranty.
+            India’s bespoke full-home interior atelier where sacred architectural harmony meets German precision engineering, 45-day guaranteed handover, and a 5-year warranty.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

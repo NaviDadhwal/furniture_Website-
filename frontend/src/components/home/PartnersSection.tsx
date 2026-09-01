@@ -236,7 +236,7 @@ export const PartnersSection: React.FC = () => {
         </div>
         <div className="flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-[#7A9E2D]" />
-          <span>Up to 10-Year Direct Manufacturer Warranty</span>
+          <span>Up to 5-Year Direct Manufacturer Warranty</span>
         </div>
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-[#7A9E2D]" />

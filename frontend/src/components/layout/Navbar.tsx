@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
       <div className="bg-[#181B1D] text-[#F9FAF7] py-2 px-4 text-xs font-medium tracking-wide text-center flex items-center justify-center gap-4 transition-all border-b border-white/10">
         <span className="flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#7A9E2D]" />
-          Flat 10-Year Warranty • 45-Day Move-in Guarantee
+          Flat 5-Year Warranty • 45-Day Move-in Guarantee
         </span>
         <span className="hidden md:inline text-white/30">•</span>
         <span className="hidden md:inline-flex items-center gap-1 text-[#C8DC89]">

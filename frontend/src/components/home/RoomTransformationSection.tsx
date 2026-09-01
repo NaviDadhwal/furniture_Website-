@@ -37,7 +37,7 @@ const MILESTONES = [
   {
     range: [136, 162],
     phase: 'Phase 04',
-    title: 'Turnkey Handover & 10-Year Warranty',
+    title: 'Turnkey Handover & 5-Year Warranty',
     desc: 'Professional 146-point audit, deep cleaning, and presentation of the golden keys in 45 days.',
   },
 ];

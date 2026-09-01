@@ -652,7 +652,7 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                     </div>
 
                     <p className="text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed">
-                      Includes 100% factory-manufactured woodwork, hardware, countertop slabs, electrical ambient lighting, installation labour, GST & 10-year warranty.
+                      Includes 100% factory-manufactured woodwork, hardware, countertop slabs, electrical ambient lighting, installation labour, GST & 5-year warranty.
                     </p>
                   </div>
 
@@ -789,7 +789,7 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                   <div className="p-4 rounded-2xl bg-white border border-neutral-200">
                     <span className="text-[10px] uppercase font-bold text-[#7A9E2D] block mb-1">Warranty</span>
                     <strong className="text-[#181B1D] block">
-                      {luxuryTier === 'Essentials' ? '5-Year Warranty' : luxuryTier === 'Luxury' ? '10-Year Comprehensive' : 'Lifetime Concierge Care'}
+                      {luxuryTier === 'Essentials' ? '5-Year Warranty' : luxuryTier === 'Luxury' ? '5-Year Comprehensive' : '5-Year Concierge Care'}
                     </strong>
                     <span className="text-[#5A625C] text-[11px]">Direct Atelier Certificate</span>
                   </div>

@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Spiritual Home Solutions | Luxury Bespoke Interior Design in India',
   description:
-    'Award-winning bespoke luxury interior designers in Bangalore, Mumbai, Pune, Delhi NCR & Hyderabad. 45-day move-in guarantee, 10-year warranty, 100% 3D VR design simulation & transparent pricing.',
+    'Award-winning bespoke luxury interior designers in Bangalore, Mumbai, Pune, Delhi NCR & Hyderabad. 45-day move-in guarantee, 5-year warranty, 100% 3D VR design simulation & transparent pricing.',
   keywords: [
     'luxury interior designers',
     'modular kitchens Bangalore',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Spiritual Home Solutions' }],
   openGraph: {
     title: 'Spiritual Home Solutions | Luxury Bespoke Interior Design',
-    description: 'Transform your space into a timeless sanctuary. 45-day move-in guarantee & 10-year warranty.',
+    description: 'Transform your space into a timeless sanctuary. 45-day move-in guarantee & 5-year warranty.',
     url: 'https://spiritualhomesolutions.com',
     siteName: 'Spiritual Home Solutions',
     images: [

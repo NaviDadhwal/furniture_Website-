@@ -675,7 +675,7 @@ export const MAJOR_CATEGORIES: CategoryData[] = [
       },
       {
         q: 'Are German hardware and soft-close hinges included in the quote?',
-        a: 'Yes, all kitchen drawers and lift cabinets are fitted with authentic Blum or Hettich soft-close mechanisms tested for 200,000 cycles with a 10-year replacement warranty.',
+        a: 'Yes, all kitchen drawers and lift cabinets are fitted with authentic Blum or Hettich soft-close mechanisms tested for 200,000 cycles with a 5-year replacement warranty.',
       },
       {
         q: 'How do you prevent turmeric and cooking oil stains on the countertop?',

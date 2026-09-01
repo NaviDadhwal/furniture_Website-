@@ -33,7 +33,7 @@ export const BrandPromisePromoCard: React.FC<{ onOpenConsultation: () => void }>
         <div className="space-y-2.5 pt-2 text-xs text-white/80">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#C8DC89] flex-shrink-0" />
-            <span>Flat 10-Year Comprehensive Warranty</span>
+            <span>Flat 5-Year Comprehensive Warranty</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#C8DC89] flex-shrink-0" />

@@ -29,7 +29,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenConsultation }) =>
                 Frequently Asked <span className="italic font-normal">Questions</span>
               </h2>
               <p className="mt-3 text-xs sm:text-sm text-[#5A625C] leading-relaxed">
-                Everything you need to know about our design process, 45-day handover guarantee, 10-year comprehensive warranty, and itemized transparent pricing.
+                Everything you need to know about our design process, 45-day handover guarantee, 5-year comprehensive warranty, and itemized transparent pricing.
               </p>
             </div>
 
