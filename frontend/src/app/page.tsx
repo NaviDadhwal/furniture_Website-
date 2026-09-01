@@ -39,36 +39,36 @@ export default function HomePage() {
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 3. End-to-End Interior & Modular Woodwork Solutions */}
-      <InteriorSolutionsSection
-        onOpenConsultation={() => setConsultationOpen(true)}
-      />
-
-      {/* 4. Core Product Offerings Showcase */}
+      {/* 3. Core Product Offerings Showcase */}
       <OfferingsSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 3. Interactive Interior Cost Calculator */}
+      {/* 4. Interactive Interior Cost Calculator */}
       <CalculatorSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 4. How We Serve You 6-Step Customer Journey (From Design to Move-In) */}
+      {/* 5. How We Serve You 6-Step Customer Journey (From Design to Move-In) */}
       <HowWeServeSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 5. Why Choose Us - Infinite Continuous Moving Cards */}
+      {/* 6. Why Choose Us - Infinite Continuous Moving Cards */}
       <MarqueeSection />
 
-      {/* 6. Editorial Quotes & Verified Customer Reviews */}
+      {/* 7. Editorial Quotes & Verified Customer Reviews */}
       <ReviewsSection />
 
-      {/* 7. Trusted Brand & Material Partners Marquee */}
+      {/* 8. End-to-End Interior & Modular Woodwork Solutions */}
+      <InteriorSolutionsSection
+        onOpenConsultation={() => setConsultationOpen(true)}
+      />
+
+      {/* 9. Trusted Brand & Material Partners Marquee */}
       <PartnersSection />
 
-      {/* 8. FAQ Section */}
+      {/* 10. FAQ Section */}
       <FAQSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />

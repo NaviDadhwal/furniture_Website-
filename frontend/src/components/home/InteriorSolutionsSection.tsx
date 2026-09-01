@@ -2,13 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import {
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 
 interface InteriorSolutionsSectionProps {
   onOpenConsultation?: () => void;
@@ -265,52 +259,6 @@ export const InteriorSolutionsSection: React.FC<InteriorSolutionsSectionProps> =
               </span>
             </Link>
           ))}
-        </div>
-
-        {/* Explicit Transparency Notice: What We Specialize in vs Exclude */}
-        <div className="bg-[#181B1D] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-xl">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="space-y-3 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-[#C8DC89]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#7A9E2D]" /> Our Strict Craftsmanship Focus
-              </div>
-              
-              <h4 className="font-serif-luxury font-bold text-xl sm:text-2xl text-white">
-                100% Factory-Finished Modular Joinery & Bespoke Furniture
-              </h4>
-              
-              <p className="text-xs sm:text-sm text-neutral-300 max-w-3xl leading-relaxed">
-                To guarantee zero on-site dust, 45-day on-time delivery, and 5-year structural warranty, we specialize exclusively in factory-manufactured woodwork and custom furniture.
-              </p>
-
-              {/* What we do vs what we don't do */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs">
-                <div className="flex items-center gap-1.5 text-emerald-300">
-                  <CheckCircle2 className="w-4 h-4 text-[#7A9E2D] flex-shrink-0" />
-                  <span>Modular Kitchens & Wardrobes</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-emerald-300">
-                  <CheckCircle2 className="w-4 h-4 text-[#7A9E2D] flex-shrink-0" />
-                  <span>Custom Woodwork & Mandirs</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-rose-300 bg-rose-950/40 px-3 py-1 rounded-full border border-rose-500/30">
-                  <XCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
-                  <span>No False Ceiling, Wall Paints, or Wallpaper</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Action Button */}
-            {onOpenConsultation && (
-              <button
-                onClick={onOpenConsultation}
-                className="flex-shrink-0 px-8 py-4 rounded-full bg-[#7A9E2D] hover:bg-[#688723] text-white font-bold text-xs sm:text-sm transition-all shadow-lg active:scale-95 flex items-center gap-2 cursor-pointer border border-white/20 whitespace-nowrap"
-              >
-                <Sparkles className="w-4 h-4 text-white" />
-                <span>Get Free Design Consultation</span>
-              </button>
-            )}
-          </div>
         </div>
 
       </div>
