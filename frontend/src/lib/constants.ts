@@ -336,7 +336,7 @@ export const TESTIMONIALS: ReviewItem[] = [
     name: 'Vikram & Ananya Sharma',
     city: 'Bangalore (Prestige Golfshire)',
     property: '4 BHK Villa Interior',
-    quote: 'Spiritual Home Solutions transformed our villa into an exquisite sanctuary. Their photorealistic 3D design renders and transparent BOQ gave us complete clarity, and the handover was completed on day 43 with zero defects. Truly exceptional.',
+    quote: 'Spiritual Home Solutions transformed our villa into an exquisite sanctuary. Their Vastu-aligned space planning and itemized transparent BOQ gave us complete clarity, and the handover was completed on day 43 with zero defects. Truly exceptional.',
     rating: 5,
     image: '/images/reviews/reviewer-1.jpg',
     designer: 'Ar. Tanya Saxena',
