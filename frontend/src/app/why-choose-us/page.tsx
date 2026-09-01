@@ -247,8 +247,8 @@ export default function WhyChooseUsPage() {
             <Sparkles className="w-3.5 h-3.5 text-[#7A9E2D]" /> India's Premier Interior Atelier
           </div>
 
-          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight">
-            Why Choose <span className="green-gradient-text italic font-normal">Spiritual Home Solutions?</span>
+          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+            Why Choose <span className="text-[#C8DC89] italic font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Spiritual Home Solutions?</span>
           </h1>
 
           <p className="mt-5 text-sm sm:text-base md:text-lg text-neutral-300 max-w-3xl mx-auto leading-relaxed font-light">
@@ -350,9 +350,9 @@ export default function WhyChooseUsPage() {
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-neutral-200 text-xs font-bold uppercase tracking-wider mb-3 border border-white/10">
               <Clock className="w-3.5 h-3.5 text-[#7A9E2D]" /> 5-Step Methodology
             </div>
-            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+            <h2 className="font-serif-luxury font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
               A Thoughtful Process, <br className="hidden sm:inline" />
-              <span className="green-gradient-text italic font-normal">From Vision To Move-In</span>
+              <span className="text-[#C8DC89] italic font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">From Vision To Move-In</span>
             </h2>
             <p className="mt-3 text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto">
               Calm, predictable, and stress-free. Every stage is clearly mapped so you always know what is happening and why.

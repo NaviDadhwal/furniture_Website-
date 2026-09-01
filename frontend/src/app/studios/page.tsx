@@ -40,9 +40,9 @@ export default function StudiosPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-widest mb-4 border border-white/10">
             <MapPin className="w-3.5 h-3.5 text-[#7A9E2D]" /> Experience Centres Nationwide
           </div>
-          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
             Touch, Feel & Experience Luxury <br />
-            <span className="green-gradient-text italic font-normal">At Our Design Experience Studios</span>
+            <span className="text-[#C8DC89] italic font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">At Our Design Experience Studios</span>
           </h1>
           <p className="mt-5 text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto leading-relaxed font-light">
             Step into our architectural studios to test German Blum kitchen lift mechanisms, touch 500+ authentic veneer & quartz finishes, and explore full-scale luxury walk-in wardrobe mockups.

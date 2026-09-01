@@ -59,9 +59,9 @@ export default function GalleryPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-widest mb-4 border border-white/10">
             <ImageIcon className="w-3.5 h-3.5 text-[#7A9E2D]" /> Architectural Lookbook
           </div>
-          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
             Inspiration Gallery <br />
-            <span className="green-gradient-text italic font-normal">Real Homes Handed Over in 45 Days</span>
+            <span className="text-[#C8DC89] italic font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Real Homes Handed Over in 45 Days</span>
           </h1>
           <p className="mt-5 text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto leading-relaxed font-light">
             Browse our gallery of completed luxury residences across Bangalore, Mumbai, Pune, Delhi NCR, and Patiala. Click any project to inspect specifications, materials, and 3D architectural renders.

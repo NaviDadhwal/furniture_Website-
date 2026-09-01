@@ -95,7 +95,7 @@
 }
 
 .green-gradient-text {
-  background: linear-gradient(135deg, #23272A 0%, #5B7B22 100%);
+  background: linear-gradient(135deg, #E5F4BD 0%, #C8DC89 50%, #A3C546 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
