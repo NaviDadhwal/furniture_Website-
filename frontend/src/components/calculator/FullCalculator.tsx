@@ -34,6 +34,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { PROPERTY_TYPES, LUXURY_TIERS, CITIES } from '@/lib/constants';
+import { CityAutocompleteInput } from '@/components/ui/CityAutocompleteInput';
 import { calculateLocalEstimate, submitEstimateLead } from '@/lib/api';
 import { PropertyType, LuxuryTier, RoomArea, EstimateResult } from '@/types';
 
@@ -863,21 +864,13 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-neutral-300 uppercase mb-1">Project City</label>
-                        <div className="relative">
-                          <MapPin className="w-4 h-4 text-[#7A9E2D] absolute left-3.5 top-3.5" />
-                          <select
-                            value={city}
-                            onChange={(e) => setCity(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#141718] border border-white/15 focus:outline-none focus:ring-2 focus:ring-[#7A9E2D] text-sm text-white"
-                          >
-                            {CITIES.map((c) => (
-                              <option key={c} value={c} className="bg-[#23272A] text-white">
-                                {c}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                        <CityAutocompleteInput
+                          value={city}
+                          onChange={setCity}
+                          variant="dark"
+                          label="Project City"
+                          placeholder="Type or select city (e.g. Patiala, Bangalore)"
+                        />
                       </div>
                     </div>
 
