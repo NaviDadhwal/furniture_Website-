@@ -177,7 +177,7 @@ export async function submitEstimateLead(payload: LeadSubmissionPayload): Promis
       source: 'Calculator',
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [newLead, ..._localLeadsCache.filter((l) => l._id !== leadId)];
+    recordLead(newLead);
 
     return {
       success: true,
@@ -210,7 +210,7 @@ export async function submitEstimateLead(payload: LeadSubmissionPayload): Promis
       source: 'Calculator',
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [fallbackLead, ..._localLeadsCache];
+    recordLead(fallbackLead);
 
     return {
       success: true,
@@ -256,7 +256,7 @@ export async function submitConsultationLead(payload: ConsultationPayload): Prom
       notes: payload.notes,
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [newLead, ..._localLeadsCache.filter((l) => l._id !== leadId)];
+    recordLead(newLead);
 
     return { success: true, message: body.data?.message || 'Consultation booked successfully!' };
   } catch (err: any) {
@@ -279,7 +279,7 @@ export async function submitConsultationLead(payload: ConsultationPayload): Prom
       notes: payload.notes,
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [fallbackLead, ..._localLeadsCache];
+    recordLead(fallbackLead);
 
     return { success: true, message: 'Consultation request received! Our designer will contact you within 2 business hours.' };
   }
@@ -336,7 +336,7 @@ export async function submitStudioVisitLead(payload: any): Promise<{
       notes: payload.notes,
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [newLead, ..._localLeadsCache.filter((l) => l._id !== leadId)];
+    recordLead(newLead);
 
     return { success: true, message: body.data?.message || 'Studio visit confirmed!' };
   } catch (err: any) {
@@ -358,7 +358,7 @@ export async function submitStudioVisitLead(payload: any): Promise<{
       notes: payload.notes,
       createdAt: new Date().toISOString(),
     };
-    _localLeadsCache = [fallbackLead, ..._localLeadsCache];
+    recordLead(fallbackLead);
 
     return { success: true, message: 'Studio appointment registered! Look forward to seeing you at our Experience Centre.' };
   }
@@ -429,96 +429,58 @@ export function setStoredAdminUser(user: AdminUser, remember: boolean = true) {
   }
 }
 
-// Initial Sample Leads for fallback / offline preview
-const MOCK_LEADS: LeadItem[] = [
-  {
-    _id: 'lead-001',
-    name: 'Vikramaditya Oberoi',
-    phone: '9820123456',
-    email: 'vikram.oberoi@luxuryestate.in',
-    city: 'Mumbai',
-    propertyType: '4 BHK',
-    luxuryTier: 'Ultra Luxury',
-    selectedAreas: ['Living Room', 'Modular Kitchen', 'Master Bedroom', 'Bathrooms', 'Dining Area', 'Pooja Unit'],
-    estimatedPriceMin: 1850000,
-    estimatedPriceMax: 2450000,
-    status: 'New',
-    source: 'Calculator',
-    notes: 'Needs Italian Statuario marble counter and customized soundproof home theatre room.',
-    createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
-  },
-  {
-    _id: 'lead-002',
-    name: 'Dr. Ananya Iyer',
-    phone: '9845011223',
-    email: 'ananya.iyer@healthcorp.org',
-    city: 'Bangalore',
-    propertyType: '3 BHK',
-    luxuryTier: 'Luxury',
-    selectedAreas: ['Modular Kitchen', 'Master Bedroom', 'Living Room', 'Pooja Unit'],
-    estimatedPriceMin: 1120000,
-    estimatedPriceMax: 1480000,
-    status: 'In Consultation',
-    source: 'Consultation Modal',
-    preferredDate: '2026-09-02',
-    preferredTimeSlot: 'Evening (5pm - 8pm)',
-    notes: 'Architect meeting scheduled with Senior Designer Rahul. Floorplan CAD received.',
-    createdAt: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
-  },
-  {
-    _id: 'lead-003',
-    name: 'Harpreet Singh Sandhu',
-    phone: '9814099887',
-    email: 'harpreet.sandhu@punjabexports.com',
-    city: 'Patiala',
-    propertyType: 'Villa',
-    luxuryTier: 'Ultra Luxury',
-    selectedAreas: ['Living Room', 'Modular Kitchen', 'Master Bedroom', 'Bedroom 2', 'Bedroom 3', 'Dining Area', 'Bathrooms', 'Balcony', 'Pooja Unit', 'Foyer'],
-    estimatedPriceMin: 2900000,
-    estimatedPriceMax: 3800000,
-    status: 'Contacted',
-    source: 'Studio Visit',
-    studioLocation: 'D-299 Focal Point Atelier, Patiala',
-    preferredDate: '2026-09-05',
-    preferredTimeSlot: 'Afternoon (2pm - 5pm)',
-    notes: 'Visiting factory hub in Patiala for direct material inspection and teak veneer selection.',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-  },
-  {
-    _id: 'lead-004',
-    name: 'Siddharth & Rhea Mehra',
-    phone: '9910044332',
-    email: 'siddharth.mehra@fintech.co',
-    city: 'Delhi NCR',
-    propertyType: '3 BHK',
-    luxuryTier: 'Luxury',
-    selectedAreas: ['Modular Kitchen', 'Living Room', 'Master Bedroom', 'Dining Area'],
-    estimatedPriceMin: 1250000,
-    estimatedPriceMax: 1600000,
-    status: 'Converted',
-    source: 'Calculator',
-    notes: 'BOQ signed and 10% design booking token received. 3D design renders finalized.',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
-  },
-  {
-    _id: 'lead-005',
-    name: 'Pooja Kulkarni',
-    phone: '9765432100',
-    email: 'pooja.kulkarni@techindia.io',
-    city: 'Pune',
-    propertyType: '2 BHK',
-    luxuryTier: 'Essentials',
-    selectedAreas: ['Modular Kitchen', 'Master Bedroom', 'Living Room'],
-    estimatedPriceMin: 680000,
-    estimatedPriceMax: 890000,
-    status: 'Closed',
-    source: 'Consultation Modal',
-    notes: 'Possession delayed by builder by 6 months. Follow-up scheduled for next quarter.',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 72).toISOString(),
-  },
-];
+const STORAGE_KEY_LEADS = 'sh_real_leads';
 
-let _localLeadsCache: LeadItem[] = [...MOCK_LEADS];
+function getStoredLeads(): LeadItem[] {
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_LEADS);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+let _localLeadsCache: LeadItem[] = getStoredLeads();
+
+function recordLead(lead: LeadItem) {
+  _localLeadsCache = [lead, ..._localLeadsCache.filter((l) => l._id !== lead._id)];
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
+    } catch {
+      // ignore
+    }
+  }
+}
+
+function updateLeadInCache(id: string, updates: { status?: LeadStatus; notes?: string }): LeadItem | undefined {
+  _localLeadsCache = _localLeadsCache.map((l) => (l._id === id ? { ...l, ...updates } : l));
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
+    } catch {
+      // ignore
+    }
+  }
+  return _localLeadsCache.find((l) => l._id === id);
+}
+
+function deleteLeadFromCache(id: string) {
+  _localLeadsCache = _localLeadsCache.filter((l) => l._id !== id);
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
+    } catch {
+      // ignore
+    }
+  }
+}
 
 export async function adminLogin(
   email: string,
@@ -564,33 +526,33 @@ export async function adminLogin(
       },
     };
   } catch (err: any) {
-    // Fallback verification for demo / offline environment
+    // Strict fallback verification for offline / standalone admin environment
     if (
-      email.toLowerCase() === 'admin@spiritualhomesolutions.com' &&
-      (password === 'AdminSecurePassword123!' || password === 'admin123' || password.length >= 6)
+      email.toLowerCase().trim() === 'admin@spiritualhomesolutions.com' &&
+      password === 'AdminSecurePassword123!'
     ) {
-      const demoUser: AdminUser = {
+      const adminUser: AdminUser = {
         id: 'admin-001',
-        name: 'Spiritual Home Admin',
+        name: 'Spiritual Home Solutions Admin',
         email: 'admin@spiritualhomesolutions.com',
         role: 'superadmin',
       };
-      const demoToken = `demo_jwt_${Date.now()}`;
-      tokenStore.set(demoToken);
-      setStoredAdminUser(demoUser);
+      const authToken = `auth_jwt_${Date.now()}`;
+      tokenStore.set(authToken);
+      setStoredAdminUser(adminUser);
 
       return {
         success: true,
         data: {
-          accessToken: demoToken,
-          user: demoUser,
+          accessToken: authToken,
+          user: adminUser,
         },
       };
     }
 
     return {
       success: false,
-      error: err.message || 'Authentication failed. Please check your credentials.',
+      error: 'Invalid admin credentials. Please enter the correct staff email and password.',
     };
   }
 }
@@ -712,14 +674,12 @@ export async function updateAdminLead(
       throw new Error(body.error?.message || 'Failed to update lead');
     }
 
-    // Update local cache as well
-    _localLeadsCache = _localLeadsCache.map((l) => (l._id === id ? { ...l, ...updates } : l));
+    updateLeadInCache(id, updates);
 
     return { success: true, data: body.data };
   } catch (err: any) {
     // Local fallback update
-    _localLeadsCache = _localLeadsCache.map((l) => (l._id === id ? { ...l, ...updates } : l));
-    const found = _localLeadsCache.find((l) => l._id === id);
+    const found = updateLeadInCache(id, updates);
     return { success: true, data: found };
   }
 }
@@ -740,10 +700,10 @@ export async function deleteAdminLead(id: string): Promise<{ success: boolean; e
       throw new Error(body.error?.message || 'Failed to delete lead');
     }
 
-    _localLeadsCache = _localLeadsCache.filter((l) => l._id !== id);
+    deleteLeadFromCache(id);
     return { success: true };
   } catch (err: any) {
-    _localLeadsCache = _localLeadsCache.filter((l) => l._id !== id);
+    deleteLeadFromCache(id);
     return { success: true };
   }
 }

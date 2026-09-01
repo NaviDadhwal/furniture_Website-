@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Lock, Mail, Eye, EyeOff, ShieldCheck, ArrowRight, Loader2, KeyRound } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, ShieldCheck, ArrowRight, Loader2 } from 'lucide-react';
 import { adminLogin } from '@/lib/api';
 import { AdminUser } from '@/types';
 
@@ -42,12 +42,6 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleFillDemo = () => {
-    setEmail('admin@spiritualhomesolutions.com');
-    setPassword('AdminSecurePassword123!');
-    setErrorMsg('');
   };
 
   return (
@@ -157,15 +151,6 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({ onLoginSuccess }
                 />
                 <span>Remember session</span>
               </label>
-
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="text-[#7A9E2D] hover:text-[#C8DC89] underline text-[11px] flex items-center gap-1 cursor-pointer"
-              >
-                <KeyRound className="w-3 h-3" />
-                <span>Fill Default Credentials</span>
-              </button>
             </div>
 
             {/* Submit Button */}
