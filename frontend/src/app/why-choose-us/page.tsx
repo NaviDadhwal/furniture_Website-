@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingCTA } from '@/components/layout/FloatingCTA';
 import { ConsultationModal } from '@/components/modals/ConsultationModal';
+import { InteriorSolutionsSection } from '@/components/home/InteriorSolutionsSection';
 import {
   Sparkles,
   ShieldCheck,
@@ -118,11 +119,11 @@ const PROCESS_STEPS = [
     step: '04',
     stepTitle: 'Step 4',
     title: 'Seamless On-Site Execution & Preparation',
-    tagline: 'Civil Work, Electrical & Site Prep (If Needed)',
-    desc: 'If your project requires site preparation, our experienced team executes all necessary civil work, electrical points, plumbing lines, and false ceilings seamlessly with minimal disruption.',
+    tagline: 'Site Prep, Electrical & Plumbing Lines (If Needed)',
+    desc: 'If your project requires site preparation, our experienced team checks all electrical points, plumbing lines, and surface alignment seamlessly with minimal disruption.',
     deliverables: [
       'Site preparation, leveling & surface readiness',
-      'Electrical points, plumbing & false ceiling execution (if needed)',
+      'Electrical points, plumbing & appliance hookup prep (if needed)',
       'Dedicated site supervisor ensuring smooth progress',
     ],
     image: 'https://i.pinimg.com/1200x/02/40/20/02402017923713b58a9130f19305caf9.jpg',
@@ -273,6 +274,11 @@ export default function WhyChooseUsPage() {
           </div>
         </div>
       </section>
+
+      {/* End-to-End Interior Solutions Grid */}
+      <InteriorSolutionsSection
+        onOpenConsultation={() => setConsultationOpen(true)}
+      />
 
       {/* 2. A LEGACY OF THOUGHTFULLY DESIGNED HOMES (THE 6 TRUST PILLARS) */}
       <section className="py-16 sm:py-24 bg-[#FAFAF8] border-b border-neutral-200">

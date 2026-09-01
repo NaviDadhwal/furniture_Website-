@@ -51,7 +51,7 @@ export function calculateLocalEstimate(
     },
     'Living Room': {
       weight: 1.25,
-      inclusions: 'Floating TV entertainment console, acoustic louvers, false ceiling with ambient LED cove, foyer partition',
+      inclusions: 'Floating TV entertainment console, acoustic louvers, custom wall panelling, bespoke cabinetry & foyer partition',
     },
     'Bedroom 2': {
       weight: 1.0,

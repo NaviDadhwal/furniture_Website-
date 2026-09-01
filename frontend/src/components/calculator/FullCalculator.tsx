@@ -56,7 +56,7 @@ const ROOM_ITEMS: { id: RoomArea; label: string; iconName: string; category: str
     label: 'Living Room',
     iconName: 'Armchair',
     category: 'Common Areas',
-    desc: 'Designer TV console, acoustic louvers, false ceiling with LED cove & foyer screen',
+    desc: 'Designer TV console, acoustic louvers, custom wall panelling & foyer screen',
     standardSize: '16x14 ft space',
   },
   {

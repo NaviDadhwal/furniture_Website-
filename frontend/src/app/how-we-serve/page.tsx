@@ -56,7 +56,7 @@ const DETAILED_STEPS = [
     deliverables: [
       'Laser-aligned modular installation',
       'Daily site manager photo logs',
-      'False ceiling & smart lighting wiring',
+      'Cabinetry lighting channels & hardware fitting',
     ],
     timeframe: 'Day 31 to 44',
     icon: Hammer,

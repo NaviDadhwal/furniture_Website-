@@ -48,7 +48,7 @@ const DETAILED_SCHEDULE = [
     tasks: [
       'Safe delivery of pre-drilled flatpack modules',
       'Laser-aligned modular assembly on site',
-      'False ceiling, magnetic lighting & granite fitting',
+      'Hardware fitting, countertop & panel alignment',
     ],
     gate: 'Deliverable: Daily Site Manager Progress Log',
   },

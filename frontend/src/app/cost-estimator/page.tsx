@@ -38,11 +38,11 @@ const TIER_COMPARISONS = [
     bespoke: 'Imported Italian Statuario Sintered Stone',
   },
   {
-    feature: 'False Ceiling & Lighting',
-    essential: 'Basic Gypsum Perimeter',
-    premium: 'Saint-Gobain with Cove Lighting',
-    luxury: 'Magnetic Slim Track & Accent Spotlights',
-    bespoke: 'Smart DALI Dimmable Architectural Lighting',
+    feature: 'Wall Panelling & Millwork',
+    essential: 'Matte Laminate Panelling',
+    premium: 'Fluted Charcoal / Teak Louvers',
+    luxury: 'Acoustic Slats & Backlit Mirror Panelling',
+    bespoke: 'Bookmatched Italian Veneer & Brass Inlays',
   },
   {
     feature: 'Warranty & Handover',

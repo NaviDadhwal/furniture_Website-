@@ -20,7 +20,7 @@ export const PROPERTY_TYPES: { id: PropertyType; label: string; desc: string; ba
 ];
 
 export const ROOM_AREAS: { id: RoomArea; label: string; icon: string; desc: string }[] = [
-  { id: 'Living Room', label: 'Living Room', icon: 'Armchair', desc: 'TV unit, sofa wall, false ceiling & accent lighting' },
+  { id: 'Living Room', label: 'Living Room', icon: 'Armchair', desc: 'TV unit, sofa wall panelling, bespoke cabinetry & custom furniture' },
   { id: 'Modular Kitchen', label: 'Modular Kitchen', icon: 'Utensils', desc: 'Acrylic/PU finish, tandem boxes, soft-close hardware' },
   { id: 'Master Bedroom', label: 'Master Bedroom', icon: 'BedDouble', desc: 'Floor-to-ceiling wardrobe, bed back paneling & vanity' },
   { id: 'Bedroom 2', label: 'Guest / Bed 2', icon: 'Bed', desc: 'Sliding wardrobe, study ledge & storage' },
@@ -43,7 +43,7 @@ export const LUXURY_TIERS = [
       'Commercial MR-grade plywood with 1mm laminate',
       'Hettich / Hafele basic soft-close channels',
       'Matte / Textured laminate finishes',
-      'Standard ambient LED false ceiling',
+      'Custom wall panelling & storage cabinetry',
       '5-Year Material Warranty'
     ]
   },
@@ -158,7 +158,7 @@ export const MILESTONE_ROADMAP = [
     percentage: '40%',
     title: 'Dispatch & On-Site Assembly',
     desc: 'All factory-finished modules arrive on site. Skilled master technicians assemble without dust or odor.',
-    deliverable: 'Modular Fitting & False Ceilings'
+    deliverable: 'Modular Fitting & Joinery Assembly'
   },
   {
     percentage: '100%',
@@ -215,13 +215,13 @@ export const END_TO_END_SOLUTIONS = [
     features: ['Vastu Compliant Orientations', 'Intricate Laser Carved Jali', 'Concealed Diya Drawers']
   },
   {
-    id: 'ceilings-lighting',
-    title: 'False Ceiling & Architectural Light',
-    tagline: 'Ambiance, Depth & Mood Creation',
-    desc: 'Cove lighting, magnetic track spots, seamless gypsum ceilings, and wooden rafter ceiling highlights.',
+    id: 'foyer-crockery',
+    title: 'Crockery, Bar & Foyer Consoles',
+    tagline: 'Refined Joinery & Entry Statements',
+    desc: 'Fluted glass crockery displays, bespoke bar units, shoe consoles, and architectural partition screens.',
     image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-    count: '1,200+ Lit',
-    features: ['Warm-Dim Smart Controls', 'Zero-Crack Gyproc Gypsum', 'Architectural Magnetic Tracks']
+    count: '750+ Crafted',
+    features: ['Sensor LED Glass Cabinets', 'Anti-dust Shoe Storage', 'Custom Teak & PU Finishes']
   }
 ];
 

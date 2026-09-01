@@ -8,6 +8,7 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { BrandIntroSection } from '@/components/home/BrandIntroSection';
 import { MarqueeSection } from '@/components/home/MarqueeSection';
 import { OfferingsSection } from '@/components/home/OfferingsSection';
+import { InteriorSolutionsSection } from '@/components/home/InteriorSolutionsSection';
 import { CalculatorSection } from '@/components/home/CalculatorSection';
 import { HowWeServeSection } from '@/components/home/HowWeServeSection';
 import { ReviewsSection } from '@/components/home/ReviewsSection';
@@ -38,7 +39,12 @@ export default function HomePage() {
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 3. Core Product Offerings (Livspace) */}
+      {/* 3. End-to-End Interior & Modular Woodwork Solutions */}
+      <InteriorSolutionsSection
+        onOpenConsultation={() => setConsultationOpen(true)}
+      />
+
+      {/* 4. Core Product Offerings Showcase */}
       <OfferingsSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
