@@ -674,7 +674,7 @@ export const FullCalculator: React.FC<FullCalculatorProps> = ({
                       Ready to Bring This Design to Life?
                     </h4>
                     <p className="text-xs text-[#5A625C] leading-relaxed mb-6">
-                      Schedule a complimentary 1-on-1 session with our senior architect for personalized 3D VR renders and site measurements.
+                      Schedule a complimentary 1-on-1 session with our senior architect for personalized 3D design renders and site measurements.
                     </p>
                   </div>
 

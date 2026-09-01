@@ -56,7 +56,7 @@ export default function StudiosPage() {
               <Coffee className="w-3.5 h-3.5 text-[#7A9E2D]" /> Artisanal Coffee Bar & Lounge
             </span>
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#7A9E2D]" /> 3D VR Simulation Lounge
+              <Sparkles className="w-3.5 h-3.5 text-[#7A9E2D]" /> 3D Design Simulation Lounge
             </span>
           </div>
         </div>

@@ -14,7 +14,7 @@ const DETAILED_SCHEDULE = [
     payment: '5% Initial Booking Amount',
     tasks: [
       'Comprehensive laser site measurement audit',
-      'Architectural 3D VR model and room zoning',
+      'Architectural 3D design model and room zoning',
       'Initial material moodboards and color scheme',
     ],
     gate: 'Deliverable: 3D Layout Review Session',

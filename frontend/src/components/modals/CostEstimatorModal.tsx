@@ -203,7 +203,7 @@ export const CostEstimatorModal: React.FC<CostEstimatorModalProps> = ({
                   {result.formattedMin} – {result.formattedMax}
                 </div>
                 <div className="text-xs text-[#5A625C] mt-3 flex items-center justify-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#7A9E2D]" /> Inclusive of 3D VR, Materials, German Hardware & 45-Day Handover
+                  <ShieldCheck className="w-4 h-4 text-[#7A9E2D]" /> Inclusive of 3D Designs, Materials, German Hardware & 45-Day Handover
                 </div>
               </div>
 

@@ -286,7 +286,7 @@ export const RoomTransformationSection: React.FC<RoomTransformationSectionProps>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-bold text-white">Love this transformation?</div>
-                <div className="text-[11px] text-white/70">Get 3D VR simulation for your floor plan.</div>
+                <div className="text-[11px] text-white/70">Get 3D design simulation for your floor plan.</div>
               </div>
               <button
                 onClick={onOpenConsultation}

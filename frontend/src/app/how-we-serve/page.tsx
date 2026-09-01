@@ -11,12 +11,12 @@ import { Compass, Sparkles, CheckCircle2, ShieldCheck, Clock, Users, Award, Hamm
 const DETAILED_STEPS = [
   {
     step: '01',
-    title: 'Consultation & 3D VR Discovery',
+    title: 'Consultation & 3D Design Discovery',
     tagline: 'Step 1 • Design Phase',
-    desc: 'We start with precision laser measurements of your site. Our senior architect collaborates with your family to understand your daily routines, storage needs, and aesthetic inclinations before rendering photorealistic 3D VR simulations.',
+    desc: 'We start with precision laser measurements of your site. Our senior architect collaborates with your family to understand your daily routines, storage needs, and aesthetic inclinations before rendering photorealistic 3D design simulations.',
     deliverables: [
       'Site laser millimeter measurement audit',
-      'Life-size 3D VR floorplan walkthrough',
+      'Detailed 3D floorplan & spatial layout preview',
       'Curated moodboard & color palettes',
     ],
     timeframe: 'Day 1 to 7',
@@ -94,7 +94,7 @@ const COMPARISON_POINTS = [
   },
   {
     parameter: 'Design Experience',
-    spiritualHome: 'Photorealistic 3D VR simulation before a single rupee is spent.',
+    spiritualHome: 'Photorealistic 3D design simulation before a single rupee is spent.',
     localCarpenter: 'Rough hand sketches with no way to visualize final lighting & textures.',
   },
   {

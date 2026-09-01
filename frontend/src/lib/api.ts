@@ -497,7 +497,7 @@ const MOCK_LEADS: LeadItem[] = [
     estimatedPriceMax: 1600000,
     status: 'Converted',
     source: 'Calculator',
-    notes: 'BOQ signed and 10% design booking token received. 3D VR renders finalized.',
+    notes: 'BOQ signed and 10% design booking token received. 3D design renders finalized.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
   },
   {

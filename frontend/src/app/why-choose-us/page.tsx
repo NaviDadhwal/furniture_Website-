@@ -182,7 +182,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Design & Visual Realism',
-    spiritualHome: 'Photorealistic 3D VR walkthroughs with senior architect guidance',
+    spiritualHome: 'Photorealistic 3D design renders & spatial previews with senior architect guidance',
     localCarpenters: 'Rough 2D hand sketches with zero material preview clarity',
     standardBrands: 'Basic templated 3D catalog renders with rigid modular sizes',
   },

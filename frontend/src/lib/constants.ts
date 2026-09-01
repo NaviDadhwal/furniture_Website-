@@ -114,10 +114,10 @@ export const HOW_WE_SERVE_STEPS = [
   },
   {
     step: '03',
-    title: 'Personalized 3D VR Renders',
-    desc: 'Walk through your future home in photorealistic 3D VR before spending a single rupee on manufacturing. Infinite revisions until you love it.',
+    title: 'Photorealistic 3D Design Renders',
+    desc: 'Visualize your future home in photorealistic 3D designs before spending a single rupee on manufacturing. Infinite revisions until you love it.',
     icon: 'Layers',
-    badge: '3D Simulation'
+    badge: '3D Design'
   },
   {
     step: '04',
@@ -336,9 +336,9 @@ export const TESTIMONIALS: ReviewItem[] = [
     name: 'Vikram & Ananya Sharma',
     city: 'Bangalore (Prestige Golfshire)',
     property: '4 BHK Villa Interior',
-    quote: 'Spiritual Home Solutions made our villa feel like a 5-star sanctuary. Their 3D VR walkthrough gave us 100% confidence, and the handover was completed on day 43 with zero defects. Truly exceptional.',
+    quote: 'Spiritual Home Solutions transformed our villa into an exquisite sanctuary. Their photorealistic 3D design renders and transparent BOQ gave us complete clarity, and the handover was completed on day 43 with zero defects. Truly exceptional.',
     rating: 5,
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
     designer: 'Ar. Tanya Saxena',
     verified: true
   },
@@ -347,9 +347,9 @@ export const TESTIMONIALS: ReviewItem[] = [
     name: 'Rajesh & Meera Kulkarni',
     city: 'Mumbai (Lodha World One)',
     property: '3 BHK Sea-View Apartment',
-    quote: 'The German hardware and marine ply quality is top tier. Our modular kitchen and fluted TV wall look straight out of Architectural Digest. The transparent milestone payment system gave us complete peace of mind.',
+    quote: 'The German hardware and marine ply craftsmanship is unmatched. Our modular kitchen and fluted TV unit look straight out of an architectural journal. The fixed milestone pricing gave us complete peace of mind.',
     rating: 5,
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=400&q=80',
     designer: 'Rahul Deshmukh',
     verified: true
   },
@@ -358,9 +358,9 @@ export const TESTIMONIALS: ReviewItem[] = [
     name: 'Dr. Siddharth & Pooja Mehta',
     city: 'Pune (Koregaon Park)',
     property: '3 BHK Full Home Renovation',
-    quote: 'From the initial studio visit in Pune to the final deep cleaning, the execution was flawless. No noisy dust on-site because everything came factory finished. Highly recommend their Ultra Luxury package!',
+    quote: 'From the initial material selection to the final deep cleaning and pooja room setup, everything was seamless. Zero on-site cutting dust because all modules were factory finished. Highly recommend their bespoke craftsmanship!',
     rating: 5,
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
     designer: 'Sneha Patel',
     verified: true
   }
