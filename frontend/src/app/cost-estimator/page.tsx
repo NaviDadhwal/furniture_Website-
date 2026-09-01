@@ -68,26 +68,26 @@ export default function CostEstimatorPage() {
         <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#C8DC89]/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-widest mb-4 border border-white/10">
-            <Calculator className="w-3.5 h-3.5 text-[#7A9E2D]" /> Transparent Price Intelligence
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-bold uppercase tracking-widest mb-4 border border-white/15 shadow-sm">
+            <Calculator className="w-3.5 h-3.5 text-[#C8DC89]" /> Transparent Price Intelligence
           </div>
-          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="font-serif-luxury font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl mx-auto leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
             Instant Interior Cost Estimator <br />
-            <span className="green-gradient-text italic font-normal">Accurate Itemized BOQ in 60 Seconds</span>
+            <span className="text-[#C8DC89] italic font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Accurate Itemized BOQ in 60 Seconds</span>
           </h1>
-          <p className="mt-5 text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="mt-5 text-sm sm:text-base text-neutral-200 max-w-2xl mx-auto leading-relaxed font-light drop-shadow-sm">
             Configure your property size, pick specific rooms, choose luxury material tiers, and get an instantaneous itemized price forecast backed by our zero-hidden-costs guarantee.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-6 text-xs text-neutral-300 flex-wrap">
-            <span className="flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#7A9E2D]" /> 100% Fixed Price Assurance
+          <div className="mt-8 flex items-center justify-center gap-3 sm:gap-6 text-xs text-white/90 flex-wrap">
+            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-xs">
+              <Lock className="w-3.5 h-3.5 text-[#C8DC89]" /> 100% Fixed Price Assurance
             </span>
-            <span className="flex items-center gap-1.5">
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#7A9E2D]" /> Itemized Material Breakdown
+            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-xs">
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#C8DC89]" /> Itemized Material Breakdown
             </span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#7A9E2D]" /> No Hidden Contractor Surcharges
+            <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C8DC89]" /> No Hidden Contractor Surcharges
             </span>
           </div>
         </div>
