@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingCTA } from '@/components/layout/FloatingCTA';
 import { HeroSection } from '@/components/home/HeroSection';
+import { BrandIntroSection } from '@/components/home/BrandIntroSection';
 import { MarqueeSection } from '@/components/home/MarqueeSection';
 import { OfferingsSection } from '@/components/home/OfferingsSection';
 import { CalculatorSection } from '@/components/home/CalculatorSection';
@@ -27,12 +28,17 @@ export default function HomePage() {
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 1. Hero Banner with Video & Action CTAs */}
+      {/* 1. Full Screen Cinematic Hero Banner with Video & Action CTAs */}
       <HeroSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />
 
-      {/* 2. Core Product Offerings (Livspace) */}
+      {/* 2. Spiritual Home Solutions Brand Story & Core Pillars Intro */}
+      <BrandIntroSection
+        onOpenConsultation={() => setConsultationOpen(true)}
+      />
+
+      {/* 3. Core Product Offerings (Livspace) */}
       <OfferingsSection
         onOpenConsultation={() => setConsultationOpen(true)}
       />

@@ -5,13 +5,12 @@ import Link from 'next/link';
 import {
   Sparkles,
   Calculator,
-  ShieldCheck,
   ArrowRight,
-  Star,
   Volume2,
   VolumeX,
   Play,
   Pause,
+  ChevronDown,
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -94,8 +93,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
     setIsMuted(!isMuted);
   };
 
+  const scrollToBrandIntro = () => {
+    const el = document.getElementById('brand-intro');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative flex flex-col items-center justify-start pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12 lg:pb-16 overflow-hidden bg-[#1E1815]">
+    <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#141210]">
       {/* Background Video with Instant Streaming & Autoplay */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         <video
@@ -106,120 +112,97 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
           playsInline
           preload="auto"
           poster="/hero-poster.jpg"
-          className="w-full h-full object-cover scale-105 transition-transform duration-1000"
+          className="w-full h-full object-cover scale-100 transition-transform duration-1000"
         >
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
           <img
             src="/hero-bg.png"
-            alt="Luxury Interior Background"
+            alt="Spiritual Home Solutions Sanctuary Background"
             className="w-full h-full object-cover"
           />
         </video>
       </div>
 
-      {/* Ultra-Light Ambient Overlay for Maximum Video Brightness & Quality */}
-      <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#181B1D]/90 via-transparent to-black/30 pointer-events-none" />
+      {/* Cinematic Ultra-Clean Ambient Overlays for Crystal Contrast */}
+      <div className="absolute inset-0 bg-black/25 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/70 pointer-events-none" />
 
-      {/* Content Container */}
-      <div className="relative w-full max-w-[96vw] xl:max-w-[94vw] mx-auto px-3 sm:px-8 lg:px-10 text-center text-white z-10 flex flex-col items-center">
-        {/* Floating Top Badge */}
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/90 text-[10px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3.5 lg:mb-4 animate-float shadow-lg">
-          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C8DC89]" />
-          <span>Bespoke Luxury Interiors & Modular Craftsmanship</span>
+      {/* Top Spacer for Floating Navbar */}
+      <div className="w-full pt-28 sm:pt-32" />
+
+      {/* Minimalist Hero Content - Very Little Text for Maximum Visual Impact */}
+      <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white z-10 flex flex-col items-center my-auto py-6">
+        {/* Subtle Brand Tag Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white/95 text-xs font-semibold tracking-widest uppercase mb-4 shadow-xl">
+          <Sparkles className="w-3.5 h-3.5 text-[#C8DC89]" />
+          <span>Spiritual Home Solutions</span>
         </div>
 
-        {/* Hero Title */}
-        <h1 className="font-serif-luxury font-bold text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.14] sm:leading-[1.12] tracking-tight max-w-5xl mx-auto text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+        {/* Crisp, Focused Headline */}
+        <h1 className="font-serif-luxury font-bold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.12] tracking-tight max-w-4xl mx-auto text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
           Crafting <span className="italic font-normal text-white/95">Sacred Sanctuaries</span> & Timeless Homes
         </h1>
 
-        {/* Hero Subtitle */}
-        <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base lg:text-lg text-white/85 max-w-2xl lg:max-w-3xl mx-auto leading-relaxed font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-          Where timeless modern aesthetics meet sacred harmonious architecture. Experience precision modular engineering, 45-day guaranteed handover, and a 10-year warranty.
+        {/* Minimal Short Subline */}
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-white/90 max-w-xl mx-auto font-light leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          Harmonious architecture, precision modular engineering, and bespoke luxury interiors.
         </p>
 
-        {/* Dual Primary Action Buttons */}
-        <div className="mt-4 sm:mt-6 lg:mt-7 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md mx-auto">
-          <Link
-            href="/cost-estimator"
-            className="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#7A9E2D] text-white hover:bg-[#688723] font-bold text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2 group cursor-pointer border border-white/20"
-          >
-            <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-            <span>Calculate Interior Cost</span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-
+        {/* Minimal Action CTAs */}
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md mx-auto">
           <button
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md font-semibold text-xs sm:text-sm transition-all border border-white/30 hover:border-white/60 active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#7A9E2D] hover:bg-[#688723] text-white font-semibold text-sm transition-all shadow-xl hover:shadow-2xl active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-white/20"
           >
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+            <Sparkles className="w-4 h-4 text-white" />
             <span>Book Free Consultation</span>
           </button>
-        </div>
 
-        {/* Bottom Trust Badges Strip */}
-        <div className="mt-5 sm:mt-7 lg:mt-8 pt-3 sm:pt-4 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3.5 max-w-5xl mx-auto w-full text-left">
-          <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-md">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/15 text-white flex items-center justify-center flex-shrink-0 font-bold text-[10px] sm:text-xs shadow-inner">
-              45D
-            </div>
-            <div>
-              <div className="text-[10px] sm:text-xs font-bold text-white">45-Day Handover</div>
-              <div className="text-[8.5px] sm:text-[10px] text-white/70">Move-in guarantee</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-md">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/15 text-white flex items-center justify-center flex-shrink-0 shadow-inner">
-              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-            </div>
-            <div>
-              <div className="text-[10px] sm:text-xs font-bold text-white">10-Year Warranty</div>
-              <div className="text-[8.5px] sm:text-[10px] text-white/70">100% Protection</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-md">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/15 text-white flex items-center justify-center flex-shrink-0 shadow-inner">
-              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#F59E0B] text-[#F59E0B]" />
-            </div>
-            <div>
-              <div className="text-[10px] sm:text-xs font-bold text-white">4.9 / 5 Rating</div>
-              <div className="text-[8.5px] sm:text-[10px] text-white/70">2,000+ Families</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-md">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/15 text-white flex items-center justify-center flex-shrink-0 font-bold text-[10px] sm:text-xs shadow-inner">
-              0%
-            </div>
-            <div>
-              <div className="text-[10px] sm:text-xs font-bold text-white">Zero Hidden Costs</div>
-              <div className="text-[8.5px] sm:text-[10px] text-white/70">Transparent BOQ</div>
-            </div>
-          </div>
+          <Link
+            href="/cost-estimator"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md font-semibold text-sm transition-all border border-white/30 hover:border-white/60 active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+          >
+            <Calculator className="w-4 h-4 text-white" />
+            <span>Calculate Cost</span>
+            <ArrowRight className="w-4 h-4 text-white/80" />
+          </Link>
         </div>
       </div>
 
-      {/* Media Controls (Bottom Right: Play/Pause & Mute/Unmute) */}
-      <div className="absolute bottom-6 right-6 z-20 flex items-center gap-2">
+      {/* Bottom Scroll Prompt & Media Controls */}
+      <div className="relative z-10 w-full px-6 sm:px-10 pb-6 flex items-center justify-between">
+        <div className="hidden sm:block w-24" />
+
+        {/* Central Scroll Down Prompt */}
         <button
-          onClick={togglePlay}
-          aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-          className="p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white/80 hover:text-white backdrop-blur-md border border-white/15 transition-all text-xs flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+          onClick={scrollToBrandIntro}
+          className="mx-auto flex flex-col items-center gap-1.5 text-white/80 hover:text-white transition-colors cursor-pointer group"
+          aria-label="Scroll to discover brand story"
         >
-          {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 text-white" />}
+          <span className="text-[11px] font-medium tracking-widest uppercase text-white/70 group-hover:text-white transition-colors">
+            Discover Our Story
+          </span>
+          <ChevronDown className="w-4 h-4 animate-bounce text-white/90" />
         </button>
 
-        <button
-          onClick={toggleAudio}
-          aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
-          className="p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white/80 hover:text-white backdrop-blur-md border border-white/15 transition-all text-xs flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-        >
-          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-white" />}
-        </button>
+        {/* Media Controls (Bottom Right: Play/Pause & Mute/Unmute) */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
+            className="p-2.5 rounded-full bg-black/50 hover:bg-black/80 text-white/80 hover:text-white backdrop-blur-md border border-white/15 transition-all text-xs flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+          >
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 text-white" />}
+          </button>
+
+          <button
+            onClick={toggleAudio}
+            aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
+            className="p-2.5 rounded-full bg-black/50 hover:bg-black/80 text-white/80 hover:text-white backdrop-blur-md border border-white/15 transition-all text-xs flex items-center justify-center cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+          >
+            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-white" />}
+          </button>
+        </div>
       </div>
     </section>
   );
