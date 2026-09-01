@@ -48,8 +48,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenStudio
           Direct Factory Precision • 100% Transparent BOQ
         </span>
         <span className="hidden lg:inline text-white/30">•</span>
-        <a href="tel:18004199999" className="hidden lg:inline-flex items-center gap-1 text-neutral-300 hover:text-[#7A9E2D] transition-colors">
-          <PhoneCall className="w-3 h-3 text-[#7A9E2D]" /> 1800-419-9999 (Toll Free)
+        <a href="tel:+918988094445" className="hidden lg:inline-flex items-center gap-1 text-neutral-300 hover:text-[#7A9E2D] transition-colors">
+          <PhoneCall className="w-3 h-3 text-[#7A9E2D]" /> +91 89880 94445
         </a>
       </div>
 

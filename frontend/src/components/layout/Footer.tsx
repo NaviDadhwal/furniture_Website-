@@ -109,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenConsultation, onOpenStudio
             <div className="mt-4 pt-4 border-t border-white/10 text-xs text-white/70 space-y-1.5">
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#C8DC89] flex-shrink-0" /> 
-                <a href="tel:18004199999" className="hover:text-white">1800-419-9999</a> / <a href="tel:+911752994445" className="hover:text-white">+91 175 299 4445</a>
+                <a href="tel:+918988094445" className="hover:text-white">+91 89880 94445</a> / <a href="tel:+911752994445" className="hover:text-white">+91 175 299 4445</a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#C8DC89] flex-shrink-0" /> 

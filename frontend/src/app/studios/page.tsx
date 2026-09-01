@@ -83,7 +83,7 @@ export default function StudiosPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#7A9E2D] flex-shrink-0" />
-                  <strong>Direct Phone:</strong> +91 175 299 4445 / 1800-419-9999
+                  <strong>Direct Phone:</strong> +91 89880 94445 / +91 175 299 4445
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#7A9E2D] flex-shrink-0" />

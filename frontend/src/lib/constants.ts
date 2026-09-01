@@ -370,7 +370,7 @@ export const COMPANY_DETAILS = {
   name: 'Spiritual Home Solutions',
   tagline: 'Bespoke Luxury Interiors & Custom Furniture',
   email: 'Spiritualhomesolutions4445@gmail.com',
-  phone: '1800-419-9999',
+  phone: '+91 89880 94445',
   address: 'D-299 Focal Point Patiala-147001, Punjab',
   socials: {
     instagram: 'https://www.instagram.com/spiritualhomesolutions4445/',

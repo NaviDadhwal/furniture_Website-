@@ -64,11 +64,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenConsultation }) =>
                 </button>
 
                 <a
-                  href="tel:18004199999"
+                  href="tel:+918988094445"
                   className="w-full px-5 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#181B1D] font-semibold text-xs border border-neutral-200 transition-all flex items-center justify-center gap-2"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#5A625C]" />
-                  <span>Call Toll-Free: 1800-419-9999</span>
+                  <span>Call Direct: +91 89880 94445</span>
                 </a>
               </div>
             </div>

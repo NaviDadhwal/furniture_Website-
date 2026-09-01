@@ -81,11 +81,11 @@ export const CategoryFaqSection: React.FC<CategoryFaqSectionProps> = ({
 
           <div className="flex items-center gap-3">
             <a
-              href="tel:18004199999"
+              href="tel:+918988094445"
               className="px-5 py-2.5 rounded-full bg-white text-[#181B1D] border border-neutral-200 text-xs font-bold hover:bg-neutral-100 transition-all flex items-center gap-1.5 shadow-2xs"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#5A625C]" />
-              <span>1800-419-9999</span>
+              <span>+91 89880 94445</span>
             </a>
 
             <button
