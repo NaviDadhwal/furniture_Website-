@@ -161,24 +161,6 @@ export async function submitEstimateLead(payload: LeadSubmissionPayload): Promis
       },
     };
 
-    // Keep lead in cache for immediate display
-    const newLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: payload.propertyType,
-      luxuryTier: payload.luxuryTier,
-      selectedAreas: payload.selectedAreas,
-      estimatedPriceMin: minEst,
-      estimatedPriceMax: maxEst,
-      status: 'New',
-      source: 'Calculator',
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(newLead);
-
     return {
       success: true,
       data: {
@@ -194,23 +176,6 @@ export async function submitEstimateLead(payload: LeadSubmissionPayload): Promis
       payload.luxuryTier
     );
     const leadId = `lead-${Date.now()}`;
-
-    const fallbackLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: payload.propertyType,
-      luxuryTier: payload.luxuryTier,
-      selectedAreas: payload.selectedAreas,
-      estimatedPriceMin: fallbackEstimate.minEstimate,
-      estimatedPriceMax: fallbackEstimate.maxEstimate,
-      status: 'New',
-      source: 'Calculator',
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(fallbackLead);
 
     return {
       success: true,
@@ -238,49 +203,9 @@ export async function submitConsultationLead(payload: ConsultationPayload): Prom
       throw new Error(body.error?.message || 'Consultation booking failed');
     }
 
-    const leadId = body.data?.leadId || `lead-${Date.now()}`;
-    const newLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: payload.propertyType || '2 BHK',
-      luxuryTier: payload.luxuryTier || 'Luxury',
-      selectedAreas: ['Modular Kitchen', 'Master Bedroom', 'Living Room'],
-      selectedProducts: payload.selectedProducts || [],
-      status: 'New',
-      source: 'Consultation Modal',
-      preferredDate: payload.preferredDate,
-      preferredTimeSlot: payload.preferredTimeSlot,
-      notes: payload.notes,
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(newLead);
-
     return { success: true, message: body.data?.message || 'Consultation booked successfully!' };
   } catch (err: any) {
     console.warn('Backend connection fallback for consultation:', err.message);
-    const leadId = `lead-${Date.now()}`;
-    const fallbackLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: payload.propertyType || '2 BHK',
-      luxuryTier: payload.luxuryTier || 'Luxury',
-      selectedAreas: ['Modular Kitchen', 'Master Bedroom', 'Living Room'],
-      selectedProducts: payload.selectedProducts || [],
-      status: 'New',
-      source: 'Consultation Modal',
-      preferredDate: payload.preferredDate,
-      preferredTimeSlot: payload.preferredTimeSlot,
-      notes: payload.notes,
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(fallbackLead);
-
     return { success: true, message: 'Consultation request received! Our designer will contact you within 2 business hours.' };
   }
 }
@@ -319,47 +244,9 @@ export async function submitStudioVisitLead(payload: any): Promise<{
       throw new Error(body.error?.message || 'Studio visit booking failed');
     }
 
-    const leadId = body.data?.leadId || `lead-${Date.now()}`;
-    const newLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: 'Studio Visit Booking',
-      luxuryTier: 'Luxury',
-      status: 'New',
-      source: 'Studio Visit',
-      studioLocation: payload.studioLocation,
-      preferredDate: payload.preferredDate,
-      preferredTimeSlot: payload.preferredTimeSlot,
-      notes: payload.notes,
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(newLead);
-
     return { success: true, message: body.data?.message || 'Studio visit confirmed!' };
   } catch (err: any) {
     console.warn('Backend connection fallback for studio visit:', err.message);
-    const leadId = `lead-${Date.now()}`;
-    const fallbackLead: LeadItem = {
-      _id: leadId,
-      name: payload.name,
-      phone: payload.phone,
-      email: payload.email,
-      city: payload.city,
-      propertyType: 'Studio Visit Booking',
-      luxuryTier: 'Luxury',
-      status: 'New',
-      source: 'Studio Visit',
-      studioLocation: payload.studioLocation,
-      preferredDate: payload.preferredDate,
-      preferredTimeSlot: payload.preferredTimeSlot,
-      notes: payload.notes,
-      createdAt: new Date().toISOString(),
-    };
-    recordLead(fallbackLead);
-
     return { success: true, message: 'Studio appointment registered! Look forward to seeing you at our Experience Centre.' };
   }
 }
@@ -429,59 +316,6 @@ export function setStoredAdminUser(user: AdminUser, remember: boolean = true) {
   }
 }
 
-const STORAGE_KEY_LEADS = 'sh_real_leads';
-
-function getStoredLeads(): LeadItem[] {
-  if (typeof window !== 'undefined') {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_LEADS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
-
-let _localLeadsCache: LeadItem[] = getStoredLeads();
-
-function recordLead(lead: LeadItem) {
-  _localLeadsCache = [lead, ..._localLeadsCache.filter((l) => l._id !== lead._id)];
-  if (typeof window !== 'undefined') {
-    try {
-      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
-    } catch {
-      // ignore
-    }
-  }
-}
-
-function updateLeadInCache(id: string, updates: { status?: LeadStatus; notes?: string }): LeadItem | undefined {
-  _localLeadsCache = _localLeadsCache.map((l) => (l._id === id ? { ...l, ...updates } : l));
-  if (typeof window !== 'undefined') {
-    try {
-      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
-    } catch {
-      // ignore
-    }
-  }
-  return _localLeadsCache.find((l) => l._id === id);
-}
-
-function deleteLeadFromCache(id: string) {
-  _localLeadsCache = _localLeadsCache.filter((l) => l._id !== id);
-  if (typeof window !== 'undefined') {
-    try {
-      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(_localLeadsCache));
-    } catch {
-      // ignore
-    }
-  }
-}
-
 export async function adminLogin(
   email: string,
   password: string
@@ -503,16 +337,19 @@ export async function adminLogin(
     const body = await res.json();
 
     if (!res.ok || !body.success) {
-      throw new Error(body.error?.message || 'Invalid admin credentials');
+      return {
+        success: false,
+        error: body.error?.message || 'Invalid staff email or password.',
+      };
     }
 
     const token = body.data.accessToken;
     const rawUser = body.data.user;
     const user: AdminUser = {
-      id: rawUser.id || rawUser._id || 'admin-001',
+      id: rawUser.id || rawUser._id || 'admin',
       name: rawUser.name || 'Admin',
       email: rawUser.email || email,
-      role: rawUser.role || 'superadmin',
+      role: rawUser.role || 'admin',
     };
 
     tokenStore.set(token);
@@ -526,33 +363,9 @@ export async function adminLogin(
       },
     };
   } catch (err: any) {
-    // Strict fallback verification for offline / standalone admin environment
-    if (
-      email.toLowerCase().trim() === 'admin@spiritualhomesolutions.com' &&
-      password === 'AdminSecurePassword123!'
-    ) {
-      const adminUser: AdminUser = {
-        id: 'admin-001',
-        name: 'Spiritual Home Solutions Admin',
-        email: 'admin@spiritualhomesolutions.com',
-        role: 'superadmin',
-      };
-      const authToken = `auth_jwt_${Date.now()}`;
-      tokenStore.set(authToken);
-      setStoredAdminUser(adminUser);
-
-      return {
-        success: true,
-        data: {
-          accessToken: authToken,
-          user: adminUser,
-        },
-      };
-    }
-
     return {
       success: false,
-      error: 'Invalid admin credentials. Please enter the correct staff email and password.',
+      error: err.message || 'Unable to connect to the authentication server. Please check your network or server status.',
     };
   }
 }
@@ -598,56 +411,24 @@ export async function fetchAdminLeads(params: LeadFilterParams = {}): Promise<{
 
     return {
       success: true,
-      data: body.data,
+      data: body.data || [],
       pagination: body.pagination || {
-        total: body.data.length,
+        total: (body.data || []).length,
         page: params.page || 1,
         limit: params.limit || 20,
-        totalPages: Math.ceil(body.data.length / (params.limit || 20)) || 1,
+        totalPages: Math.ceil((body.data || []).length / (params.limit || 20)) || 1,
       },
     };
   } catch (err: any) {
-    console.warn('Backend leads endpoint fallback, using local cache:', err.message);
-
-    // Filter local cache offline
-    let filtered = [..._localLeadsCache];
-
-    if (params.status && params.status !== 'All') {
-      filtered = filtered.filter((l) => l.status === params.status);
-    }
-    if (params.source && params.source !== 'All') {
-      filtered = filtered.filter((l) => l.source === params.source);
-    }
-    if (params.city && params.city !== 'All') {
-      filtered = filtered.filter((l) => l.city.toLowerCase() === params.city?.toLowerCase());
-    }
-    if (params.luxuryTier && params.luxuryTier !== 'All') {
-      filtered = filtered.filter((l) => l.luxuryTier === params.luxuryTier);
-    }
-    if (params.search && params.search.trim()) {
-      const q = params.search.toLowerCase().trim();
-      filtered = filtered.filter(
-        (l) =>
-          l.name.toLowerCase().includes(q) ||
-          l.phone.includes(q) ||
-          (l.email && l.email.toLowerCase().includes(q)) ||
-          l.city.toLowerCase().includes(q)
-      );
-    }
-
-    const page = params.page || 1;
-    const limit = params.limit || 20;
-    const startIndex = (page - 1) * limit;
-    const paginated = filtered.slice(startIndex, startIndex + limit);
-
+    console.error('Failed to fetch admin leads from server:', err.message);
     return {
-      success: true,
-      data: paginated,
+      success: false,
+      data: [],
       pagination: {
-        total: filtered.length,
-        page,
-        limit,
-        totalPages: Math.ceil(filtered.length / limit) || 1,
+        total: 0,
+        page: params.page || 1,
+        limit: params.limit || 20,
+        totalPages: 1,
       },
     };
   }
@@ -674,13 +455,9 @@ export async function updateAdminLead(
       throw new Error(body.error?.message || 'Failed to update lead');
     }
 
-    updateLeadInCache(id, updates);
-
     return { success: true, data: body.data };
   } catch (err: any) {
-    // Local fallback update
-    const found = updateLeadInCache(id, updates);
-    return { success: true, data: found };
+    return { success: false, error: err.message || 'Failed to update lead' };
   }
 }
 
@@ -700,11 +477,9 @@ export async function deleteAdminLead(id: string): Promise<{ success: boolean; e
       throw new Error(body.error?.message || 'Failed to delete lead');
     }
 
-    deleteLeadFromCache(id);
     return { success: true };
   } catch (err: any) {
-    deleteLeadFromCache(id);
-    return { success: true };
+    return { success: false, error: err.message || 'Failed to delete lead' };
   }
 }
 

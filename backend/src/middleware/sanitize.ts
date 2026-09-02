@@ -1,8 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 function cleanObject(obj: Record<string, unknown>): void {
   for (const key of Object.keys(obj)) {
-    if (key.startsWith('$') || key.includes('.')) {
+    if (key.startsWith('$') || key.includes('.') || FORBIDDEN_KEYS.has(key)) {
       delete obj[key];
     } else {
       const val = obj[key];

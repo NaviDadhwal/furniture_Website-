@@ -27,6 +27,7 @@ out/
 *.tsbuildinfo
 .eslintcache
 .vercel
+*.zip
 
 # Logs & coverage
 *.log

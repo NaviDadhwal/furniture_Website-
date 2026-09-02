@@ -1,12 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import { AuthService } from './auth.service.js';
 import { env } from '../../config/env.js';
+import { verifyAccessToken, verifyRefreshToken } from '../../utils/jwt.js';
 
 const COOKIE_NAME = 'refreshToken';
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: env.NODE_ENV === 'production',
-  sameSite: 'strict' as const,
+  sameSite: (env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax' | 'strict',
   maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
 };
 
@@ -67,9 +68,33 @@ export class AuthController {
 
   static async logout(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      if (req.user) {
-        await AuthService.logout(req.user._id.toString());
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        const token = authHeader.split(' ')[1];
+        if (token) {
+          try {
+            const decoded = verifyAccessToken(token);
+            if (decoded?.userId) {
+              await AuthService.logout(decoded.userId);
+            }
+          } catch {
+            // Access token might be expired, check cookie below
+          }
+        }
       }
+
+      const cookieToken = req.cookies?.[COOKIE_NAME];
+      if (cookieToken) {
+        try {
+          const decodedRefresh = verifyRefreshToken(cookieToken);
+          if (decodedRefresh?.userId) {
+            await AuthService.logout(decodedRefresh.userId);
+          }
+        } catch {
+          // Ignore invalid refresh token during logout
+        }
+      }
+
       res.clearCookie(COOKIE_NAME, COOKIE_OPTIONS);
       res.status(200).json({
         success: true,
