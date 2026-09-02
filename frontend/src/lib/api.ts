@@ -1,7 +1,7 @@
 import { ConsultationPayload, EstimateResult, LeadSubmissionPayload, ProjectCaseStudy } from '../types';
 import { SAMPLE_PROJECTS } from './constants';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://spiritual-backend-qfyq.onrender.com/api/v1';
 
 export function calculateLocalEstimate(
   propertyType: string,
