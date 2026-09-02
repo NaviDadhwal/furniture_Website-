@@ -9,7 +9,7 @@ let server: http.Server;
 
 async function initDefaultAdmin() {
   try {
-    const existingAdmin = await User.findOne({ email: env.ADMIN_DEFAULT_EMAIL });
+    const existingAdmin = await User.findOne({ email: env.ADMIN_DEFAULT_EMAIL }).select('+password');
     if (!existingAdmin) {
       const admin = new User({
         name: env.ADMIN_DEFAULT_NAME,
@@ -19,6 +19,15 @@ async function initDefaultAdmin() {
       });
       await admin.save();
       logger.info(`✅ Default admin account created for ${env.ADMIN_DEFAULT_EMAIL}`);
+    } else {
+      const isMatch = await existingAdmin.comparePassword(env.ADMIN_DEFAULT_PASSWORD);
+      if (!isMatch) {
+        existingAdmin.password = env.ADMIN_DEFAULT_PASSWORD;
+        existingAdmin.loginAttempts = 0;
+        existingAdmin.lockUntil = null;
+        await existingAdmin.save();
+        logger.info(`✅ Admin password synchronized with environment configuration for ${env.ADMIN_DEFAULT_EMAIL}`);
+      }
     }
   } catch (err) {
     logger.warn('Admin account auto-initialization skipped:', err);

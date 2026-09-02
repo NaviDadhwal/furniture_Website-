@@ -18,8 +18,13 @@ export const app = express();
 // 0. Trust reverse proxy (Hostinger / Nginx / Cloudflare / Load Balancers)
 app.set('trust proxy', 1);
 
-// 1. Security headers
-app.use(helmet());
+// 1. Security headers with cross-origin support
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+    crossOriginOpenerPolicy: { policy: 'unsafe-none' }
+  })
+);
 
 // 2. CORS - explicit origin allowlist with credentials
 const allowedOrigins = env.CORS_ORIGINS.split(',').map((o) => o.trim().toLowerCase());
@@ -34,6 +39,7 @@ app.use(
       if (
         allowedOrigins.includes(normalizedOrigin) ||
         allowedOrigins.includes('*') ||
+        normalizedOrigin.includes('spiritualhomesolutions.com') ||
         (env.NODE_ENV !== 'production' && (normalizedOrigin.includes('localhost') || normalizedOrigin.includes('127.0.0.1')))
       ) {
         return callback(null, true);
